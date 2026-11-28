@@ -17,6 +17,7 @@ GO
 :r database/procedures/10-staff.sql
 :r database/procedures/11-notifications.sql
 :r database/procedures/12-users.sql
+:r database/procedures/14-audit.sql
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebDocuments TO SmartResidenceWeb;
@@ -55,5 +56,9 @@ GRANT EXECUTE ON OBJECT::dbo.usp_WebSiteSettings TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveSiteSettings TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebSiteSettings TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveSiteSettings TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebAuditLog TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebRecordAuditedExpense TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebAuditLog TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebRecordAuditedExpense TO SmartResidenceApp;
 COMMIT TRANSACTION;
 GO

@@ -76,6 +76,12 @@
                                 <svg aria-hidden="true"><use href="/icons.svg#tool"></use></svg><span class="nav-label">Site ayarları</span>
                             </a>
                         }
+                        @if (group.Title == "Analiz")
+                        {
+                            <a class="nav-link" asp-page="/Admin/Audit" asp-route-siteId="@site" title="İşlem geçmişi">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">İşlem geçmişi</span>
+                            </a>
+                        }
                     </details>
                 }
             }

@@ -1,7 +1,7 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
 param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
     [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications,
-    [switch]$ManageUsers,[switch]$Settings)
+    [switch]$ManageUsers,[switch]$Settings,[switch]$Audit)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -251,6 +251,7 @@ try {
         'Input[amount]'='17.35';'Input[document]'=$document;'Input[account]'=$account;__RequestVerificationToken=(Token $expensePage)
     }
     Verify ($expense.Status -eq 302 -and (SqlValue "SELECT CONVERT(varchar(20),Amount) FROM dbo.Expenses WHERE DocumentNumber=N'$document';") -eq '17.35') 'Gider SQL prosedürüyle kaydedildi'
+    Verify ((SqlValue "SELECT COUNT(*) FROM dbo.AuditLogs l JOIN dbo.Expenses e ON e.ExpenseId=l.EntityId WHERE l.SiteId=$site AND l.EntityType='Expense' AND l.ActionCode='Insert' AND l.Description IS NULL AND e.DocumentNumber=N'$document';") -eq '1') 'Gider işlemi güvenli denetim kaydı üretir'
     $past=(Get-Date $today).AddYears(-2).ToString('yyyy-MM-dd')
     $oldReport=Send $admin "/Admin/Workspace/reports?siteId=$site&report=Expenses&fromDate=$past&toDate=$past"
     Verify ($oldReport.Status -eq 200 -and [Net.WebUtility]::HtmlDecode($oldReport.Text).Contains('Bu seçim için kayıt bulunamadı.')) 'Rapor tarih filtresi eski aralığı dışlar'
@@ -315,6 +316,10 @@ ELSE SELECT 0;
             $env:SR_TEST_DOCUMENTS=if($Documents){'1'}else{'0'}
             $env:SR_TEST_CONTRACTS=if($Contracts){'1'}else{'0'}
             $env:SR_TEST_SETTINGS=if($Settings){'1'}else{'0'}
+            if($Audit){
+                $env:SR_TEST_AUDIT_MARKER='Phase6Audit-'+[guid]::NewGuid().ToString('N')
+                $null=SqlValue "WITH n AS(SELECT TOP(25) ROW_NUMBER() OVER(ORDER BY UnitId) AS RowNo FROM dbo.Units) INSERT dbo.AuditLogs(SiteId,EntityType,EntityId,ActionCode,Description) SELECT $env:SR_TEST_SITE,'Expense',950000+RowNo,'Insert',N'$env:SR_TEST_AUDIT_MARKER' FROM n;"
+            }
             if($Notifications){
                 $env:SR_TEST_NEWS=SqlValue "INSERT dbo.Announcements(SiteId,Title,Body) OUTPUT inserted.AnnouncementId VALUES($env:SR_TEST_SITE,N'Sentetik bildirim doğrulaması',N'Bildirim içeriği');"
             }
@@ -342,6 +347,7 @@ EXEC dbo.usp_CreateMaintenanceRequest @Actor,@Unit,@Category,N'Sentetik bakım d
             & node tests/Capture-Phase5.cjs $CaptureDirectory
             if($LASTEXITCODE){throw 'Phase 5 tarayıcı doğrulaması başarısız.'}
         } finally {
+            if($Audit -and $env:SR_TEST_AUDIT_MARKER){$null=SqlValue "DELETE FROM dbo.AuditLogs WHERE SiteId=$env:SR_TEST_SITE AND Description=N'$env:SR_TEST_AUDIT_MARKER';"}
             $null=SqlValue "DELETE FROM dbo.Blocks WHERE SiteId=$env:SR_TEST_SITE AND Name LIKE N'$blockPrefix%';"
             if($createdFixture -eq '1'){
                 $null=SqlValue "DELETE ur FROM dbo.UserRoles ur JOIN dbo.Users u ON u.UserId=ur.UserId JOIN dbo.Sites s ON s.SiteId=ur.SiteId JOIN dbo.Roles r ON r.RoleId=ur.RoleId WHERE u.Username='ornek-yonetici-01' AND s.Code='DEMO-03' AND r.Code='SiteAdministrator';"
@@ -357,7 +363,7 @@ finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}
     foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword',
         'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST','SR_TEST_STAFF_REQUEST',
-        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN','SR_TEST_SETTINGS')){
+        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN','SR_TEST_SETTINGS','SR_TEST_AUDIT_MARKER')){
         [Environment]::SetEnvironmentVariable($key,$null,'Process')
     }
     if(Test-Path ($log+'.err')){Get-Content ($log+'.err') -Tail 18}

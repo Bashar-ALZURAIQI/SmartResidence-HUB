@@ -245,7 +245,7 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
                 await Call("usp_WebGenerateDues", Param("@SiteId", SiteId), Param("@BillingPeriod", Date("month", true)), Param("@UnitTypeId", Number("unitType")));
                 break;
             case "expense" when Section == "expenses":
-                await Call("usp_RecordExpense", Param("@AccountId", Scoped("accounts","account")), Param("@ExpenseTypeId", Number("expenseType")),
+                await Call("usp_WebRecordAuditedExpense", Param("@AccountId", Scoped("accounts","account")), Param("@ExpenseTypeId", Number("expenseType")),
                     Param("@ExpenseDate", Date("date")), Param("@Description", Value("description",1000)), Param("@Amount", Amount("amount")),
                     Param("@DocumentNumber", Value("document",80)));
                 break;

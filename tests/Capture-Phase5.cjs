@@ -54,6 +54,25 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        let auditRoute;
+        if (process.env.SR_TEST_AUDIT_MARKER) {
+            auditRoute = "/Admin/Audit?siteId=" + site + "&entity=Expense";
+            await visit(admin, auditRoute);
+            assert.equal(await admin.locator("main tbody tr").count(), 20);
+            assert.equal(await admin.getByText(process.env.SR_TEST_AUDIT_MARKER).count(), 0);
+            await admin.getByRole("link", { name: "Sonraki", exact: true }).click();
+            assert.equal(new URL(admin.url()).searchParams.get("pageNo"), "2");
+            await visit(admin, auditRoute + "&search=950025");
+            assert.equal(await admin.locator("main tbody tr").count(), 1);
+            assert.match(await admin.locator("main tbody").textContent(), /950025/);
+            await photo(admin, "denetim-masaustu");
+            await visit(admin, auditRoute + "&from=2001-01-01&to=2001-01-31");
+            assert.match(await admin.locator("main").textContent(), /Gösterilecek işlem yok/);
+            const outOfScope = "/Admin/Audit?siteId=" + alternate + "&entity=Expense&search=950025";
+            await visit(admin, outOfScope);
+            assert.equal(await admin.locator("main tbody tr").count(), 0);
+            console.log("PASS: Denetim zamanı, arama, sayfalama, güvenli özet ve site sınırı.");
+        }
         if (process.env.SR_TEST_SETTINGS === "1") {
             const settings = "/Admin/Settings?siteId=" + site;
             await visit(admin, settings);
@@ -448,6 +467,7 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (auditRoute) assert.equal((await resident.request.get(origin + auditRoute, { maxRedirects: 0 })).status(), 302);
         if (news) {
             await visit(resident, news);
             assert.equal(await resident.getByRole("button", { name: "Okundu olarak işaretle" }).count(), 1);

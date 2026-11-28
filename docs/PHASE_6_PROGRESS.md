@@ -61,3 +61,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Site ayarları
 
 Önceki doğrulanan push 8bd2e79. Settings tablosuna yükleme ve bakım bildirimi seçenekleri, iki kapsamlı SQL prosedürü ve yönetici ekranı eklendi. SQL geçişi ayrı kopyada çalıştı. Edge kuruş gereksinimini, K7 eşiğini ve 1 MB belge sınırını doğruladı. SQL ödemelerin, dağıtımların ve kapanmış bedellerin korunmasını, bakım filtresini ve işlem geçmişini doğruladı. Sıradaki modül işlem geçmişi ekranıdır. Dil seçimi yerelleştirme adımındadır.
+
+## İşlem geçmişi
+
+Önceki doğrulanan push 454cf87. Mevcut AuditLogs üzerinde salt okunur sayfalı ekran ve güvenli özet filtresi eklendi. Gider yazımı akademik SQL prosedürüne bağlı kaldı ve aynı transaction içinde denetim kaydı üretti. SQL geçişi ayrı kopyada, rolün doğrudan yazım reddi katalogda ve filtreler Edge'de doğrulandı. Sıradaki modül Türkçe, İngilizce ve Arapça yerelleştirmedir.

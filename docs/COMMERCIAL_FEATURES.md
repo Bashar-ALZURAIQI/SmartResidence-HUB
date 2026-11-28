@@ -29,3 +29,7 @@ Giriş ve parola değiştirme mevcut ASP.NET Core PasswordHasher altyapısını 
 ## Site ayarları
 
 Site yöneticisi adı, günlük gecikme bedelini, 1–10 MB yükleme sınırını ve bakım bildirimlerinin görünürlüğünü düzenler. Arıza fotoğrafı ayrıca 5 MB üst sınırına tabidir. K7 eşiği salt okunur. Ücret değişikliği ortak finans kilidiyle uygulanır. Kapanmış kayıtlar ve geçmiş ödeme dağıtımları değişmez. Açık borç mevcut finans kararına göre güncel oranla hesaplanır.
+
+## İşlem geçmişi
+
+İşlem geçmişi ekranı yöneticiye kendi sitedeki işlem zamanı, kullanıcı, tür ve kayıt kimliğini gösterir. Tarih, kayıt türü ve kullanıcı, işlem kodu veya kimlik araması sunucu tarafında uygulanır. Liste 20 satırla sayfalanır. Serbest denetim metni yerine yalnızca sistem tarafından oluşturulan sözleşme ve ayar özetleri gösterilir.

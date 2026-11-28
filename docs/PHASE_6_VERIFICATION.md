@@ -45,3 +45,7 @@ Edge rastgele sentetik kimlik bilgileriyle gerçek giriş yaptı. Ek yönetici r
 ## Site ayarları
 
 Edge üç ondalıklı örneği reddetti, iki ondalıklı oranı ve değişen 1 MB belge sınırını doğruladı. SQL transaction testinde K7 eşiği üç kaldı. Ödeme, dağıtım ve kapanmış gecikme alanlarının kontrol toplamları değişmedi. Bakım filtrelemesi ile ayar denetim kaydı geçti.
+
+## İşlem geçmişi
+
+Gider SQL aracılığıyla kaydedildi ve tek güvenli kayıt üretildi. Edge sayfalama, tarih, arama ve site filtrelerini doğruladı. Sentetik serbest metin ekrana gelmedi. SQL rolünde yalnızca prosedür çalıştırma izni vardı. Şema doğrudan yazma ve silme yetkisini reddetti.

@@ -1,0 +1,66 @@
+@page
+@model SmartResidence.Web.Pages.Admin.AuditModel
+@using SmartResidence.Web.Pages.Admin
+@using SmartResidence.Web.Models
+@{
+    ViewData["Title"] = "İşlem geçmişi";
+    ViewData["ActiveSiteId"] = Model.SiteId;
+    ViewData["AuthorizedSites"] = Model.Sites;
+}
+<div class="page-heading"><h1>İşlem geçmişi</h1></div>
+<form method="get" class="panel filters">
+    <div><label for="audit-site">Site</label>
+    <select id="audit-site" name="siteId">
+        @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
+        {
+            <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
+        }
+    </select></div>
+    <div><label asp-for="Entity">Kayıt türü</label><select asp-for="Entity">
+        <option value="">Tümü</option>
+        @foreach (var entry in AuditModel.Types) { <option value="@entry.Key">@entry.Value</option> }
+    </select></div>
+    <div><label asp-for="Search">Kullanıcı, işlem kodu veya kayıt kimliği</label><input asp-for="Search" maxlength="100" /></div>
+    <div><label asp-for="From">Başlangıç tarihi</label><input asp-for="From" type="date" asp-format="{0:yyyy-MM-dd}" /></div>
+    <div><label asp-for="To">Bitiş tarihi</label><input asp-for="To" type="date" asp-format="{0:yyyy-MM-dd}" /></div>
+    <button class="quiet" type="submit">Göster</button>
+</form>
+<section class="panel table-panel">
+    @if (Model.Entries.Rows.Count == 0) { <div class="empty">Gösterilecek işlem yok.</div> }
+    else
+    {
+        <div class="table-scroll" tabindex="0">
+        <table><caption class="visually-hidden">Site işlem kayıtları</caption>
+            <thead><tr><th scope="col">Tarih (UTC+3)</th><th scope="col">Yapan</th><th scope="col">Kayıt türü</th>
+                <th scope="col">Kayıt kimliği</th><th scope="col">İşlem</th><th scope="col">Özet</th></tr></thead>
+            <tbody>
+                @foreach (var row in Model.Entries.Rows)
+                {
+                    <tr><td>@TableView.Display(row[0])</td><td>@row[1]</td>
+                        <td>@AuditModel.Types.GetValueOrDefault((string)row[2]!, (string)row[2]!)</td>
+                        <td>@row[3]</td><td>@AuditModel.Actions.GetValueOrDefault((string)row[4]!, (string)row[4]!)</td>
+                        <td>@TableView.Display(row[5])</td></tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    }
+</section>
+@if (Model.PageNo > 1 || Model.Entries.Total > Model.PageNo * 20)
+{
+    <nav class="pagination" aria-label="İşlem geçmişi sayfaları">
+        @if (Model.PageNo > 1)
+        {
+            <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-entity="@Model.Entity" asp-route-search="@Model.Search"
+               asp-route-from="@ContractsModel.DateField(Model.From)" asp-route-to="@ContractsModel.DateField(Model.To)"
+               asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a>
+        }
+        <span>Sayfa @Model.PageNo</span>
+        @if (Model.Entries.Total > Model.PageNo * 20)
+        {
+            <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-entity="@Model.Entity" asp-route-search="@Model.Search"
+               asp-route-from="@ContractsModel.DateField(Model.From)" asp-route-to="@ContractsModel.DateField(Model.To)"
+               asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a>
+        }
+    </nav>
+}

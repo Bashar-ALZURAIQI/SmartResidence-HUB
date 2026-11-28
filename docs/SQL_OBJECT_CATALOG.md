@@ -66,3 +66,5 @@ fn_WebNotifications site ve aktör kapsamında beş kaynağı birleştirir. usp_
 usp_WebSessionLogin ve usp_WebSessionIdentity etkin hesabın oturum sürümünü verir. usp_WebResidentAccounts ve usp_WebSaveResidentAccount yalnızca tek siteye özel sakin hesaplarını yönetir. usp_WebChangeOwnPassword önceden doğrulanan karma hâlâ güncelse değiştirir. trg_Users_RevokeWebSession eski oturumları hesap değişikliğinde geçersiz kılar.
 
 usp_WebSiteSettings ve usp_WebSaveSiteSettings, yetkili site ayarlarını okur ve değiştirir. Yazım ortak SmartResidence.Finance transaction kilidini alır ve AuditLogs içinde güvenli ayar özeti bırakır.
+
+usp_WebAuditLog güvenli site kapsamlı sorgu ve sayfalamayı, usp_WebRecordAuditedExpense akademik gider prosedürüyle birlikte aynı transaction içindeki denetim yazımını sağlar. Uygulama rolüne AuditLogs üzerinde doğrudan yazım verilmez.
