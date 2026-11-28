@@ -22,3 +22,5 @@ START.cmd -NoBrowser
 Her SQL komutunun başarılı bitmesini doğrulayın. İlk betik boş bir izole veritabanına akademik şema, iş kuralları ve sentetik veri yükler. `START.cmd` web ve ticari geçişleri, SQL yedeğini ve hesap hazırlığını yürütür. `STATUS.cmd`, `ACCOUNTS.cmd` ve `STOP.cmd` için aynı CMD ortamını kullanın. Ayarlar işlem ortamındadır. `ACCOUNTS.cmd` çıktısını paylaşmayın. DPAPI dosyaları yeni klonda kullanıcı ve veritabanı için yerel olarak oluşturulur.
 
 İlk NuGet restore paket kaynaklarına erişim gerektirebilir. Daha sonraki CMD başlangıcı hazırlanan yerel paketleri kullanır. Loopback bağlantı noktası boş olmalıdır. Akademik SSMS diyagramı, SQL kurulum dosyasıyla oluşturulan yeni sentetik kopyaya eklenmez. Diyagramlı çalışma için doğrulanmış akademik BAK dosyasını uyumlu ayrı bir SQL örneğinde açın.
+
+Başlangıç önce .NET 10 SDK, sqlcmd, bağlantı noktası ve SQL erişimini denetler. Yanlış SQL örneği, erişilemeyen veritabanı veya eksik Windows yetkisinde Türkçe hata gösterilir. Kullanılan port başka bir sürece aitse START durur. STOP yalnızca kaydedilmiş SmartResidence sürecini kapatır.

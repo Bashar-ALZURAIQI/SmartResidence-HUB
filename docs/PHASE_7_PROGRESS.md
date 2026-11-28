@@ -30,3 +30,7 @@ Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş 
 ## SQL bütünlüğü ve uyumluluk
 
 Önceki doğrulanmış push e96c8fd. SQL Server 2025 Express 17.0.1155.3 üzerinde 130 düzeyindeki ayrı akademik ve ticari kopyalarda şema, 52 akademik kural/örnek veri, 7 web sözleşmesi ve 3 eşzamanlı ödeme kontrolü geçti. Migration tekrarları ve sentetik hata ile transaction geri alma geçti. Ödeme, dağıtım ve tahakkuk SHA-256 değerleri değişmedi. Katalog ve Diagram_0 denetlendi. SQL Server 2016 motoru çalıştırılmadı. Asıl veritabanı sadece okundu. Sıradaki adım CMD hata senaryoları ve kademeli yük çalıştırmasıdır.
+
+## CMD önkoşul hataları
+
+Önceki doğrulanmış push c9ad43a. Windows PowerShell 5.1 altında geçici PATH ile eksik SDK, bağımsız TCP dinleyicisiyle dolu port ve bulunmayan örnekle SQL erişim reddi denetlendi. STOP bağımsız dinleyiciyi etkilemedi. İlk testte yerel sqlcmd stderr ve betik kodlaması anlaşılır mesajı engelledi. Betik kapsamındaki stderr ve UTF-8 BOM düzeltildi. Yeniden Release derlemesi ve izole başlatma geçti. SQL hizmeti durdurulmadı ve migration uygulanmadı. Sıradaki adım mevcut izole başlangıçta yük testidir.

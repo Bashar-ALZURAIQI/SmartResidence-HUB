@@ -1,4 +1,4 @@
-# Windows'un yerleşik PowerShell 5.1 ortamında yerel uygulamayı yönetir.
+﻿# Windows'un yerleşik PowerShell 5.1 ortamında yerel uygulamayı yönetir.
 param([ValidateSet('Start','Stop','Status','Accounts')][string]$Action='Start',[switch]$NoBrowser)
 $ErrorActionPreference='Stop'
 trap {
@@ -80,6 +80,22 @@ try {
     try {$listener.Connect('127.0.0.1',$port)} catch [Net.Sockets.SocketException] {}
     if($listener.Connected){throw "$port bağlantı noktası başka bir süreç tarafından kullanılıyor."}
 } finally {$listener.Dispose()}
+
+if(!(Get-Command dotnet -CommandType Application -ErrorAction SilentlyContinue) -or
+    !(& dotnet --list-sdks | Where-Object {$_ -match '^10\.'})){
+    throw '.NET 10 SDK bulunamadı. SDK kurulumunu ve PATH ayarını denetleyin.'
+}
+if(!(Get-Command sqlcmd -CommandType Application -ErrorAction SilentlyContinue)){
+    throw 'sqlcmd bulunamadı. SQL Server komut satırı araçlarını ve PATH ayarını denetleyin.'
+}
+$sqlReady=& {
+    $ErrorActionPreference='Continue'
+    & sqlcmd -S $server -E -C -b -l 5 -d $database -Q 'SET NOCOUNT ON; SELECT 1;' 2>$null | Out-Null
+    $LASTEXITCODE -eq 0
+}
+if(!$sqlReady){
+    throw 'SQL Server veya proje veritabanı erişilebilir değil. Örneği, veritabanı adını ve Windows yetkisini denetleyin.'
+}
 
 [IO.Directory]::CreateDirectory($local)|Out-Null
 if(!(Test-Path -LiteralPath $credentials)){

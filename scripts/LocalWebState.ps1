@@ -1,4 +1,4 @@
-function Get-LocalWebSettings {
+﻿function Get-LocalWebSettings {
     $server='.\SQLEXPRESS'
     $database='SmartResidenceDB'
     $port=5094
