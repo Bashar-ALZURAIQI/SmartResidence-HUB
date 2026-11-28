@@ -63,3 +63,10 @@ document.addEventListener("submit", event => {
         event.submitter.textContent = "İşleniyor…";
     }
 });
+
+function revealPortalSection() {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section instanceof HTMLDetailsElement && section.classList.contains("portal-section")) section.open = true;
+}
+addEventListener("hashchange", revealPortalSection);
+revealPortalSection();

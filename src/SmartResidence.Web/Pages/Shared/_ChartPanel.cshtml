@@ -1,0 +1,32 @@
+@model (SmartResidence.Web.Data.SqlResult Data, string Title, string Type, string Format)
+@using SmartResidence.Web.Models
+@using SmartResidence.Web.Services
+<section class="panel chart-panel" data-chart="@Model.Type" data-format="@Model.Format">
+    <h3>@Model.Title</h3>
+    @if (Model.Data.Rows.Count == 0)
+    {
+        <div class="empty">Grafik için veri bulunamadı.</div>
+    }
+    else
+    {
+        <div class="chart-frame"><canvas role="img" aria-label="@Model.Title"></canvas></div>
+        <details><summary>Veri tablosu</summary>
+            <div class="table-scroll">
+                <table class="chart-data"><caption class="visually-hidden">@Model.Title</caption>
+                    <thead><tr>@foreach (var column in Model.Data.Columns) { <th scope="col">@column</th> }</tr></thead>
+                    <tbody>
+                    @foreach (var row in Model.Data.Rows)
+                    {
+                        <tr>
+                        @for (var col = 0; col < row.Length; col++)
+                        {
+                            <td data-value="@WorkspaceFields.FormValue(row[col])">@(col > 0 && Model.Format == "percent" ? $"%{row[col]:N2}" : TableView.Display(row[col], Model.Data.Columns[col]))</td>
+                        }
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    }
+</section>

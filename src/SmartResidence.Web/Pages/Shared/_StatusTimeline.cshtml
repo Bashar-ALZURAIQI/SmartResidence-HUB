@@ -1,0 +1,23 @@
+@model SmartResidence.Web.Data.SqlResult
+@using SmartResidence.Web.Models
+<section class="panel">
+    <h2>Durum geçmişi</h2>
+    @if (Model.Rows.Count == 0)
+    {
+        <p class="empty">Bu talepte henüz durum değişikliği bulunmuyor.</p>
+    }
+    else
+    {
+        var offset = Model.Columns.Length == 5 ? 1 : 0;
+        <ol class="status-timeline">
+            @foreach (var row in Model.Rows)
+            {
+                <li>
+                    <strong>@TableView.Display(row[offset]) <span aria-hidden="true">→</span><span class="visually-hidden"> durumundan </span> @TableView.Display(row[offset + 1])</strong>
+                    <p>@TableView.Display(row[offset + 2])</p>
+                    @if (row[offset + 3] is not null) { <p>@TableView.Display(row[offset + 3])</p> }
+                </li>
+            }
+        </ol>
+    }
+</section>

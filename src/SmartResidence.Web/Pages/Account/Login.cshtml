@@ -13,7 +13,10 @@
     <div class="login-form-zone">
         <h1>Hesabınıza giriş yapın</h1>
         <form method="post">
-            <div asp-validation-summary="All" class="validation" role="alert"></div>
+            @if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+}
             <label asp-for="Username">Kullanıcı adı</label>
             <input asp-for="Username" autocomplete="username" maxlength="100" required />
             <label asp-for="Password">Parola</label>

@@ -1,0 +1,65 @@
+@model SmartResidence.Web.Pages.Admin.WorkspaceModel
+@using SmartResidence.Web.Models
+@{
+    (int Index, string Title, string Type, string Format)[] charts =
+    [
+        (1,"Aylık tahakkuk ve tahsilat","bar","money"), (2,"Gider dağılımı","doughnut","money"),
+        (3,"Arıza durumları","doughnut","count"), (5,"Gelir ve gider","bar","money"),
+        (6,"Güncel borç dağılımı","doughnut","money"), (7,"Arıza öncelikleri","bar","count"),
+        (8,"Doluluk ve boşluk","doughnut","count"), (9,"Tahakkuk dönemine göre tahsilat oranı","bar","percent")
+    ];
+    string[] icons = ["wallet","payment","report","wallet","dashboard","report","tool","tool","building","building","building","building","people","building","people","report"];
+}
+<section aria-labelledby="finance-kpis">
+    <div class="section-heading"><h2 id="finance-kpis">Finans ve operasyon</h2><span>@Model.DashboardPeriod</span></div>
+    <div class="metric-grid priority-metrics">
+        @foreach (var item in Model.Tables[0].Rows.Take(8).Select((row,index) => (row,index)))
+        {
+            var row = item.row;
+            var value = Convert.ToDecimal(row[1]);
+            var format = Convert.ToString(row[2]);
+            var label = format == "percent" ? "%" + value.ToString("N2") : format == "money" ? value.ToString("N2") + " ₺" : value.ToString("N0");
+            var destination = Convert.ToString(row[3]);
+            var eventMetric = item.index is 0 or 1 or 3 or 4;
+            <a class="metric linked-metric @(item.index == 2 ? "featured-metric" : "")" asp-route-section="@destination" asp-route-siteId="@Model.SiteId"
+               asp-route-fromDate="@(eventMetric ? Model.EffectiveFrom?.ToString("yyyy-MM-dd") : null)" asp-route-toDate="@(eventMetric ? Model.EffectiveTo?.ToString("yyyy-MM-dd") : null)"
+               asp-route-report="@(item.index == 4 ? "Monthly" : null)">
+                <span class="metric-icon"><svg aria-hidden="true"><use href="/icons.svg#@icons[item.index]"></use></svg></span>
+                <span>@row[0]</span><strong>@label</strong>
+            </a>
+        }
+    </div>
+</section>
+<div id="alerts" tabindex="-1"><partial name="_DataTable" model='new TableView(Model.Tables[4], "Etkin uyarılar")' /></div>
+<section aria-labelledby="dashboard-charts">
+    <div class="section-heading"><h2 id="dashboard-charts">Grafikler</h2></div>
+    <div class="chart-grid">
+        @foreach (var chart in charts.Take(3))
+        {
+            <partial name="_ChartPanel" model="(Model.Tables[chart.Index], chart.Title, chart.Type, chart.Format)" />
+        }
+    </div>
+    <details class="panel chart-disclosure"><summary>Ayrıntılı analizler</summary>
+        <div class="chart-grid">
+            @foreach (var chart in charts.Skip(3))
+            {
+                <partial name="_ChartPanel" model="(Model.Tables[chart.Index], chart.Title, chart.Type, chart.Format)" />
+            }
+        </div>
+    </details>
+</section>
+<section aria-labelledby="property-kpis">
+    <div class="section-heading"><h2 id="property-kpis">Site görünümü</h2><span>Bugünkü durum</span></div>
+    <div class="metric-grid secondary-metrics">
+        @foreach (var item in Model.Tables[0].Rows.Skip(8).Select((row,index) => (row,index)))
+        {
+            var row = item.row;
+            var destination = Convert.ToString(row[3]);
+            var alert = destination == "alerts";
+            <a class="metric linked-metric" asp-route-section="@(alert ? "dashboard" : destination)" asp-route-siteId="@Model.SiteId" asp-fragment="@(alert ? "alerts" : null)">
+                <span class="metric-icon"><svg aria-hidden="true"><use href="/icons.svg#@icons[item.index+8]"></use></svg></span>
+                <span>@row[0]</span><strong>@Convert.ToDecimal(row[1]).ToString("N0")</strong>
+            </a>
+        }
+    </div>
+</section>

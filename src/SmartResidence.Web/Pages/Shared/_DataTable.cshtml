@@ -1,7 +1,10 @@
 @model SmartResidence.Web.Models.TableView
 @using SmartResidence.Web.Models
 <section class="panel table-panel">
-    @if (Model.Title is not null) { <h2>@Model.Title</h2> }
+    <div class="table-heading">
+        @if (Model.Title is not null) { <h2>@Model.Title</h2> }
+        <span class="table-count">@(Model.Data.Total is int total ? $"{total} toplam · {Model.Data.Rows.Count} gösteriliyor" : $"{Model.Data.Rows.Count} gösteriliyor")</span>
+    </div>
     @if (Model.Data.Rows.Count == 0)
     {
         <div class="empty">Bu seçim için kayıt bulunamadı.</div>
@@ -9,9 +12,13 @@
     else
     {
         <div class="table-scroll" tabindex="0">
-        <table>
+        <table data-sortable><caption class="visually-hidden">@(Model.Title ?? "Kayıtlar")</caption>
             <thead><tr>
-                @foreach (var column in Model.Data.Columns) { <th scope="col">@TableView.Column(column)</th> }
+                @for (var column = 0; column < Model.Data.Columns.Length; column++)
+                {
+                    <th scope="col"><button type="button" class="table-sort" data-sort-column="@column"
+                        title="Bu sayfayı sırala">@TableView.Column(Model.Data.Columns[column]) <span aria-hidden="true">⇅</span></button></th>
+                }
                 @if (Model.Edit || Model.Delete || Model.Details) { <th scope="col">İşlemler</th> }
             </tr></thead>
             <tbody>
@@ -21,11 +28,19 @@
                 @for (var i = 0; i < row.Length; i++)
                 {
                     var cell = row[i];
-                    <td class="@(cell is decimal ? "numeric" : "")">@TableView.Display(cell, Model.Data.Columns[i])</td>
+                    <td class="@(cell is decimal ? "numeric" : "")" data-sort-value="@SmartResidence.Web.Services.WorkspaceFields.FormValue(cell)"
+                        data-sort-kind="@(cell is int or long or short or byte or decimal ? "number" : "text")">
+                        @if (Model.Data.Columns[i] is "Durum" or "Status" or "Öncelik" or "Priority" or "Gecikmiş" or "IsOverdue")
+                        {
+                            var tone = cell is true || cell is "Urgent" or "High" or "Ödenmedi" ? "warning" : cell is "Closed" or "Ödendi" or "Etkin" ? "success" : "neutral";
+                            <span class="status-pill @tone">@TableView.Display(cell, Model.Data.Columns[i])</span>
+                        }
+                        else { @TableView.Display(cell, Model.Data.Columns[i]) }
+                    </td>
                 }
                 @if (Model.Edit || Model.Delete || Model.Details)
                 {
-                    <td><div class="actions">
+                    <td><details class="table-actions"><summary>İşlemler</summary><div class="actions">
                     @if (Model.Edit || Model.Details)
                     {
                         var selectSite = Model.Section == "sites" ? row[0] : Model.SiteId;
@@ -40,7 +55,7 @@
                             <button class="quiet danger" type="submit">Sil</button>
                         </form>
                     }
-                    </div></td>
+                    </div></details></td>
                 }
                 </tr>
             }

@@ -9,7 +9,7 @@
     ViewData["AuthorizedSites"] = Model.Sites;
     var definitions = Model.Action == "definition";
     var pageable = Model.Section is not ("dashboard" or "reports");
-    var filterDates = Model.Section is "dues" or "expenses" or "reports";
+    var filterDates = Model.Section is "dues" or "expenses" or "reports" or "dashboard";
     var unitFilter = Model.Section is "payments" or "maintenance" or "residents" or "reports";
     var typeFilter = Model.Section is "dues" or "expenses" or "tariffs";
     var reportOptions = new[] { ("Debt","Borçlu bağımsız bölümler"), ("Monthly","Aylık tahakkuk ve tahsilat"), ("Expenses","Gider türüne göre toplamlar"), ("Maintenance","Açık ve geciken hizmet talepleri") };
@@ -23,7 +23,10 @@
     }
 </div>
 @if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
-<div asp-validation-summary="All" class="validation" role="alert"></div>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+}
 @if (definitions)
 {
     <nav class="tabs" aria-label="Tanım türü">
@@ -76,60 +79,46 @@
         @foreach (var row in types.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.TypeId))">@row[1]</option> }
         </select></div>
     }
+    @if (Model.Section == "dashboard" && Model.Options.TryGetValue("blocks", out var dashboardBlocks))
+    {
+        <div><label for="dash-block">Blok</label><select id="dash-block" name="blockId">
+            <option value="">Tüm bloklar</option>
+            @foreach (var row in dashboardBlocks.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.BlockId))">@row[1]</option> }
+        </select></div>
+        <div><label for="dash-month">Ay</label><input id="dash-month" name="periodMonth" type="month" value="@Model.PeriodMonth" /></div>
+        <div><label for="dash-year">Yıl</label><input id="dash-year" name="periodYear" type="number" min="1900" max="9999" value="@Model.PeriodYear" /></div>
+    }
     @if (filterDates && !(Model.Section == "reports" && Model.Report == "Debt"))
     {
         <div><label for="from">Başlangıç</label><input id="from" name="fromDate" type="date" value="@Model.FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
         <div><label for="to">Bitiş</label><input id="to" name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
     }
     <button type="submit" class="quiet">Uygula</button>
+    @if (Model.Section == "dashboard")
+    {
+        <small class="filter-help">Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır.</small>
+    }
 </form>
 
 @if (!Model.ActiveSite && Model.Section != "sites")
 {
     <section class="panel empty">Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz.</section>
 }
-else if (Model.Section == "dashboard" && Model.Tables.Count >= 5)
+else if (Model.Section == "dashboard" && Model.Tables.Count >= 10)
 {
-    <div class="metric-grid">
-    @foreach (var row in Model.Tables[0].Rows)
-    {
-        var value = Convert.ToDecimal(row[1]);
-        var format = Convert.ToString(row[2]);
-        var label = format == "percent" ? "%" + value.ToString("N2") : format == "money" ? value.ToString("N2") + " ₺" : value.ToString("N0");
-        <article class="metric"><span>@row[0]</span><strong>@label</strong></article>
-    }
-    </div>
-    <div class="chart-grid">
-    @{
-        string[] chartTitles = ["Aylık tahakkuk ve tahsilat","Gider dağılımı","Arıza durumları"];
-        string[] chartTypes = ["bar","doughnut","doughnut"];
-    }
-    @for (var index = 0; index < chartTitles.Length; index++)
-    {
-        var table = Model.Tables[index + 1];
-        <section class="panel chart-panel" data-chart="@chartTypes[index]">
-            <h2>@chartTitles[index]</h2>
-            @if (table.Rows.Count == 0) { <div class="empty">Grafik için veri bulunamadı.</div> }
-            else
-            {
-                <div class="chart-frame"><canvas role="img" aria-label="@chartTitles[index]"></canvas></div>
-                <details><summary>Veri tablosu</summary>
-                    <table class="chart-data"><thead><tr>@foreach (var column in table.Columns) { <th>@column</th> }</tr></thead>
-                    <tbody>@foreach (var row in table.Rows) {
-                        <tr>@for (var col = 0; col < row.Length; col++) {
-                            <td data-value="@WorkspaceFields.FormValue(row[col])">@TableView.Display(row[col], table.Columns[col])</td>
-                        }</tr>
-                    }</tbody></table>
-                </details>
-            }
-        </section>
-    }
-    </div>
-    <div id="alerts"><partial name="_DataTable" model='new TableView(Model.Tables[4], "Etkin uyarılar")' /></div>
+    <partial name="_Dashboard" model="Model" />
 }
 else
 {
-    @if (Model.Fields.Length > 0)
+    @if (Model.Section == "payments" && Model.UnitId is null)
+    {
+        <p class="panel">Ödeme kaydetmeden önce bağımsız bölümü seçip güncel borcu görüntüleyin.</p>
+    }
+    @if (Model.Section == "payments" && Model.UnitId is not null && Model.Tables.Count > 4)
+    {
+        <partial name="_DataTable" model='new TableView(Model.Tables[4], "Ödeme öncesi güncel borç")' />
+    }
+    @if (Model.Fields.Length > 0 && (Model.Section != "payments" || Model.UnitId is not null))
     {
         <section class="panel entry">
             <h2>@(Model.Editing is null ? Model.Section switch { "dues" => "Dönem tahakkuku oluştur", "expenses" => "Gider kaydet", "payments" => "Ödeme kaydet", _ => "Yeni kayıt" } : "Kaydı düzenle")</h2>
@@ -140,7 +129,8 @@ else
                 {
                     <input type="hidden" name="OperationId" value="@(Model.OperationId == Guid.Empty ? Guid.NewGuid() : Model.OperationId)" />
                 }
-                <partial name="_Fields" model='new FormView(Model.Fields, Model.Options, Model.DefaultValue, "main")' />
+                @if (Model.Section == "payments") { <input type="hidden" name="Input[unit]" value="@Model.UnitId" /> }
+                <partial name="_Fields" model='new FormView(Model.Fields.Where(field => Model.Section != "payments" || field.Key != "unit").ToArray(), Model.Options, Model.DefaultValue, "main")' />
                 <button class="primary" type="submit">@(Model.Section == "dues" ? "Tahakkuk oluştur" : "Kaydet")</button>
                 @if (Model.Editing is not null)
                 {
@@ -172,8 +162,13 @@ else
         };
     @for (var index = 0; index < Model.Tables.Count; index++)
     {
-        if (Model.Section == "payments" && index > 0 && Model.UnitId is null) { continue; }
+        if (Model.Section == "payments" && (index > 0 && Model.UnitId is null || index == 4)) { continue; }
         if (Model.Section == "maintenance" && index > 0 && Model.RecordId is null) { continue; }
+        if (Model.Section == "maintenance" && index == 1)
+        {
+            <partial name="_StatusTimeline" model="Model.Tables[index]" />
+            continue;
+        }
         var edit = index == 0 && (definitions || Model.Section is "residents" or "maintenance");
         var details = Model.Section == "payments" && index == 2;
         <partial name="_DataTable" model='new TableView(Model.Tables[index], headings.ElementAtOrDefault(index), Model.Section, Model.SiteId, Model.UnitId, Model.PageNo, edit, definitions && index == 0, details)' />
@@ -193,7 +188,7 @@ else
             </form></details>
         }
     }
-    @if (pageable && (Model.PageNo > 1 || Model.Tables.FirstOrDefault()?.Rows.Count == 20))
+    @if (pageable && (Model.PageNo > 1 || Model.HasNext))
     {
         <nav class="pagination" aria-label="Sayfalama">
             @if (Model.PageNo > 1)
@@ -202,7 +197,7 @@ else
                    asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a>
             }
             <span>Sayfa @Model.PageNo</span>
-            @if (Model.Tables.FirstOrDefault()?.Rows.Count == 20)
+            @if (Model.HasNext)
             {
                 <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-unitId="@Model.UnitId"
                    asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a>

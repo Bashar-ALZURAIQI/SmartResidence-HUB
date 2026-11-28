@@ -15,6 +15,12 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
     [BindProperty(SupportsGet = true)] public int? UnitId { get; set; }
     [BindProperty(SupportsGet = true)] public int? TypeId { get; set; }
     [BindProperty(SupportsGet = true)] public int? BlockId { get; set; }
+    [BindProperty(SupportsGet = true)] public string? PeriodMonth { get; set; }
+    [BindProperty(SupportsGet = true)] public int? PeriodYear { get; set; }
+    public DateOnly? EffectiveFrom { get; private set; }
+    public DateOnly? EffectiveTo { get; private set; }
+    public string DashboardPeriod => EffectiveFrom is null && EffectiveTo is null
+        ? "Tüm tarihler" : $"{EffectiveFrom?.ToString("dd.MM.yyyy") ?? "Başlangıç"} – {EffectiveTo?.ToString("dd.MM.yyyy") ?? "Bugüne dek"}";
     [BindProperty(SupportsGet = true)] public int? RecordId { get; set; }
     [BindProperty(SupportsGet = true)] public int PageNo { get; set; } = 1;
     [BindProperty(SupportsGet = true)] public string? Search { get; set; }
@@ -43,6 +49,8 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
     public object?[]? Editing { get; private set; }
     public Field[] Fields => WorkspaceFields.For(Section, Editing is not null);
     public bool ActiveSite { get; private set; }
+    private int? SavedRecordId { get; set; }
+    public bool HasNext => Tables.FirstOrDefault() is { } first && (first.Total is int total ? PageNo * 20 < total : first.Rows.Count == 20);
     private int Actor => AccountService.Actor(User);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken token)
@@ -50,7 +58,7 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
         if (!WorkspaceFields.Sections.ContainsKey(Section)) return NotFound();
         if (ModelState.Any(entry => entry.Value?.Errors.Count > 0 && entry.Key is
             (nameof(Section) or nameof(SiteId) or nameof(UnitId) or nameof(TypeId) or nameof(BlockId)
-             or nameof(RecordId) or nameof(PageNo) or nameof(Search) or nameof(FromDate) or nameof(ToDate) or nameof(Report))))
+             or nameof(PeriodMonth) or nameof(PeriodYear) or nameof(RecordId) or nameof(PageNo) or nameof(Search) or nameof(FromDate) or nameof(ToDate) or nameof(Report))))
         {
             logger.LogWarning("Filtre doğrulama alanları: {Fields}", string.Join(", ", ModelState.Where(entry => entry.Value?.Errors.Count > 0).Select(entry => entry.Key)));
             return BadRequest("Filtre bilgileri geçersiz.");
@@ -98,7 +106,7 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
 
             Notice = "İşlem kaydedildi.";
             var nextSite = Section == "sites" && Operation == "delete" ? 0 : SiteId;
-            return RedirectToPage(new { section = Section, siteId = nextSite, unitId = UnitId, report = Report });
+            return RedirectToPage(new { section = Section, siteId = nextSite, unitId = UnitId, report = Report, recordId = SavedRecordId });
         }
         catch (UnauthorizedAccessException)
         {
@@ -136,9 +144,11 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
             for (var index = 0; index < keys.Length; index++) Options[keys[index]] = values[index];
         }
         if (FromDate > ToDate) throw new FormatException("Başlangıç tarihi bitiş tarihini aşamaz.");
+        if (Section == "dashboard") ApplyDashboardPeriod();
         Tables = Section switch
         {
-            "dashboard" => await database.CallAsync("dbo.usp_WebDashboard", token, Param("@ActorUserId", Actor), Param("@SiteId", SiteId)),
+            "dashboard" => await database.CallAsync("dbo.usp_WebDashboardAnalytics", token, Param("@ActorUserId", Actor), Param("@SiteId", SiteId),
+                Param("@BlockId", BlockId), Param("@FromDate", EffectiveFrom), Param("@ToDate", EffectiveTo)),
             "reports" => await database.CallAsync("dbo.usp_GetSiteReport", token, Param("@ActorUserId", Actor), Param("@SiteId", SiteId),
                 Param("@Report", Report), Param("@FromDate", FromDate), Param("@ToDate", ToDate), Param("@BlockId", BlockId), Param("@UnitId", UnitId)),
             _ => await database.CallAsync("dbo.usp_WebAdminRead", token, Param("@ActorUserId", Actor), Param("@SiteId", SiteId),
@@ -149,9 +159,30 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
             Editing = Tables[0].Rows.FirstOrDefault(row => row[0] is int candidate && candidate == id);
     }
 
+    private void ApplyDashboardPeriod()
+    {
+        EffectiveFrom = FromDate;
+        EffectiveTo = ToDate;
+        if (FromDate is not null || ToDate is not null) return;
+        if (!string.IsNullOrEmpty(PeriodMonth))
+        {
+            if (!DateOnly.TryParseExact(PeriodMonth + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out var first))
+                throw new FormatException("Ay seçimi geçersiz.");
+            EffectiveFrom = first;
+            EffectiveTo = new(first.Year, first.Month, DateTime.DaysInMonth(first.Year, first.Month));
+        }
+        else if (PeriodYear is int year)
+        {
+            if (year is < 1900 or > 9999) throw new FormatException("Yıl 1900 ile 9999 arasında olmalıdır.");
+            EffectiveFrom = new(year, 1, 1);
+            EffectiveTo = new(year, 12, 31);
+        }
+    }
+
     private async Task SaveAsync(CancellationToken token)
     {
-        async Task Call(string procedure, params SqlParameter[] arguments) =>
+        async Task<List<SqlResult>> Call(string procedure, params SqlParameter[] arguments) =>
             await database.CallAsync("dbo." + procedure, token, [Param("@ActorUserId", Actor), .. arguments]);
 
         switch (Operation)
@@ -181,10 +212,12 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
                     Param("@DocumentNumber", Value("document",80)));
                 break;
             case "payment" when Section == "payments":
-                UnitId = Scoped("units","unit");
+                var paymentUnit = Scoped("units","unit");
+                if (UnitId != paymentUnit) throw new FormatException("Önce bölümün güncel borcunu görüntüleyin.");
                 if (OperationId == Guid.Empty) throw new FormatException("Ödeme işlem kimliği eksik.");
-                await Call("usp_RecordPaymentAndAllocate", Param("@UnitId", UnitId), Param("@Amount", Amount("amount")),
+                var receipt = await Call("usp_RecordPaymentAndAllocate", Param("@UnitId", UnitId), Param("@Amount", Amount("amount")),
                     Param("@PaymentMethod", Value("method",24)), Param("@OperationId", OperationId));
+                SavedRecordId = Convert.ToInt32(receipt[0].Rows[0][0]);
                 break;
             case "maintenance" when Section == "maintenance":
                 if (Editing is null || !Equals(Editing[0], ItemId)) throw new UnauthorizedAccessException();

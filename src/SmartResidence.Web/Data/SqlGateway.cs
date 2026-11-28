@@ -3,7 +3,7 @@ using Microsoft.Data.SqlClient;
 
 namespace SmartResidence.Web.Data;
 
-public sealed record SqlResult(string[] Columns, List<object?[]> Rows)
+public sealed record SqlResult(string[] Columns, List<object?[]> Rows, int? Total = null)
 {
     public static readonly SqlResult Empty = new([], []);
 }
@@ -57,7 +57,9 @@ public sealed class SqlGateway(IConfiguration configuration)
         do
         {
             if (reader.FieldCount == 0) continue;
-            var names = Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).ToArray();
+            var hasTotal = reader.GetName(reader.FieldCount - 1) == "__Total";
+            var names = Enumerable.Range(0, reader.FieldCount - (hasTotal ? 1 : 0)).Select(reader.GetName).ToArray();
+            int? total = null;
             var rows = new List<object?[]>();
             while (await reader.ReadAsync(token))
             {
@@ -65,9 +67,10 @@ public sealed class SqlGateway(IConfiguration configuration)
                 for (var index = 0; index < names.Length; index++)
                     row[index] = reader.IsDBNull(index) ? null : reader.GetValue(index);
                 rows.Add(row);
+                if (hasTotal) total = reader.GetInt32(names.Length);
             }
 
-            tables.Add(new SqlResult(names, rows));
+            tables.Add(new SqlResult(names, rows, total));
         } while (await reader.NextResultAsync(token));
 
         return tables;

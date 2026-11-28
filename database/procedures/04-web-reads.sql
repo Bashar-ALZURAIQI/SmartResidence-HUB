@@ -27,7 +27,7 @@ BEGIN
     DECLARE @Offset int=(CASE WHEN @Page BETWEEN 1 AND 10000 THEN @Page ELSE 1 END-1)*20;
     IF @Area='Site'
     BEGIN
-        SELECT s.SiteId AS [Kimlik],s.Code AS [Kod],s.Name AS [Ad],s.IsActive AS [Etkin]
+        SELECT s.SiteId AS [Kimlik],s.Code AS [Kod],s.Name AS [Ad],s.IsActive AS [Etkin],COUNT(*) OVER() AS [__Total]
         FROM dbo.Sites s JOIN dbo.Users u ON u.UserId=@ActorUserId AND u.IsActive=1
         WHERE EXISTS (SELECT 1 FROM dbo.UserRoles ur JOIN dbo.Roles r ON r.RoleId=ur.RoleId
             WHERE ur.SiteId=s.SiteId AND ur.UserId=u.UserId AND r.Code='SiteAdministrator')
@@ -39,30 +39,30 @@ BEGIN
         THROW 52001,N'Etkin site ve yönetici yetkisi gerekir.',1;
 
     IF @Area='Block'
-        SELECT BlockId AS [Kimlik],Name AS [Ad],IsActive AS [Etkin] FROM dbo.Blocks
+        SELECT BlockId AS [Kimlik],Name AS [Ad],IsActive AS [Etkin],COUNT(*) OVER() AS [__Total] FROM dbo.Blocks
         WHERE SiteId=@SiteId AND (@Search IS NULL OR Name LIKE N'%'+@Search+N'%')
         ORDER BY Name,BlockId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
     ELSE IF @Area='Unit'
         SELECT u.UnitId AS [Kimlik],u.UnitNumber AS [Numara],u.BlockId AS [Blok kimliği],b.Name AS [Blok],u.UnitTypeId AS [Tür kimliği],
-            t.Name AS [Tür],u.Floor AS [Kat],u.GrossArea AS [Brüt alan],u.IsActive AS [Etkin]
+            t.Name AS [Tür],u.Floor AS [Kat],u.GrossArea AS [Brüt alan],u.IsActive AS [Etkin],COUNT(*) OVER() AS [__Total]
         FROM dbo.Units u JOIN dbo.Blocks b ON b.BlockId=u.BlockId JOIN dbo.UnitTypes t ON t.UnitTypeId=u.UnitTypeId
         WHERE u.SiteId=@SiteId AND (@Search IS NULL OR u.UnitNumber LIKE N'%'+@Search+N'%' OR b.Name LIKE N'%'+@Search+N'%')
         ORDER BY b.Name,u.UnitNumber,u.UnitId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
     ELSE IF @Area='UnitType'
-        SELECT UnitTypeId AS [Kimlik],Name AS [Ad] FROM dbo.UnitTypes WHERE @Search IS NULL OR Name LIKE N'%'+@Search+N'%'
+        SELECT UnitTypeId AS [Kimlik],Name AS [Ad],COUNT(*) OVER() AS [__Total] FROM dbo.UnitTypes WHERE @Search IS NULL OR Name LIKE N'%'+@Search+N'%'
         ORDER BY Name,UnitTypeId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
     ELSE IF @Area='ExpenseType'
-        SELECT ExpenseTypeId AS [Kimlik],Name AS [Ad] FROM dbo.ExpenseTypes WHERE @Search IS NULL OR Name LIKE N'%'+@Search+N'%'
+        SELECT ExpenseTypeId AS [Kimlik],Name AS [Ad],COUNT(*) OVER() AS [__Total] FROM dbo.ExpenseTypes WHERE @Search IS NULL OR Name LIKE N'%'+@Search+N'%'
         ORDER BY Name,ExpenseTypeId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
     ELSE IF @Area='Tariff'
         SELECT t.TariffId AS [Kimlik],t.UnitTypeId AS [Tür kimliği],u.Name AS [Tür],t.TariffYear AS [Yıl],
-            t.MonthlyAmount AS [Aylık tutar],t.DueDay AS [Vade günü]
+            t.MonthlyAmount AS [Aylık tutar],t.DueDay AS [Vade günü],COUNT(*) OVER() AS [__Total]
         FROM dbo.DuesTariffs t JOIN dbo.UnitTypes u ON u.UnitTypeId=t.UnitTypeId
         WHERE t.SiteId=@SiteId AND (@TypeId IS NULL OR t.UnitTypeId=@TypeId) AND (@Search IS NULL OR u.Name LIKE N'%'+@Search+N'%')
         ORDER BY t.TariffYear DESC,u.Name,t.TariffId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
     ELSE IF @Area='Residents'
     BEGIN
-        SELECT r.ResidentId AS [Kimlik],r.FullName AS [Ad soyad],r.Phone AS [Telefon],r.Email AS [E-posta]
+        SELECT r.ResidentId AS [Kimlik],r.FullName AS [Ad soyad],r.Phone AS [Telefon],r.Email AS [E-posta],COUNT(*) OVER() AS [__Total]
         FROM dbo.Residents r WHERE (@Search IS NULL OR r.FullName LIKE N'%'+@Search+N'%')
           AND EXISTS (SELECT 1 FROM dbo.UnitResidents ur JOIN dbo.Units u ON u.UnitId=ur.UnitId
             WHERE ur.ResidentId=r.ResidentId AND u.SiteId=@SiteId AND (@UnitId IS NULL OR u.UnitId=@UnitId))
@@ -70,7 +70,7 @@ BEGIN
         SELECT ur.UnitResidentId AS [Kimlik],r.FullName AS [Sakin],CONCAT(b.Name,N' / ',u.UnitNumber) AS [Bölüm],
             CASE ur.RelationshipType WHEN 'Owner' THEN N'Malik' ELSE N'Kiracı' END AS [İlişki],
             ur.StartDate AS [Başlangıç],ur.EndDate AS [Bitiş],
-            CASE WHEN ur.StartDate>@Today THEN N'Gelecek' WHEN ur.EndDate<@Today THEN N'Geçmiş' ELSE N'Etkin' END AS [Durum]
+            CASE WHEN ur.StartDate>@Today THEN N'Gelecek' WHEN ur.EndDate<@Today THEN N'Geçmiş' ELSE N'Etkin' END AS [Durum],COUNT(*) OVER() AS [__Total]
         FROM dbo.UnitResidents ur JOIN dbo.Units u ON u.UnitId=ur.UnitId JOIN dbo.Blocks b ON b.BlockId=u.BlockId
         JOIN dbo.Residents r ON r.ResidentId=ur.ResidentId
         WHERE u.SiteId=@SiteId AND (@UnitId IS NULL OR ur.UnitId=@UnitId) AND (@Search IS NULL OR r.FullName LIKE N'%'+@Search+N'%')
@@ -81,19 +81,19 @@ BEGIN
         SELECT a.AccrualId AS [Kimlik],u.UnitNumber AS [Bölüm],a.BillingPeriod AS [Dönem],a.DueDate AS [Vade],
             a.AccruedAmount AS [Tahakkuk],t.MonthlyAmount AS [Güncel tarife],
             CASE WHEN a.ClosedOn IS NOT NULL THEN N'Ödendi' WHEN EXISTS(SELECT 1 FROM dbo.PaymentAllocations pa WHERE pa.AccrualId=a.AccrualId)
-                THEN N'Kısmi ödeme' ELSE N'Ödenmedi' END AS [Durum]
+                THEN N'Kısmi ödeme' ELSE N'Ödenmedi' END AS [Durum],COUNT(*) OVER() AS [__Total]
         FROM dbo.DuesAccruals a JOIN dbo.Units u ON u.UnitId=a.UnitId JOIN dbo.DuesTariffs t ON t.TariffId=a.TariffId
         WHERE a.SiteId=@SiteId AND (@TypeId IS NULL OR u.UnitTypeId=@TypeId)
           AND (@FromDate IS NULL OR a.BillingPeriod>=@FromDate) AND (@ToDate IS NULL OR a.BillingPeriod<=@ToDate)
         ORDER BY a.BillingPeriod DESC,a.AccrualId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
-        SELECT t.TariffYear AS [Yıl],u.Name AS [Bölüm türü],t.MonthlyAmount AS [Aylık tutar],t.DueDay AS [Vade günü]
+        SELECT t.TariffYear AS [Yıl],u.Name AS [Bölüm türü],t.MonthlyAmount AS [Aylık tutar],t.DueDay AS [Vade günü],COUNT(*) OVER() AS [__Total]
         FROM dbo.DuesTariffs t JOIN dbo.UnitTypes u ON u.UnitTypeId=t.UnitTypeId
         WHERE t.SiteId=@SiteId AND (@TypeId IS NULL OR u.UnitTypeId=@TypeId)
           AND (@FromDate IS NULL OR t.TariffYear=YEAR(@FromDate)) ORDER BY t.TariffYear DESC,u.Name;
     END
     ELSE IF @Area='Expenses'
         SELECT e.ExpenseDate AS [Tarih],t.Name AS [Tür],e.Description AS [Açıklama],e.Amount AS [Tutar],
-            e.DocumentNumber AS [Belge],a.Name AS [Hesap]
+            e.DocumentNumber AS [Belge],a.Name AS [Hesap],COUNT(*) OVER() AS [__Total]
         FROM dbo.Expenses e JOIN dbo.Accounts a ON a.AccountId=e.AccountId JOIN dbo.ExpenseTypes t ON t.ExpenseTypeId=e.ExpenseTypeId
         WHERE a.SiteId=@SiteId AND (@TypeId IS NULL OR e.ExpenseTypeId=@TypeId)
           AND (@FromDate IS NULL OR e.ExpenseDate>=@FromDate) AND (@ToDate IS NULL OR e.ExpenseDate<=@ToDate)
@@ -102,7 +102,7 @@ BEGIN
     BEGIN
         IF @UnitId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.Units WHERE UnitId=@UnitId AND SiteId=@SiteId)
             THROW 52001,N'Bağımsız bölüm bu site kapsamında değil.',1;
-        SELECT u.UnitNumber AS [Bölüm],b.Name AS [Blok],d.OutstandingDebt AS [Kalan borç],d.LateFeeReviewAmount AS [İnceleme farkı]
+        SELECT u.UnitNumber AS [Bölüm],b.Name AS [Blok],d.OutstandingDebt AS [Kalan borç],d.LateFeeReviewAmount AS [İnceleme farkı],COUNT(*) OVER() AS [__Total]
         FROM dbo.Units u JOIN dbo.Blocks b ON b.BlockId=u.BlockId CROSS APPLY dbo.fn_GetUnitOutstandingDebt(u.UnitId,@Today) d
         WHERE u.SiteId=@SiteId AND (@UnitId IS NULL OR u.UnitId=@UnitId)
         ORDER BY b.Name,u.UnitNumber,u.UnitId OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
@@ -119,13 +119,17 @@ BEGIN
         FROM dbo.PaymentAllocations pa JOIN dbo.Payments p ON p.PaymentId=pa.PaymentId
         JOIN dbo.DuesAccruals a ON a.AccrualId=pa.AccrualId
         WHERE p.UnitId=@UnitId AND (@Id IS NULL OR p.PaymentId=@Id) ORDER BY p.PaymentId DESC,a.BillingPeriod;
+        SELECT COALESCE(SUM(PrincipalDue),0) AS [Kalan anapara],COALESCE(SUM(LateFeeDue),0) AS [Kalan gecikme],
+               COALESCE(SUM(PrincipalDue+LateFeeDue),0) AS [Güncel borç],
+               COALESCE(SUM(LateFeeReviewAmount),0) AS [İnceleme farkı]
+        FROM dbo.fn_GetAccrualBalances(@UnitId,@Today);
     END
     ELSE IF @Area='Maintenance'
     BEGIN
         SELECT r.RequestId AS [Kimlik],u.UnitNumber AS [Bölüm],c.Name AS [Kategori],r.Description AS [Açıklama],
             r.Priority AS [Öncelik],r.Status AS [Durum],r.AssignedStaffId AS [Görevli kimliği],s.FullName AS [Görevli],
             r.OpenedAt AS [Açılış],r.TargetDate AS [Hedef],r.ResolutionNote AS [Çözüm],
-            CONVERT(bit,CASE WHEN r.Status IN ('Open','InProgress') AND r.TargetDate<@Today THEN 1 ELSE 0 END) AS [Gecikmiş]
+            CONVERT(bit,CASE WHEN r.Status IN ('Open','InProgress') AND r.TargetDate<@Today THEN 1 ELSE 0 END) AS [Gecikmiş],COUNT(*) OVER() AS [__Total]
         FROM dbo.MaintenanceRequests r JOIN dbo.Units u ON u.UnitId=r.UnitId
         JOIN dbo.MaintenanceCategories c ON c.CategoryId=r.CategoryId LEFT JOIN dbo.Staff s ON s.StaffId=r.AssignedStaffId
         WHERE r.SiteId=@SiteId AND (@Id IS NULL OR r.RequestId=@Id) AND (@UnitId IS NULL OR r.UnitId=@UnitId)
@@ -137,7 +141,7 @@ BEGIN
         WHERE r.SiteId=@SiteId AND r.RequestId=@Id ORDER BY h.ChangedAt DESC,h.HistoryId DESC;
     END
     ELSE IF @Area='Announcements'
-        SELECT a.Title AS [Başlık],a.Body AS [Duyuru],COALESCE(u.UnitNumber,N'Tüm site') AS [Kapsam],a.PublishedAt AS [Tarih]
+        SELECT a.Title AS [Başlık],a.Body AS [Duyuru],COALESCE(u.UnitNumber,N'Tüm site') AS [Kapsam],a.PublishedAt AS [Tarih],COUNT(*) OVER() AS [__Total]
         FROM dbo.Announcements a LEFT JOIN dbo.Units u ON u.UnitId=a.UnitId
         WHERE a.SiteId=@SiteId AND (@Search IS NULL OR a.Title LIKE N'%'+@Search+N'%')
         ORDER BY a.PublishedAt DESC,a.AnnouncementId DESC OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;

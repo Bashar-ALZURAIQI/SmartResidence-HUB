@@ -21,3 +21,7 @@ Sonraki adım pano, tablo, ödeme ve sakin arayüzü regresyonunu ve görsel kon
 CMD düzeltmesi dd5133f ile yayımlandı. Eski Start-LocalWeb.ps1 komutu CMD akışına yönlendirildi ve eski hesabı geri yüklemiyor. Eski hesap komutunun yeni DPAPI değerine eriştiği doğrulandı. SQL regresyonu 52 + 7, eşzamanlılık 3 PASS.
 
 Eski yol düzeltmesi fe4463f ile yayımlandı. CMD başlatma/durdurma kilidi ve kapanış kimliği denetimi gerçek CMD ile sınandı. Başlatma, SQL sağlık denetimi, düzenli kapanış ve başka dinleyiciyi koruma geçti.
+
+## Pano ve ekran akışları
+
+Önceki doğrulanan push 04c5b74. Dönem ve blok filtreli pano, sekiz SQL grafiği, özet önceliği, SQL satır toplamlı tablolar, ödeme öncesi/sonrası görünümü, bakım geçmişi ve sakin bölümleri çalıştı. 49 HTTP ve 6 Phase 5 Edge kontrolü geçti. Boş Razor doğrulama özeti varsayılan satır içi stil üretiyordu. Özet yalnızca hata olduğunda yazdırılarak CSP değiştirilmeden çözüldü. Phase 5 görüntüleri yerel olarak yakalandı. Sonraki adım kanıtları ve Türkçe belgeleri kapatmak.
