@@ -1,6 +1,7 @@
 -- Phase 6 web uzantılarını yerel proje veritabanına ekler.
 :On Error exit
 IF DB_NAME() NOT IN (N'SmartResidenceDB',N'SmartResidenceDB_Phase3Test',N'SmartResidenceDB_Phase6Regression')
+   AND DB_NAME() NOT LIKE N'SmartResidenceDB[_]Isolated[_]%'
     THROW 53000,N'Phase 6 işlemi için yerel proje veya test veritabanını seçin.',1;
 IF DATABASE_PRINCIPAL_ID(N'SmartResidenceWeb') IS NULL
     THROW 53011,N'Önce yerel web rolünü hazırlayın.',1;

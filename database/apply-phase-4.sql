@@ -1,6 +1,7 @@
 -- Depo kökünde sqlcmd ile çalıştırın. -d ile açıkça proje veritabanını seçin.
 :On Error exit
 IF DB_NAME() NOT IN (N'SmartResidenceDB',N'SmartResidenceDB_Phase3Test')
+   AND DB_NAME() NOT LIKE N'SmartResidenceDB[_]Isolated[_]%'
     THROW 53000,N'Web SQL nesneleri için proje veritabanını seçin.',1;
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

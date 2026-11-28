@@ -1,5 +1,6 @@
 using System.Data;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using static SmartResidence.Web.Data.SqlGateway;
@@ -11,7 +12,9 @@ internal static class LocalProvisioner
     public static async Task RunAsync(IConfiguration config)
     {
         var setting = new SqlConnectionStringBuilder(config.GetConnectionString("SmartResidence"));
-        if (!setting.IntegratedSecurity || setting.InitialCatalog is not ("SmartResidenceDB" or "SmartResidenceDB_Phase3Test"))
+        var isProjectDatabase = setting.InitialCatalog is "SmartResidenceDB" or "SmartResidenceDB_Phase3Test"
+            || Regex.IsMatch(setting.InitialCatalog, @"\ASmartResidenceDB_Isolated_[a-zA-Z0-9_]{1,48}\z");
+        if (!setting.IntegratedSecurity || !isProjectDatabase)
             throw new InvalidOperationException("Yalnızca yerel proje veritabanı ve Windows kimliği kullanılabilir.");
 
         var appSecret = config["Database:ApplicationRolePassword"];

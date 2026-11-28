@@ -48,6 +48,8 @@ Windows'ta depo kökünde START.cmd dosyasına çift tıklayın. Mevcut SmartRes
 
 Yerel adres http://127.0.0.1:5094.
 
+[Windows kurulumu ve ayrı sentetik SQL ortamı](docs/INSTALLATION_GUIDE.md)
+
 - [Kullanıcı kılavuzu](docs/USER_GUIDE.md)
 - [Web mimarisi](docs/WEB_ARCHITECTURE.md)
 - [Yetki modeli](docs/AUTHORIZATION_MODEL.md)

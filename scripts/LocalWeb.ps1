@@ -8,16 +8,35 @@ trap {
 $root=Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'LocalWebState.ps1')
 Set-Location -LiteralPath $root
+$project=Join-Path $root 'src/SmartResidence.Web'
+$exe=Join-Path $project 'bin/Release/net10.0/SmartResidence.Web.exe'
+$server='.\SQLEXPRESS'
+$database='SmartResidenceDB'
+$port=5094
+if($env:SMARTRESIDENCE_SQL_INSTANCE){
+    $server=$env:SMARTRESIDENCE_SQL_INSTANCE
+    if($server -notmatch '^(?:\.|localhost|\(local\)|[a-zA-Z0-9][a-zA-Z0-9.-]*)(?:\\[a-zA-Z0-9_]+)?$'){
+        throw 'SQL Server örneği sunucu veya sunucu\örnek biçiminde olmalıdır.'
+    }
+}
+if($env:SMARTRESIDENCE_LOCAL_PORT){
+    if(![int]::TryParse($env:SMARTRESIDENCE_LOCAL_PORT,[ref]$port) -or $port -lt 1024 -or $port -gt 65535){
+        throw 'Yerel bağlantı noktası 1024 ile 65535 arasında olmalıdır.'
+    }
+}
+if($env:SMARTRESIDENCE_LOCAL_DATABASE){
+    $database=$env:SMARTRESIDENCE_LOCAL_DATABASE
+    if($database -notmatch '^SmartResidenceDB_Isolated_[a-zA-Z0-9_]{1,48}$'){
+        throw 'Ayrı yerel veritabanı adı SmartResidenceDB_Isolated_ ile başlamalıdır.'
+    }
+}
+$url="http://127.0.0.1:$port"
 $local=Join-Path $root 'submission-local'
+$packageRevision=Join-Path $local 'web-package-version.txt'
+if($env:SMARTRESIDENCE_LOCAL_DATABASE){$local=Join-Path $local $database}
 $credentials=Join-Path $local 'phase5-credentials.clixml'
 $receipt=Join-Path $local 'web-process.json'
 $revision=Join-Path $local 'web-sql-version.txt'
-$project=Join-Path $root 'src/SmartResidence.Web'
-$packageRevision=Join-Path $local 'web-package-version.txt'
-$exe=Join-Path $project 'bin/Release/net10.0/SmartResidence.Web.exe'
-$url='http://127.0.0.1:5094'
-$server='.\SQLEXPRESS'
-$database='SmartResidenceDB'
 
 
 function Confirm-Result([string]$Message) { if($LASTEXITCODE -ne 0){throw $Message} }
@@ -74,8 +93,8 @@ if($owned){
 }
 $listener=New-Object Net.Sockets.TcpClient
 try {
-    try {$listener.Connect('127.0.0.1',5094)} catch [Net.Sockets.SocketException] {}
-    if($listener.Connected){throw '5094 bağlantı noktası başka bir süreç tarafından kullanılıyor.'}
+    try {$listener.Connect('127.0.0.1',$port)} catch [Net.Sockets.SocketException] {}
+    if($listener.Connected){throw "$port bağlantı noktası başka bir süreç tarafından kullanılıyor."}
 } finally {$listener.Dispose()}
 
 [IO.Directory]::CreateDirectory($local)|Out-Null
@@ -89,7 +108,7 @@ if(!(Test-Path -LiteralPath $credentials)){
 $stored=Import-Clixml -LiteralPath $credentials
 $env:ASPNETCORE_URLS=$url
 $env:ASPNETCORE_ENVIRONMENT='Production'
-$env:ConnectionStrings__SmartResidence="Server=$server;Database=$database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True"
+$env:ConnectionStrings__SmartResidence="Server=$server;Database=$database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=5"
 $env:Database__ApplicationRolePassword=$stored.Role.GetNetworkCredential().Password
 if(!$env:Documents__Root){$env:Documents__Root=Join-Path $local 'documents'}
 $packageFingerprint=(Get-FileHash -LiteralPath (Join-Path $project 'SmartResidence.Web.csproj')).Hash
@@ -106,9 +125,9 @@ $entry='database/apply-phase-4.sql'
 $extension='database/apply-phase-6.sql'
 $inputs=@($entry,$extension)
 foreach($line in Get-Content -LiteralPath $entry,$extension){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
-$fingerprint=($inputs | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash}) -join ':'
+$fingerprint=(@($server,$database)+@($inputs | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash})) -join ':'
 if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revision).Trim() -ne $fingerprint){
-    $backupSql="DECLARE @File nvarchar(4000)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\SmartResidenceDB_Web_',NEWID(),N'.bak'); BACKUP DATABASE SmartResidenceDB TO DISK=@File WITH COPY_ONLY,CHECKSUM; RESTORE VERIFYONLY FROM DISK=@File WITH CHECKSUM;"
+    $backupSql="DECLARE @File nvarchar(4000)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\${database}_Web_',NEWID(),N'.bak'); BACKUP DATABASE [$database] TO DISK=@File WITH COPY_ONLY,CHECKSUM; RESTORE VERIFYONLY FROM DISK=@File WITH CHECKSUM;"
     & sqlcmd -S $server -E -C -b -l 5 -d $database -Q $backupSql
     Confirm-Result 'Yerel SQL yedeği doğrulanamadı.'
     & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $entry

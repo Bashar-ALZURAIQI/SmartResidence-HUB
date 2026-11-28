@@ -16,3 +16,9 @@ Mevcut SQL Server Express 17.0.1155.3, SmartResidenceDB uyumluluk düzeyi 170 ve
 | 6 | Kapanış ve yerel sürüm adayı | Güncel regresyon ve GitHub SHA doğrulaması | Bekliyor |
 
 İlk değişen dosya bu kayıttır. Kaynak güvenlik incelemesi henüz tamamlanmadı. Sıradaki adım START.cmd ve SQL kurulum girişlerini inceleyerek izole kurulum yolunu doğrulamaktır. İlk yerel ayrıştırma komutu `Get-Content scripts/LocalWeb.ps1, database/install.sql, database/apply-phase-6.sql` olacaktır.
+
+## Taşınabilir temiz kurulum
+
+Önceki doğrulanmış push 9d85132. GitHub klonu boşluk içeren yeni bir dizine alındı ve bu değişiklikler klonda sınandı. Başlangıçta bin, obj, yerel kimlik bilgisi ve paket klasörü yoktu. Yeni paket dizinine NuGet restore ve Release derlemesi geçti, uyarı ve hata sayısı sıfırdı. Ayrı boş SQL veritabanına akademik şema ve sentetik veri yüklendi. START.cmd SQL yedeğini doğrulayıp web geçişlerini uyguladı. STATUS, ACCOUNTS, ikinci START ve STOP geçti. Edge iki hesabı, sekiz grafiği, raporu, mobil menüyü ve sıfır harici isteği doğruladı. STOP sonrasında asıl uygulama aynı PID ile çalışıyordu. Geçersiz örnek, port ve veritabanı ayarları reddedildi. Test aynı Windows ve SQL Server örneğinde yapıldı.
+
+Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş koruması, yalıtılmış SQL kurulum betiği ve kurulum kılavuzudur. Asıl veritabanına migration uygulanmadı. Öğretim elemanının yerel 14 sayfalık belgesinde SQL 2016, Project D ve K3–K8 yeniden görüldü. Birleşik regresyon ayrı test kopyasında başlatıldı. Sıradaki adım akademik SQL ve uyumluluk denetimidir.

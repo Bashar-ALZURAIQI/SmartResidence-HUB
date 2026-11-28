@@ -1,7 +1,7 @@
 -- Yalnızca boş proje şemasına tek transaction içinde sentetik gösterim verisi eklenir.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
-IF DB_NAME()<>N'SmartResidenceDB'
+IF DB_NAME()<>N'SmartResidenceDB' AND DB_NAME() NOT LIKE N'SmartResidenceDB[_]Isolated[_]%'
     THROW 52200,N'Gösterim verisi yalnızca proje veritabanına yüklenebilir.',1;
 BEGIN TRY
     BEGIN TRANSACTION;
