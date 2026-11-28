@@ -7,7 +7,7 @@ Phase 6 yalnızca yerel SQL Server ve loopback web uygulamasında doğrulandı. 
 | HTTPS ve barındırma | TLS, güvenli çerezler, güvenilir ters vekil, yönetilen kimlik ve dış ağ sınırları |
 | Kimlik ve yetki | Üretim hesabı yaşam döngüsü, operatör rolleri, MFA ve kurtarma süreci |
 | KVKK ve veri | Hukuki değerlendirme, saklama süreleri, erişim ve taleplerin izlenmesi |
-| Dosya güvenliği | Antivirüs veya içerik karantinası, işletim sistemi ACL denetimi, anahtar ve paket güncellemeleri |
+| Dosya güvenliği | Karantina ve tarama, hizmet kimliğine özel ACL ve SQL ile fiziksel dosya mutabakatı. [Yerel güvenlik bulguları](SECURITY_REVIEW.md) |
 | Felaket kurtarma | Şifreli saha dışı yedek, geri yükleme provası, RPO/RTO ve operasyon sorumlusu |
 | Gözlemlenebilirlik | Hizmet sağlığı, güvenli ve kişisel veri içermeyen kayıt, alarm ve olay müdahalesi |
 | Performans | Eşzamanlı kullanıcı, ağ gecikmesi, yoğun yükleme ve uzun süreli çalışma sınaması |

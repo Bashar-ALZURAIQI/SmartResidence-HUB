@@ -38,3 +38,7 @@ Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş 
 ## Paket ve lisans incelemesi
 
 Önceki doğrulanmış push e583f72. NuGet 5 doğrudan ve 23 geçişli pakette, npm dört seçili kitaplık ve bağımlılıklarında bildirim döndürmedi. Doğrudan NuGet lisansları paket manifestlerinden doğrulandı. PDFsharp-MigraDoc 6.2.4 için yayımlanan .NET 10 ve MIT koşulları doğrulandı. Üretim belgesindeki eski bakım ifadesi düzeltildi. Paket değişikliği ve migration yok. Sıradaki adım çalışan izole kopyada yük ve güvenlik doğrulamasıdır.
+
+## Güvenlik ve birleşik doğrulama
+
+Önceki doğrulanmış push d3f468b. Birleşik paket 79 HTTP ve 22 Edge/klavye grubu ile tamamlandı. Gerçek SmartResidenceWeb rolünde tablo okuma ve yazma ile denetim değiştirme izinleri kapalıydı. İzole dosya ACL'sinde genel gruba yazma izni bulundu. Defender sorgusu gerçek zamanlı korumayı kapalı bildirdi ve uygulama taraması doğrulanmadı. Bulgular üretim hazırlığında açık tutuldu, sistem ayarı ve migration değişmedi. Bozuk BAK örneği SQL yedek dizini yazma izni olmadan oluşturulamadı. Ticari temel v0.6.0-commercial-baseline etiketi c193f8f üzerinde GitHub'da doğrulandı.
