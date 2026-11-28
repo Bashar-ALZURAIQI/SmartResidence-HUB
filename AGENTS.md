@@ -6,3 +6,7 @@
 - Kişisel teslim belgelerini submission-local/ altında tut. Öğretim elemanının PDF'sini, sırları ve veritabanı yedeklerini Git dışında tut. Sistem ayarlarını ve Git geçmişini açık onay olmadan değiştirme.
 - Her anlamlı geliştirmede diff'i incele, ilgili testleri çalıştır, Türkçe belgeleri güncelle, güncel dosyaları ve gönderilecek geçmişi hassas bilgi açısından tara. İlgili dosyaları stage et, küçük Türkçe commit'ler oluştur. Yetkilendirilmiş hedefi ve görünürlüğü doğrula. Kullanıcı PUBLIC depoya yalnızca içerik ve yazar üstverisi güvenli ise normal push yapılmasına izin verir. GitHub, DBS tesliminin yerine geçmez. Uzak geçmişi ezme ve force push kullanma. Çalışan main'i koru, özellik dallarını test ve inceleme sonrası birleştir. Hash, dal, test ve push sonucunu bildir. Hassas içerik veya yazar e-postası bulunursa push işlemini durdur.
 - Yalnızca çalıştırılmış testlerin sonucunu kaydet. Öğrenci kendi katkılarını dürüstçe kaydeder, çalışmayı anlar ve sunar. AI yardımı sınırlarını öğretim elemanıyla doğrular. Canlı değişiklik görevi bireyseldir.
+
+## Atomik geliştirme
+
+Bağımsız ve anlamlı her değişiklik için ilgili testi çalıştır, diff ve hassas bilgi denetimlerini yap, ilgili dosyaları stage et ve Türkçe Conventional Commit oluştur. Güvenli yayın koşulları sağlandığında hemen push yap ve uzak SHA'yı yerel SHA ile karşılaştır. Çalışmayan özelliği main dalına birleştirme. Yayın engelini atlama. Git geçmişinde metadata düzeltmesi için ayrı açık onay, yerel yedek ve ağaç, sıra, mesaj ve tarih karşılaştırması gerekir.
