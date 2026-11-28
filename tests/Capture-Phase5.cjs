@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs/promises");
+const { randomUUID } = require("node:crypto");
 
 // Yalnızca yerel sentetik uygulama ve dosyaları doğrulanır.
 async function run() {
@@ -53,6 +54,71 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        if (process.env.SR_TEST_MANAGED_RESIDENT) {
+            const manage = "/Admin/Users?siteId=" + site;
+            await visit(admin, manage);
+            const editor = admin.locator("section.entry form");
+            const username = "sentetik-" + randomUUID();
+            const initial = randomUUID();
+            const changed = randomUUID();
+            const reset = randomUUID();
+            await editor.locator("#Username").fill(username);
+            await editor.locator("#ResidentId").selectOption(process.env.SR_TEST_MANAGED_RESIDENT);
+            await editor.locator("#NewPassword").fill(initial);
+            await editor.locator("#RepeatPassword").fill(initial);
+            await editor.evaluate(form => {
+                const unexpected = document.createElement("input");
+                unexpected.type = "hidden";
+                unexpected.name = "Role";
+                unexpected.value = "SiteAdministrator";
+                form.appendChild(unexpected);
+            });
+            await Promise.all([
+                admin.waitForURL(url => url.searchParams.has("id")),
+                editor.getByRole("button", { name: "Kaydet" }).click()
+            ]);
+            const edit = admin.url();
+            const outside = new URL(edit);
+            outside.searchParams.set("siteId", alternate);
+            assert.equal((await admin.request.get(outside.href)).status(), 404);
+            const self = new URL(edit);
+            self.searchParams.set("id", process.env.SR_TEST_MANAGING_ADMIN);
+            const selfUpdate = await admin.request.post(self.href, { maxRedirects: 0, form: {
+                __RequestVerificationToken: await editor.locator("input[name=__RequestVerificationToken]").inputValue(),
+                Username: username, ResidentId: process.env.SR_TEST_MANAGED_RESIDENT, Active: "false"
+            } });
+            assert.match(selfUpdate.headers().location, /Denied/);
+            const managed = await session(390, 900);
+            const otherSession = await session(1024, 768);
+            async function signManaged(page, password) {
+                await visit(page, "/Account/Login");
+                await page.locator("#Username").fill(username);
+                await page.locator("#Password").fill(password);
+                await Promise.all([page.waitForURL("**/Resident/Portal**"), page.locator("form button[type=submit]").click()]);
+            }
+            await signManaged(managed, initial);
+            await signManaged(otherSession, initial);
+            const blocked = await managed.request.get(origin + manage, { maxRedirects: 0 });
+            assert.match(blocked.headers().location, /Denied/);
+            await visit(managed, "/Account/Password");
+            await managed.locator("#CurrentPassword").fill(initial);
+            await managed.locator("#NewPassword").fill(changed);
+            await managed.locator("#RepeatPassword").fill(changed);
+            await Promise.all([managed.waitForURL("**/Account/Login"), managed.getByRole("button", { name: "Parolayı değiştir" }).click()]);
+            const portal = origin + "/Resident/Portal";
+            assert.match((await otherSession.request.get(portal, { maxRedirects: 0 })).headers().location, /Login/);
+            await signManaged(managed, changed);
+            await editor.locator("#NewPassword").fill(reset);
+            await editor.locator("#RepeatPassword").fill(reset);
+            await editor.getByRole("button", { name: "Kaydet" }).click();
+            assert.match((await managed.request.get(portal, { maxRedirects: 0 })).headers().location, /Login/);
+            await signManaged(managed, reset);
+            await editor.locator("#Active").selectOption("false");
+            await editor.getByRole("button", { name: "Kaydet" }).click();
+            assert.match((await managed.request.get(portal, { maxRedirects: 0 })).headers().location, /Login/);
+            await photo(admin, "kullanicilar-masaustu");
+            console.log("PASS: Sakin hesabı, rol sınırı, site izolasyonu, parola değişimi, yerel sıfırlama ve oturum iptali.");
+        }
         let news;
         if (process.env.SR_TEST_NEWS) {
             news = "/Notifications?siteId=" + site + "&kind=News&sourceId=" + process.env.SR_TEST_NEWS + "&occurrence=0";

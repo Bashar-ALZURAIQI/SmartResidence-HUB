@@ -15,6 +15,7 @@ GO
 :r database/procedures/09-maintenance-photos.sql
 :r database/procedures/10-staff.sql
 :r database/procedures/11-notifications.sql
+:r database/procedures/12-users.sql
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebDocuments TO SmartResidenceWeb;
@@ -39,5 +40,15 @@ GRANT EXECUTE ON OBJECT::dbo.usp_WebReadNotification TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebNotificationSites TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebNotifications TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebReadNotification TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSessionLogin TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSessionIdentity TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebResidentAccounts TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveResidentAccount TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebChangeOwnPassword TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSessionLogin TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSessionIdentity TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebResidentAccounts TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveResidentAccount TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebChangeOwnPassword TO SmartResidenceApp;
 COMMIT TRANSACTION;
 GO

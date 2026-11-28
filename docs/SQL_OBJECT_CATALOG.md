@@ -62,3 +62,5 @@ fn_WebCanReadMaintenancePhotos geçerli yönetici site rolü veya isteği oluşt
 usp_WebStaff, mevcut Staff ataması ve MaintenanceStatusHistory üzerinden site kapsamlı ölçüm ve kayıt listesini döndürür. usp_WebSaveStaff adı, uzmanlığı ve etkinliğini yalnızca yetkili sitede ekler veya günceller, değişikliği AuditLogs içinde kaydeder.
 
 fn_WebNotifications site ve aktör kapsamında beş kaynağı birleştirir. usp_WebNotificationSites yetkili siteleri döndürür. usp_WebNotifications ayrıntı ve 20 satırlık listeyi, usp_WebReadNotification ise ancak görünür olan bir bildirime kişisel okundu kaydını sağlar.
+
+usp_WebSessionLogin ve usp_WebSessionIdentity etkin hesabın oturum sürümünü verir. usp_WebResidentAccounts ve usp_WebSaveResidentAccount yalnızca tek siteye özel sakin hesaplarını yönetir. usp_WebChangeOwnPassword önceden doğrulanan karma hâlâ güncelse değiştirir. trg_Users_RevokeWebSession eski oturumları hesap değişikliğinde geçersiz kılar.

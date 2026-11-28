@@ -19,3 +19,9 @@ Açık, geciken ve kapanmış adetler güncel atamadan gelir. Ortalama süre, g�
 Bildirim merkezi, geciken aidat K7 uyarılarını, geciken bakım taleplerini, durum değişikliklerini, ilgili sözleşme bitişlerini ve duyuruları SQL kaynaklarından okur. Yönetici site kapsamını, sakin etkin ikamet ve kendi talep kapsamını kullanır. Sözleşme uyarısı ilgili sakine ve yetkili yöneticiye gösterilir.
 
 Kullanıcı bildirimin ayrıntısında okundu durumunu kaydedebilir veya listede yalnızca okunmamış bildirimleri filtreleyebilir. İçerik kopyalanmadığı ve kullanıcı, site, tür, kaynak, oluşum anahtarı tekil olduğu için tekrar çalıştırma çoğaltmaz. E-posta ve SMS gönderilmez.
+
+## Hesap yönetimi
+
+Site yöneticisi kendi sitesine özel sakin hesabı ekler, sakin ilişkisini seçer, adı ve durumu günceller ve parolayı yerel olarak sıfırlar. Kapsam, başka siteye veya yönetici rolüne bağlı hesapları içermez. Yeni hesap yalnızca Resident rolü alır. Yönetici terfisi bu web ekranından yapılmaz.
+
+Giriş ve parola değiştirme mevcut ASP.NET Core PasswordHasher altyapısını kullanır. Parolalar veya karmalar ekrana ve işlem geçmişine yazılmaz. Kullanıcı kendi parolasını değiştirirken eski parolayı doğrular. Kimlik, durum veya parola değiştiğinde oturum sürümü yenilenir ve eski çerezler sonraki istekte reddedilir.

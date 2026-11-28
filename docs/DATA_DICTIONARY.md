@@ -448,3 +448,5 @@ MaintenanceAttachments, RequestId üzerinden MaintenanceRequests ve UploadedByUs
 Staff.Specialization, ticari aşamada eklenen isteğe bağlı nvarchar(120) uzmanlık alanıdır. Kimlik doğrulama ilişkisi eklenmez.
 
 NotificationReadStates, UserId ve SiteId yabancı anahtarları ile Kind, SourceId ve Occurrence anahtarlarını içerir. ReadAt UTC zamanıdır. Kaynak kimliği türle birlikte yorumlanır. İçerik Alerts, MaintenanceRequests, MaintenanceStatusHistory, Contracts veya Announcements kayıtlarından okunur.
+
+Users.SecurityStamp, hesap kimliği, parola veya etkinlik değişikliğinde yenilenen oturum sürümüdür. Users, Roles ve UserRoles hesap ve yetki bağlarını korur.

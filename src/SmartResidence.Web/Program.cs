@@ -44,7 +44,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             var accounts = context.HttpContext.RequestServices.GetRequiredService<AccountService>();
             var existing = context.Principal;
             var current = existing is null ? null
-                : await accounts.CurrentAsync(AccountService.Actor(existing), context.HttpContext.RequestAborted);
+                : await accounts.CurrentAsync(existing, context.HttpContext.RequestAborted);
             if (current is null)
             {
                 context.RejectPrincipal();

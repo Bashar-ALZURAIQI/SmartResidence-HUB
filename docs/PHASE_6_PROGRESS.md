@@ -53,3 +53,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Bildirim merkezi
 
 Önceki doğrulanan push efc5e93. NotificationReadStates, kaynakları birleştiren SQL fonksiyonu ve üç dar yetkili prosedür eklendi. Ayrı SQL kopyasında migration, beş kaynak ve sözleşme tarafı denetimi geçti. Edge ayrıntı, farklı site reddi, aynı bildirimi eşzamanlı okundu işaretleme ve kullanıcı bazlı okundu/okunmamış durumunu doğruladı. Phase 5 tarayıcı paketi geçti. Sıradaki modül kullanıcı yönetimi.
+
+## Sakin hesapları ve parola güvenliği
+
+Önceki doğrulanan push 88c34a9. Users.SecurityStamp, oturum yenileme trigger'ı, beş SQL prosedürü, sakin hesabı ve parola değiştirme ekranları eklendi. SQL geçişi ayrı kopyada iki kez uygulandı. Edge'de yeni sakin hesabı, kendi yönetici hesabına müdahale reddi, rol yükseltmenin engellenmesi, farklı site reddi, kendi parolasını değiştirme, yerel sıfırlama, pasife alma ve eski oturum iptali geçti. Sıradaki modül site ayarlarıdır.

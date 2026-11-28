@@ -1,6 +1,6 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
 param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
-    [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications)
+    [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications,[switch]$ManageUsers)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -15,10 +15,8 @@ $env:Demo__ResidentPassword=[Convert]::ToHexString([Security.Cryptography.Random
 if($LASTEXITCODE){throw 'Test SQL kurulumu başarısız.'}
 & dotnet run --no-build --no-launch-profile --project src/SmartResidence.Web -- --hazirla
 if($LASTEXITCODE){throw 'Sentetik test hesabı kurulumu başarısız.'}
-if($PaymentReceipts -or $Documents -or $Contracts -or $Photos -or $Staff -or $Notifications){
-    & sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -f 65001 -d $db -i database/apply-phase-6.sql
-    if($LASTEXITCODE){throw 'Phase 6 test SQL kurulumu başarısız.'}
-}
+& sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -f 65001 -d $db -i database/apply-phase-6.sql
+if($LASTEXITCODE){throw 'Phase 6 test SQL kurulumu başarısız.'}
 if($Documents -or $Photos){
     $env:Documents__Root=Join-Path $root ('submission-local/phase6-document-test/'+[guid]::NewGuid().ToString('N'))
 }
@@ -318,6 +316,10 @@ ELSE SELECT 0;
             if($Notifications){
                 $env:SR_TEST_NEWS=SqlValue "INSERT dbo.Announcements(SiteId,Title,Body) OUTPUT inserted.AnnouncementId VALUES($env:SR_TEST_SITE,N'Sentetik bildirim doğrulaması',N'Bildirim içeriği');"
             }
+            if($ManageUsers){
+                $env:SR_TEST_MANAGED_RESIDENT=SqlValue "SELECT ResidentId FROM dbo.Users WHERE Username='ornek-sakin-01-1';"
+                $env:SR_TEST_MANAGING_ADMIN=SqlValue "SELECT UserId FROM dbo.Users WHERE Username='ornek-yonetici-01';"
+            }
             if($Photos -or $Staff){
                 $request=SqlValue @"
 DECLARE @Actor int=(SELECT UserId FROM dbo.Users WHERE Username='ornek-sakin-01-1');
@@ -352,7 +354,8 @@ EXEC dbo.usp_CreateMaintenanceRequest @Actor,@Unit,@Category,N'Sentetik bakım d
 finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}
     foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword',
-        'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST','SR_TEST_STAFF_REQUEST','SR_TEST_NEWS')){
+        'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST','SR_TEST_STAFF_REQUEST',
+        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN')){
         [Environment]::SetEnvironmentVariable($key,$null,'Process')
     }
     if(Test-Path ($log+'.err')){Get-Content ($log+'.err') -Tail 18}

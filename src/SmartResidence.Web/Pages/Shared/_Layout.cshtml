@@ -67,6 +67,12 @@
                                 <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span>
                             </a>
                         }
+                        @if (group.Title == "Site yönetimi")
+                        {
+                            <a class="nav-link" asp-page="/Admin/Users" asp-route-siteId="@site" title="Sakin hesapları">
+                                <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">Sakin hesapları</span>
+                            </a>
+                        }
                     </details>
                 }
             }
@@ -78,6 +84,10 @@
                 {
                     <a class="nav-link" asp-page="/Notifications"><svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span></a>
                 }
+            }
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="nav-link" asp-page="/Account/Password"><svg aria-hidden="true"><use href="/icons.svg#tool"></use></svg><span class="nav-label">Parola değiştir</span></a>
             }
         </nav>
         @if (User.Identity?.IsAuthenticated == true)
