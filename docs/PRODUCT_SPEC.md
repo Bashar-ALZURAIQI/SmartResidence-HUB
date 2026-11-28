@@ -1,13 +1,9 @@
-# Ürün ve arayüz taslağı
+# Ürün ve arayüz kapsamı
 
-Türkçe LTR arayüz. Geniş ekranda yan menü, telefonda açılır menü. Yönetici panelinde borç, tahsilat, gider, gecikmiş talep ve işlem gerektiren uyarılar ilgili listelere bağlanır. Sakin portalı birim, hesap özeti, son talepler ve yeni talep eylemiyle açılır.
+SmartResidence HUB, ASP.NET Core Razor Pages ve Microsoft SQL Server üzerinde çalışan yerel site yönetim uygulamasıdır. Varsayılan arayüz Türkçe ve soldan sağadır. Akademik çekirdek yedi zorunlu ekran, dört rapor ve K3–K8 kurallarını kapsar.
 
-- Bootstrap 5, yerel sistem yazı tipi ve 4/8/16/24/32 px aralık. Renkler #102A43, #F4F7FA ve #176B66. Durum, renk yanında metin ve simgeyle belirtilir.
-- Finansal tablolarda sayılar hizalanır, TRY ve tr-TR biçimi kullanılır. Mobilde filtre paneli ve geniş tablo için yatay kaydırma bulunur. Formlar etiketli, hataları alanın yanında ve klavye odağı görünür olur. Grafik eşdeğer tablo sunar. Boş, yükleniyor, hata ve oturum durumları tasarlanır.
-- Görsel aşamada Chart.js, koyu tema ve kontrast denetimi eklenir. Resources ve mantıksal CSS özellikleri daha sonra Arapça RTL ve İngilizce LTR desteğini kolaylaştırır.
+Phase 5 yönetici panosu sekiz SQL tabanlı grafik, dönem, site ve blok filtreleri, öncelikli göstergeler ve ilgili ekranlara bağlantılar sunar. Sakin portalında hesap özeti, ödeme, bakım talepleri ve duyurular ayrı bölümlerdedir. Ödeme öncesi özet ve bakım zaman çizelgesi kullanımdadır.
 
-İleri kapsam, yetkili çoklu site yönetimi, SaaS paneli, doluluk, gerçek zamanlı istatistik, PDF/Excel, makbuz, sözleşme ve belge ekleri, arıza fotoğrafı, bakım personeli, bildirimler ve kullanıcı/rol/yedek yönetimidir. Arıza sınıflandırma, finansal analiz, sakin asistanı ve OCR önerileri insan denetimine tabidir. Akademik çekirdek yerel kalır. Ticari kullanım güvenlik, gizlilik ve dayanıklılık doğrulamasına bağlıdır.
+Yerel Bootstrap ve Chart.js, açık ve koyu tema, görünür klavye odağı, grafik veri tabloları, mobil menü ve uyarlanabilir filtreler kullanılır. Tarih ve TRY tutarları Türkçe biçimlenir. Akademik raporlar yerel ve çevrimdışı çalışır.
 
-Phase 4 yerel Türkçe arayüz ve SQL grafiklerini uygular. Phase 5 kapsamı görsel incelik, klavye/ekran okuyucu incelemesi ve yüksek hacimli liste iyileştirmeleridir. Bu aşamada Phase 5 geliştirmesi başlatılmadı.
-
-Phase 5 yönetici panosu, filtreler, sakin bölümleri, ödeme öncesi özet ve bakım zaman çizelgesini getirir. Geçmiş gecikme eğilimi için tarihsel veri modeli gerekir. Makbuz ve dosya işlemleri sonraki ürün aşamalarındadır.
+Phase 6 ticari modülleri bağımsız geliştirir. Öncelik rapor dışa aktarma, elektronik makbuzlar ve korumalı belgelerdir. Sözleşme, bakım fotoğrafı, personel, bildirim, kullanıcı yönetimi, ayarlar, işlem geçmişi, yerelleştirme ve yedek araçlarının durumu [ilerleme kaydında](PHASE_6_PROGRESS.md) izlenir. Ticari dağıtım bu aşamada yerel geliştirme kapsamının dışındadır.
