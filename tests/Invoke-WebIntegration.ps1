@@ -1,5 +1,5 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
-param([int]$Port=5095,[string]$CaptureDirectory)
+param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -77,6 +77,7 @@ try {
         try{$ready=Send $anon '/Account/Login'}catch{Start-Sleep -Milliseconds 350}
         if($process.HasExited){throw 'Web uygulaması başlayamadı.'}
     }
+    if (!$BrowserOnly) {
     Verify ($ready.Status -eq 200) 'Loopback ve giriş sayfası'
     Verify ((Send $anon '/Admin/Workspace/dashboard').Status -eq 302) 'Oturumsuz yönetici yönlendirmesi'
     Verify ((Send $anon '/Account/Login' @{Username='ornek-yonetici-01';Password='invalid'}).Status -eq 400) 'CSRF belirteci olmadan POST reddi'
@@ -217,7 +218,37 @@ try {
     Verify ($dashboard.Text -notmatch '(?i)(?:src|href)="https?://' -and $ready.Text -notmatch '(?i)(?:src|href)="https?://') 'Ekran kaynakları harici host kullanmıyor'
     $logout=Send $resident '/Account/Logout' @{__RequestVerificationToken=(Token $encoded)}
     Verify ($logout.Status -eq 302 -and (Send $resident '/Resident/Portal').Location -like '*Login*') 'Çıkış ve oturum iptali'
-    if($CaptureDirectory){
+    }
+    if($Phase5){
+        $env:SR_TEST_SITE=SqlValue "SELECT SiteId FROM dbo.Sites WHERE Code='DEMO-01';"
+        $env:SR_TEST_UNIT=SqlValue "SELECT UnitId FROM dbo.Units WHERE SiteId=$env:SR_TEST_SITE AND UnitNumber='2';"
+        $env:SR_TEST_TOTAL=SqlValue "SELECT FORMAT(COALESCE(SUM(AccruedAmount),0),'N2','tr-TR') FROM dbo.DuesAccruals WHERE SiteId=$env:SR_TEST_SITE;"
+        $fixture=@"
+DECLARE @Actor int=(SELECT UserId FROM dbo.Users WHERE Username='ornek-yonetici-01');
+DECLARE @Site int=(SELECT SiteId FROM dbo.Sites WHERE Code='DEMO-03');
+DECLARE @Role int=(SELECT RoleId FROM dbo.Roles WHERE Code='SiteAdministrator');
+IF NOT EXISTS(SELECT 1 FROM dbo.UserRoles WHERE UserId=@Actor AND SiteId=@Site AND RoleId=@Role)
+BEGIN
+    INSERT dbo.UserRoles VALUES (@Actor,@Site,@Role);
+    SELECT 1;
+END
+ELSE SELECT 0;
+"@
+        $createdFixture=SqlValue $fixture
+        $env:SR_TEST_ALTERNATE=SqlValue "SELECT SiteId FROM dbo.Sites WHERE Code='DEMO-03';"
+        $blockPrefix='Phase5-'+[guid]::NewGuid().ToString('N')+'-'
+        $null=SqlValue "WITH n AS(SELECT TOP(21) ROW_NUMBER() OVER(ORDER BY UnitId) AS RowNo FROM dbo.Units) INSERT dbo.Blocks(SiteId,Name) SELECT $env:SR_TEST_SITE,N'$blockPrefix'+CONVERT(nvarchar(5),RowNo) FROM n;"
+        try {
+            & node tests/Capture-Phase5.cjs $CaptureDirectory
+            if($LASTEXITCODE){throw 'Phase 5 tarayıcı doğrulaması başarısız.'}
+        } finally {
+            $null=SqlValue "DELETE FROM dbo.Blocks WHERE SiteId=$env:SR_TEST_SITE AND Name LIKE N'$blockPrefix%';"
+            if($createdFixture -eq '1'){
+                $null=SqlValue "DELETE ur FROM dbo.UserRoles ur JOIN dbo.Users u ON u.UserId=ur.UserId JOIN dbo.Sites s ON s.SiteId=ur.SiteId JOIN dbo.Roles r ON r.RoleId=ur.RoleId WHERE u.Username='ornek-yonetici-01' AND s.Code='DEMO-03' AND r.Code='SiteAdministrator';"
+            }
+        }
+    }
+    elseif($CaptureDirectory){
         & node tests/Capture-WebScreens.cjs $CaptureDirectory
         if($LASTEXITCODE){throw 'Tarayıcı doğrulaması başarısız.'}
     }

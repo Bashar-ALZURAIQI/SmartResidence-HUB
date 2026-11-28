@@ -25,3 +25,5 @@ Eski yol düzeltmesi fe4463f ile yayımlandı. CMD başlatma/durdurma kilidi ve 
 ## Pano ve ekran akışları
 
 Önceki doğrulanan push 04c5b74. Dönem ve blok filtreli pano, sekiz SQL grafiği, özet önceliği, SQL satır toplamlı tablolar, ödeme öncesi/sonrası görünümü, bakım geçmişi ve sakin bölümleri çalıştı. 49 HTTP ve 6 Phase 5 Edge kontrolü geçti. Boş Razor doğrulama özeti varsayılan satır içi stil üretiyordu. Özet yalnızca hata olduğunda yazdırılarak CSP değiştirilmeden çözüldü. Phase 5 görüntüleri yerel olarak yakalandı. Sonraki adım kanıtları ve Türkçe belgeleri kapatmak.
+
+Önceki doğrulanan push 43a2420. Son Phase 4 Edge kontrolü de geçti. Test ana grafik bölümünü ve mobil Menü düğmesini tam adıyla seçiyor. İki temada 12 kontrast çifti geçti. Sonraki adım doğrulama raporunu ve kullanıcı belgelerini yayımlamak.

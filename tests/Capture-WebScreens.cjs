@@ -39,9 +39,11 @@ async function capture() {
         await admin.screenshot({ path: path.join(output, "giris.png") });
         await signIn(admin, "ornek-yonetici-01", process.env.Demo__AdminPassword);
         await admin.getByRole("heading", { name: "Genel bakış" }).waitFor();
-        await admin.waitForFunction(() => [...document.querySelectorAll("canvas")].length === 3 &&
-            [...document.querySelectorAll("canvas")].every(canvas => window.Chart?.getChart(canvas)));
-        assert.equal(await admin.getByRole("button", { name: "Menü" }).isVisible(), false);
+        await admin.waitForFunction(() => {
+            const canvases = [...(document.querySelector(".chart-grid")?.querySelectorAll("canvas") ?? [])];
+            return canvases.length === 3 && canvases.every(canvas => window.Chart?.getChart(canvas));
+        });
+        assert.equal(await admin.getByRole("button", { name: "Menü", exact: true }).isVisible(), false);
         await admin.screenshot({ path: path.join(output, "yonetici.png"), fullPage: true, animations: "disabled" });
         await admin.getByRole("link", { name: "Raporlar" }).click();
         await admin.getByRole("heading", { name: "Borçlu bağımsız bölümler" }).waitFor();
@@ -52,7 +54,7 @@ async function capture() {
         await signIn(resident, "ornek-sakin-01-1", process.env.Demo__ResidentPassword);
         await resident.getByRole("heading", { name: "Hoş geldiniz" }).waitFor();
         assert.equal(await resident.locator("body").evaluate(body => body.scrollWidth <= innerWidth), true);
-        await resident.getByRole("button", { name: "Menü" }).click();
+        await resident.getByRole("button", { name: "Menü", exact: true }).click();
         await resident.getByRole("link", { name: "Bağımsız bölümüm" }).waitFor();
         await resident.keyboard.press("Escape");
         await resident.screenshot({ path: path.join(output, "sakin-mobil.png") });
@@ -65,6 +67,6 @@ async function capture() {
 }
 
 capture().catch(error => {
-    console.error(error.message);
+    console.error(error.stack);
     process.exitCode = 1;
 });

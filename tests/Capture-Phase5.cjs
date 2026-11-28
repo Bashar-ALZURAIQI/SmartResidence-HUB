@@ -1,0 +1,158 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const fs = require("node:fs/promises");
+
+// Yalnızca yerel sentetik uygulama ve dosyaları doğrulanır.
+async function run() {
+    const { chromium } = require(process.env.SMARTRESIDENCE_PLAYWRIGHT);
+    const origin = process.env.ASPNETCORE_URLS;
+    const output = process.argv[2];
+    const site = process.env.SR_TEST_SITE;
+    const alternate = process.env.SR_TEST_ALTERNATE;
+    const unit = process.env.SR_TEST_UNIT;
+    await fs.mkdir(output, { recursive: true });
+    const browser = await chromium.launch({ executablePath: process.env.SMARTRESIDENCE_EDGE, headless: true });
+    const violations = [];
+    const timings = [];
+    let external = 0;
+    async function session(width, height) {
+        const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: "light", locale: "tr-TR", reducedMotion: "reduce" });
+        await ctx.route("**/*", route => {
+            if (new URL(route.request().url()).origin === origin) return route.continue();
+            external++;
+            return route.abort();
+        });
+        await ctx.addInitScript(() => {
+            window.srCsp = [];
+            document.addEventListener("securitypolicyviolation", event => window.srCsp.push([event.violatedDirective, event.sourceFile, event.lineNumber].join("|")));
+        });
+        return ctx.newPage();
+    }
+    async function visit(page, route) {
+        const response = await page.goto(origin + route, { waitUntil: "load" });
+        assert.equal(response.status(), 200, route);
+        violations.push(...await page.evaluate(() => window.srCsp));
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, route);
+    }
+    async function login(page, role) {
+        const resident = role === "resident";
+        await visit(page, "/Account/Login");
+        await page.locator("#Username").fill(resident ? "ornek-sakin-01-1" : "ornek-yonetici-01");
+        await page.locator("#Password").fill(resident ? process.env.Demo__ResidentPassword : process.env.Demo__AdminPassword);
+        await page.getByRole("button", { name: "Giriş yap" }).click();
+        await page.waitForURL(resident ? "**/Resident/Portal*" : "**/Admin/Workspace/dashboard*");
+    }
+    async function photo(page, name, fullPage = false) {
+        await page.screenshot({ path: path.join(output, name + ".png"), fullPage, caret: "initial" });
+    }
+    const adminPath = section => "/Admin/Workspace/" + section + "?siteId=" + site;
+    try {
+        const admin = await session(1440, 1000);
+        await visit(admin, "/Account/Login");
+        await photo(admin, "01-giris");
+        await login(admin, "admin");
+        await visit(admin, adminPath("dashboard"));
+        await admin.waitForFunction(() => [...document.querySelectorAll(".chart-grid canvas")].filter(canvas => canvas.getClientRects().length).every(canvas => window.Chart?.getChart(canvas)));
+        const source = await admin.locator(".priority-metrics .linked-metric").first().locator("strong").textContent();
+        assert.ok(source.replace(/\s/g, "").includes(process.env.SR_TEST_TOTAL.replace(/\s/g, "")));
+        const plotted = await admin.locator("canvas").first().evaluate(canvas =>
+            window.Chart.getChart(canvas).data.datasets[0].data.reduce((total, value) => total + value, 0));
+        const expected = Number(process.env.SR_TEST_TOTAL.replaceAll(".", "").replace(",", "."));
+        assert.ok(Math.abs(plotted - expected) < .005, "Aylık grafik tahakkuk toplamı SQL kaynağıyla eşleşmedi.");
+        await photo(admin, "02-yonetici", true);
+        const stat = await admin.evaluate(() => {
+            const nav = performance.getEntriesByType("navigation")[0];
+            return { totalMs: Math.round(nav.loadEventEnd - nav.startTime), responseMs: Math.round(nav.responseStart - nav.requestStart), resources: performance.getEntriesByType("resource").length };
+        });
+        timings.push(stat);
+        await admin.locator("#theme-mode").selectOption("dark");
+        await admin.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+        await admin.reload();
+        await admin.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+        await photo(admin, "11-koyu-pano", true);
+        await admin.locator("#theme-mode").selectOption("system");
+        await admin.emulateMedia({ colorScheme: "dark" });
+        await admin.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+        await admin.emulateMedia({ colorScheme: "light" });
+        await admin.waitForFunction(() => document.documentElement.dataset.theme === "light");
+        console.log("PASS: Açık, koyu, sistem ve kalıcı tema tercihi.");
+
+        const sections = [
+            ["sites","03-siteler"], ["blocks","04-bloklar"], ["residents","05-sakinler"],
+            ["dues","06-aidat"], ["payments","07-odemeler"], ["expenses","08-gider"],
+            ["maintenance","09-ariza"], ["reports","10-raporlar"], ["announcements","12-duyurular"]
+        ];
+        for (const [section, name] of sections) {
+            await visit(admin, adminPath(section) + (section === "payments" ? "&unitId=" + unit : ""));
+            await photo(admin, name);
+        }
+        await visit(admin, adminPath("blocks"));
+        const sorter = admin.locator("table[data-sortable]").first().locator("[data-sort-column]").nth(2);
+        await sorter.click();
+        assert.equal(await sorter.locator("..").getAttribute("aria-sort"), "ascending");
+        await sorter.click();
+        assert.equal(await sorter.locator("..").getAttribute("aria-sort"), "descending");
+        await admin.getByRole("link", { name: "Sonraki" }).click();
+        assert.match(admin.url(), /pageNo=2/);
+        assert.match(await admin.locator(".table-count").first().textContent(), /toplam/);
+        console.log("PASS: Tablo sıralaması ve SQL sayfalaması.");
+
+        await visit(admin, adminPath("dashboard") + "&fromDate=2001-01-01&toDate=2001-01-31");
+        const emptyCharge = await admin.locator(".priority-metrics .linked-metric").first().locator("strong").textContent();
+        assert.match(emptyCharge, /0,00/);
+        const badDate = await admin.request.get(origin + adminPath("dashboard") + "&fromDate=2026-12-01&toDate=2026-01-01");
+        assert.equal(badDate.status(), 400);
+        if (alternate) {
+            await admin.locator("#topbar-site").selectOption(alternate);
+            await admin.getByRole("button", { name: "Geç", exact: true }).click();
+            await admin.waitForURL(url => url.searchParams.get("siteId") === alternate);
+        }
+        console.log("PASS: Pano kaynak toplamı, dönem doğrulaması ve yetkili site seçimi.");
+
+        for (const width of [360,390,768,1024,1440,1920]) {
+            await admin.setViewportSize({ width, height: 900 });
+            await visit(admin, adminPath("dashboard"));
+            await visit(admin, adminPath("payments") + "&unitId=" + unit);
+        }
+        console.log("PASS: 360, 390, 768, 1024, 1440 ve 1920 pikselde yatay sayfa taşması yok.");
+
+        await admin.setViewportSize({ width: 390, height: 900 });
+        await visit(admin, adminPath("dashboard"));
+        await photo(admin, "mobil-pano");
+        const opener = admin.getByRole("button", { name: "Menü", exact: true });
+        await opener.focus();
+        await admin.keyboard.press("Enter");
+        assert.equal(await admin.locator("[data-menu-close]").evaluate(node => node === document.activeElement), true);
+        assert.equal(await admin.locator("[data-main-shell]").evaluate(node => node.inert), true);
+        await photo(admin, "mobil-menu");
+        await admin.keyboard.press("Escape");
+        assert.equal(await opener.evaluate(node => node === document.activeElement), true);
+        console.log("PASS: Mobil menü klavye açılışı, odak ve Escape ile dönüşü.");
+        await visit(admin, adminPath("payments") + "&unitId=" + unit);
+        await photo(admin, "mobil-odeme");
+
+        const resident = await session(1440, 1000);
+        await login(resident, "resident");
+        await visit(resident, "/Resident/Portal");
+        await photo(resident, "13-sakin", true);
+        await resident.setViewportSize({ width: 390, height: 900 });
+        await visit(resident, "/Resident/Portal");
+        await photo(resident, "mobil-sakin");
+        await resident.getByRole("link", { name: "Aidatlarım", exact: true }).click();
+        assert.equal(await resident.locator("#resident-dues").evaluate(node => node.open), true);
+        await resident.getByRole("link", { name: "Yeni talep oluştur" }).click();
+        await photo(resident, "mobil-talep");
+        const anon = await session(390, 900);
+        await visit(anon, "/Account/Login");
+        await photo(anon, "mobil-giris");
+        assert.deepEqual(violations, []);
+        assert.equal(external, 0);
+        console.log("PASS: Sakin bölüm bağlantısı, yerel kaynaklar ve CSP.");
+        console.log("Pano ölçümü: " + JSON.stringify(timings[0]));
+    } finally {
+        await browser.close();
+    }
+}
+run().catch(error => { console.error(error.stack); process.exitCode = 1; });
