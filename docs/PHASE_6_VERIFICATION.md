@@ -70,3 +70,7 @@ Akademik şema testi ayrı akademik kopyada tamamlandı. Temel örnek veri denet
 ## Erişilebilirlik
 
 Edge ve axe-core 4.14.1 dört gerçek ekranda sıfır otomatik ihlal bildirdi. Üç kontrast incelemesi açık. Klavye, RTL odak dönüşü, 320 CSS pikselde yeniden akış ve azaltılmış hareket kontrolü geçti. Ayrıntılı elle kontrast ve ekran okuyucu incelemesi bekliyor.
+
+## Phase 4 Edge regresyonu
+
+START.cmd ile çalıştırılan sürümde Capture-WebScreens.cjs iki sentetik rolü, üç başlangıç grafiğini, açılan sekiz grafiğin tamamını, akademik raporu, mobil menüyü ve sıfır harici ağ isteğini doğruladı.

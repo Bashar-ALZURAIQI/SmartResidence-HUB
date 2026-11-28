@@ -88,3 +88,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Erişilebilirlik ve kapanış paketi
 
 Önceki doğrulanan push 80faac7. Edge ve axe-core ile dört ekran tarandı, otomatik ihlal görülmedi. Klavye, RTL odak dönüşü, 320 piksel yeniden akış ve azaltılmış hareket kontrolleri geçti. Ekran okuyucu incelemesi bekliyor. Birleşik paketin ilk denemesinde Razor çıktısındaki HTML varlıkları metin kontrolünü etkiledi. Karşılaştırmadan önce çıktı çözümlendi ve sakin portalı kontrolü geçti. Sıradaki adım birleşik Edge ve Phase 4 tarayıcı sonuçları ile kapanış belgelerini bitirmek.
+
+## Phase 4 Edge regresyonu
+
+Önceki doğrulanan push 9cb3737. Phase 4 Edge aracı, ilk üç grafiğe ek olarak ayrıntılı analizleri açıp sekiz grafiğin tamamını denetliyor. İlk denemede iç içe veri tablosu özetleri de seçildi. Doğrudan alt öğe seçilince test geçti. START.cmd ile çalışan uygulamada iki sentetik rol, rapor, mobil menü ve sıfır dış ağ isteği doğrulandı. Sıradaki adım birleşik paket ve kanıt dosyalarıyla kapanış.

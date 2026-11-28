@@ -43,6 +43,11 @@ async function capture() {
             const canvases = [...(document.querySelector(".chart-grid")?.querySelectorAll("canvas") ?? [])];
             return canvases.length === 3 && canvases.every(canvas => window.Chart?.getChart(canvas));
         });
+        await admin.locator(".chart-disclosure > summary").click();
+        await admin.waitForFunction(() => {
+            const canvases = [...document.querySelectorAll(".chart-grid canvas")];
+            return canvases.length === 8 && canvases.every(canvas => window.Chart?.getChart(canvas));
+        });
         assert.equal(await admin.getByRole("button", { name: "Menü", exact: true }).isVisible(), false);
         await admin.screenshot({ path: path.join(output, "yonetici.png"), fullPage: true, animations: "disabled" });
         await admin.getByRole("link", { name: "Raporlar" }).click();
@@ -60,7 +65,7 @@ async function capture() {
         await resident.screenshot({ path: path.join(output, "sakin-mobil.png") });
 
         assert.equal(externalRequests, 0, "Dış kaynak isteği gözlendi.");
-        console.log("PASS: Edge ile iki rol, üç Chart.js grafiği, mobil menü ve sıfır harici ağ isteği.");
+        console.log("PASS: Edge ile iki rol, sekiz Chart.js grafiği, rapor, mobil menü ve sıfır harici ağ isteği.");
     } finally {
         await browser.close();
     }
