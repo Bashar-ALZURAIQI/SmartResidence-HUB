@@ -19,3 +19,5 @@ Kural dosyalarında önce ihlal, sonra kabul, beklenen Türkçe hata veya kayıt
 - Kanıt kaydında tarih, ortam, senaryo, beklenen, gerçekleşen, sonuç ve düzeltme referansı bulunur.
 
 Phase 3 sonuçları [doğrulama kaydında](PHASE_3_VERIFICATION.md). Kurallar için test-k3.sql ile test-k8.sql, nesneler ve yetki için test-objects.sql, SQL bağlantı yarışması için test-concurrency.ps1 kullanılır. Uygulama ve temiz ortam testleri sonraki aşamalardadır.
+
+Phase 4 testleri ayrı sentetik kopyada `tests/Invoke-WebIntegration.ps1` ile çalışır. `-CaptureDirectory` kullanıldığında `SMARTRESIDENCE_PLAYWRIGHT` ve `SMARTRESIDENCE_EDGE` yollarıyla tarayıcı denetimi de çalışır. [Test sonuçları](PHASE_4_VERIFICATION.md).

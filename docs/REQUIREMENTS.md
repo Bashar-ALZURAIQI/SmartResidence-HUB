@@ -18,3 +18,5 @@ Site Yöneticisi tanımları, ilişkileri, tahakkuku, tahsilatı, giderleri ve a
 - **Açık ve Geciken Hizmet Talepleri** durum ve hedef bitiş üzerinden açık/gecikmiş talepleri gösterir. Site, blok, birim, dönem ve durum filtresi.
 
 Türkçe arayüz, yerel varlıklar ve anlaşılır Türkçe SQL iş kuralı iletileri kullanılır.
+
+Yedi ekranın gerçek uygulama yolu ve kullandığı SQL nesneleri [ekran–SQL eşlemesinde](SCREEN_DATABASE_MAPPING.md) yer alır.

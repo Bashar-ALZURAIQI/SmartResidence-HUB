@@ -21,3 +21,10 @@
 - Akademik K3–K8, dört SQL raporu ve kısıtlı bağlantı rolü eklendi.
 - Sentetik gösterim, kural kartı, eşzamanlılık ve yedekten geri yükleme çalıştırıldı.
 - Kullanıcı PUBLIC yayını onayladı. Eski commit üstverisindeki adresler nedeniyle ilk push ertelendi.
+
+## Phase 4 web uygulaması
+
+- Razor Pages ile yönetici ve sakin girişini, yedi akademik ekranı ve dört SQL raporunu bağladı.
+- Yerel varlıklar, mobil gezinme, SQL verisinden üç grafik ve uygulama çalışırken K7 uyarı yenilemesini ekledi.
+- Windows kimliğiyle SQL, en az yetkili uygulama rolü ve DPAPI korumalı örnek hesap hazırlığını doğruladı.
+- HTTP entegrasyon ve Edge görsel doğrulama araçlarını ekledi.

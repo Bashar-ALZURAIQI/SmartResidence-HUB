@@ -7,3 +7,5 @@ Türkçe LTR arayüz. Geniş ekranda yan menü, telefonda açılır menü. Yöne
 - Görsel aşamada Chart.js, koyu tema ve kontrast denetimi eklenir. Resources ve mantıksal CSS özellikleri daha sonra Arapça RTL ve İngilizce LTR desteğini kolaylaştırır.
 
 İleri kapsam, yetkili çoklu site yönetimi, SaaS paneli, doluluk, gerçek zamanlı istatistik, PDF/Excel, makbuz, sözleşme ve belge ekleri, arıza fotoğrafı, bakım personeli, bildirimler ve kullanıcı/rol/yedek yönetimidir. Arıza sınıflandırma, finansal analiz, sakin asistanı ve OCR önerileri insan denetimine tabidir. Akademik çekirdek yerel kalır. Ticari kullanım güvenlik, gizlilik ve dayanıklılık doğrulamasına bağlıdır.
+
+Phase 4 yerel Türkçe arayüz ve SQL grafiklerini uygular. Phase 5 kapsamı görsel incelik, klavye/ekran okuyucu incelemesi ve yüksek hacimli liste iyileştirmeleridir. Bu aşamada Phase 5 geliştirmesi başlatılmadı.

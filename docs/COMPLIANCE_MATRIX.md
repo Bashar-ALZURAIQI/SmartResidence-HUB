@@ -15,7 +15,7 @@ Durum sözlüğü: Not Started (başlamadı), In Progress (sürüyor), Implement
 | 13.4 | K6 | 3 | database/tests/ | fn_CalculateLateFee, Settings | DB-K6 | Tested | Not Started |
 | 13.4 | K7 | 3 | database/tests/ | usp_RefreshOverdueAlerts, Alerts | DB-K7 | Tested | Not Started |
 | 13.4 | K8 | 3 | database/tests/ | usp_CreateMaintenanceRequest, UnitResidents | DB-K8 | Tested | Not Started |
-| 4.4, 13 | Yedi çalışan ekran | 7 | src/SmartResidence.Web/Pages/ | [Ekran–SQL eşlemesi](REQUIREMENTS.md) | APP-01–07, RPT-01–04, SEC-01 | Not Started | Not Started |
+| 4.4, 13 | Yedi çalışan ekran | 7 | src/SmartResidence.Web/Pages/ | [Ekran–SQL eşlemesi](SCREEN_DATABASE_MAPPING.md) | HTTP ekran, rapor ve güvenlik testleri | Tested | Not Started |
 | 14 | Canlı değişiklik | 15 | docs/PRESENTATION_GUIDE.md | Öğretim elemanının seçtiği nesne | 10 dakika, kabul ve ret | Not Started | Not Started |
 | 20 | Word raporu | 3 | submission-local/ ve docs/PRESENTATION_GUIDE.md | Gerçek SQL nesneleri | Şema ve çalıştırma ile karşılaştır | In Progress | Not Started |
 | 19 | Benioku.txt | 1 | Benioku.txt taslağı ve submission-local/ | Gerçek örnek ve deneme hesapları | Temiz ortam | In Progress | Not Started |
@@ -27,3 +27,5 @@ Durum sözlüğü: Not Started (başlamadı), In Progress (sürüyor), Implement
 Phase 2'de fiziksel şema, kısıt ve indeks testi çalıştırıldı. Şema testi K3–K8, uygulama veya sunum puanlarını doğrulamaz. [Değerlendirme koşulları](ACADEMIC_REQUIREMENTS.md#değerlendirmeyi-doğrudan-etkileyen-koşullar) toplam puanın üzerinde uygulanır.
 
 Phase 3 SQL testleri ve yedekten geri yükleme tamamlandı. ER incelemesi, öğretim elemanı sunumu ve değerlendirmesi ayrıdır. [Kanıt](PHASE_3_VERIFICATION.md).
+
+Phase 4 web ekranları test ortamında doğrulandı. Öğretim elemanının puanlaması, bireysel canlı düzenleme, Word raporu ve nihai teslim paketi ayrı değerlendirilir. [HTTP ve SQL doğrulama kaydı](PHASE_4_VERIFICATION.md).

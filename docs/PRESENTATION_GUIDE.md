@@ -17,3 +17,5 @@
 7. Test sonuçları ve gösterilen örnekler. Nihai rapora doğrulanmış davranışları ekleyin.
 
 SQL incelemesi için [nesne kataloğu](SQL_OBJECT_CATALOG.md) ve [çalıştırma adımları](../database/README.md) kullanılır. Test kopyasında önce ilgili ret senaryosu, ardından doğru örnek çalıştırılır. Rapor View ile, gecikme SELECT ve fonksiyon ile, prosedür EXEC ile, trigger ise bağlı DML ile gösterilir. Hazırlık kaynakları resmî canlı değişiklikte kullanılmaz.
+
+Phase 4 gösteriminde iki oturumu ayrı tarayıcı profillerinde açın. Yönetici için kısa yol: Genel Bakış, Tanımlar, Sakinler, Aidat ve gider, Ödeme ve borç, Arıza talepleri, Raporlar. Sakin için kendi birimi, güncel borç ve talep oluşturma. SQL nesnesini ekranla birlikte açıklamak için [eşleme](SCREEN_DATABASE_MAPPING.md).

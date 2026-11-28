@@ -35,3 +35,7 @@ SELECT * FROM dbo.fn_GetUnitOutstandingDebt(1, dbo.fn_BusinessDate());
 İkinci sorguda 1 yerine Units tablosundan gerçek bir UnitId seçin. Parametreli EXEC örnekleri ve akademik hata senaryoları test dosyalarında yer alır. Deneme ödemesini test kopyasında çalıştırın.
 
 [ER](diagrams/ER.md) · [Veri sözlüğü](../docs/DATA_DICTIONARY.md) · [SQL kataloğu](../docs/SQL_OBJECT_CATALOG.md) · [Test kaydı](../docs/PHASE_3_VERIFICATION.md)
+
+## Web katmanı
+
+Phase 4 için [yerel kılavuzdaki](../docs/USER_GUIDE.md) başlatma betiği seçili yerel veritabanına güvenli SQL arayüzlerini uygular. SQL nesnelerini test kopyasına kurmak için `database/apply-phase-4.sql` dosyasını `-d SmartResidenceDB_Phase3Test` ile çalıştırın. `database/tests/test-web-interfaces.sql` bağımsız sözleşme testidir.

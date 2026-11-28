@@ -28,9 +28,29 @@ PUBLIC hedef kullanıcı tarafından seçildi. İçerik ve commit yazar üstveri
 
 ## Phase 3 veritabanı
 
-K3–K8, 8 prosedür, 5 trigger, 6 fonksiyon ve 4 rapor view'ı yerel SQL Server'da uygulandı. Uygulama ve web ekranları Phase 4 kapsamındadır. İlk yayın, eski commit üstverisindeki e-postalar nedeniyle bekliyor.
+K3–K8, 8 prosedür, 5 trigger, 6 fonksiyon ve 4 rapor view'ı yerel SQL Server'da uygulandı. Phase 4 web ekranları bu SQL çekirdeğini kullanır. Onaylanan e-posta üstverisi yerel yedek ve içerik denetiminden sonra düzeltildi. Ana dal GitHub ile eşleştirildi.
 
 - [SQL nesne kataloğu](docs/SQL_OBJECT_CATALOG.md)
 - [Finansal davranış](docs/FINANCIAL_RULES.md)
 - [Sentetik veri raporu](docs/SEED_DATA_REPORT.md)
 - [Phase 3 doğrulama kaydı](docs/PHASE_3_VERIFICATION.md)
+
+## Phase 4 web uygulaması
+
+Mevcut SmartResidenceDB şeması ve örnek veri hazırsa PowerShell 7 ile çalıştırın.
+
+```powershell
+dotnet restore src/SmartResidence.Web
+./scripts/Start-LocalWeb.ps1 -Initialize
+./scripts/Start-LocalWeb.ps1
+```
+
+Yerel adres `http://127.0.0.1:5094`. Gösterim hesaplarını ayrı yerel konsolda `./scripts/Start-LocalWeb.ps1 -ShowDemoAccounts` ile görüntüleyin.
+
+- [Kullanıcı kılavuzu](docs/USER_GUIDE.md)
+- [Web mimarisi](docs/WEB_ARCHITECTURE.md)
+- [Yetki modeli](docs/AUTHORIZATION_MODEL.md)
+- [Tasarım sistemi](docs/DESIGN_SYSTEM.md)
+- [Akademik ekran–SQL eşlemesi](docs/SCREEN_DATABASE_MAPPING.md)
+- [Doğrulama](docs/PHASE_4_VERIFICATION.md)
+- [İlerleme kaydı](docs/PHASE_4_PROGRESS.md)

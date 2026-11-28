@@ -17,3 +17,5 @@ Bağlantı ayarı User Secrets veya ortam değişkenlerinde kalır. Bootstrap, C
 Kurulum sırası veritabanı, tablo, ilişkiler/kısıtlar ve indekslerdir. Sonraki aşamada bağımlılık sırasıyla fonksiyonlar, view'lar, prosedürler, trigger'lar, yetkiler, seed ve iş kuralı testleri eklenir.
 
 Phase 3 bağlantı rolü SmartResidenceApp yalnızca belirlenen prosedürlere EXECUTE verir. Kullanıcı kimliği güvenilir uygulama sunucusundan gelmelidir. Phase 4 web kimlik doğrulaması, ikamete göre sakin okuma kapsamı ve uygulama zamanlayıcısı ayrı iş kalemleridir.
+
+Phase 4 Razor Pages, SQL bağlantı katmanı, işlevsel ekranlar ve yetkilendirme [web mimarisinde](WEB_ARCHITECTURE.md) belgelenmiştir.

@@ -15,4 +15,6 @@
 
 İlk plan Aralık ilk haftasında SQL, ortasında ekranlar ve 24 Aralık'ta paket incelemesidir. Resmî akademik teslim 27 Aralık 23:59. Bağımlılıklar, yardım sınırını doğrulama, finans kararları, Seed sayıları, SSMS diyagramı, geri yükleme ve prova zamanıdır. Her aşamada gerçek test, kanıt, hata, düzeltme ve sonraki iş kaydedilir.
 
-Phase 3 SQL çekirdeği, sentetik veri, SQL rolü, testler ve yerel geri yükleme doğrulandı. Phase 4 için ilk işler oturum kimliğini sunucuda bağlamak, SQL bağlantı rolünü güvenli atamak, sakin okuma kapsamını oluşturmak ve Türkçe ekranları bağlamaktır. GitHub yayını eski yazar üstverisi için kullanıcı kararı bekler.
+Phase 3 SQL çekirdeği, sentetik veri, SQL rolü, testler ve yerel geri yükleme doğrulandı. Phase 4 için ilk işler oturum kimliğini sunucuda bağlamak, SQL bağlantı rolünü güvenli atamak, sakin okuma kapsamını oluşturmak ve Türkçe ekranları bağlamaktır. Phase 3 sonunda GitHub yayını eski yazar üstverisi nedeniyle bekledi. Phase 4'te onaylı düzeltmeyle yayımlandı.
+
+Phase 4 yerel uygulama ve yetki akışları test edildi. [Doğrulama](PHASE_4_VERIFICATION.md). Phase 5 ayrı onayla başlar. Temiz gösterim ortamı, Word raporu, öğrenci provası ve nihai DBS paketi açık işlerdir.
