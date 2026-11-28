@@ -17,3 +17,5 @@ Uzak başlangıç SHA 1877b01 ile eşleşti. Ana SmartResidenceDB katalog deneti
 Dört CMD dosyası gerçek cmd.exe içinde sınandı. Edge'de eski parola reddedildi, yeni yönetici ve sakin parolalarıyla giriş, pano ve duyurular çalıştı. Belirteçsiz giriş POST'u 400 kalırken yeni forma bağlantı gösterdi. STOP.cmd proje sürecini düzenli kapattı. İlk komut turunda PowerShell 7'den miras kalan modül yolu 5.1 güvenlik modülünü gizledi. CMD dosyaları yerleşik Windows modül dizinini seçerek düzeltildi.
 
 Sonraki adım pano, tablo, ödeme ve sakin arayüzü regresyonunu ve görsel kontrolleri tamamlamak.
+
+CMD düzeltmesi dd5133f ile yayımlandı. Eski Start-LocalWeb.ps1 komutu CMD akışına yönlendirildi ve eski hesabı geri yüklemiyor. Eski hesap komutunun yeni DPAPI değerine eriştiği doğrulandı. SQL regresyonu 52 + 7, eşzamanlılık 3 PASS.
