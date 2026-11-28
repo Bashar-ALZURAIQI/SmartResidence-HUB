@@ -3,11 +3,11 @@ D — Apartman / Site Aidat, Gider ve Arıza Takip Sistemi
 S = 14, R = 3
 Kural kartı K3, K4, K5, K6, K7, K8
 
-Phase 2 kurulum taslağı
+Phase 3 kurulum taslağı
 Doğrulanan SQL Server 17.0.1155.3, Express Edition (64-bit)
 Yerel örnek .\SQLEXPRESS, Windows Authentication
-Kurulum ve şema testi için database/README.md dosyasını izleyin.
+Kurulum, SQL kuralları ve testler için database/README.md dosyasını izleyin.
 Bağlantı sorunu olduğunda örnek adını, çalışan SQL Server hizmetini ve Windows erişimini kontrol edin.
 
-Uygulama, deneme hesapları, son bağlantı ve çalıştırma komutları sonraki aşamalarda tamamlanacaktır.
+Sentetik veriler SQL kurulum kılavuzundan yüklenebilir. Uygulama, deneme hesapları, son bağlantı ve çalıştırma komutları sonraki aşamalarda tamamlanacaktır.
 Teslim için kişisel öğrenci bilgilerini yalnızca yerel kopyaya ekleyin.

@@ -1,16 +1,16 @@
 # Veritabanı tasarımı
 
-SQL Server şeması 3NF hedefler. Site veya birim kimliğini taşıyan bileşik FK'ler, ilişkili satırların aynı kapsamda bulunmasını doğrular. AuditLogs geçmişi, Announcements isteğe bağlı birim hedefini, Alerts ise akademik uyarıları tutar. Alerts, bu aşamada önerilen Notifications adının akademik karşılığıdır. UserRoles her site için ayrı rol verebilir. Hesap ve sakin bağlantısı isteğe bağlıdır. Yetkili site ve kayıt erişimi Phase 3–4'te SQL işlemleri ve sunucu tarafından uygulanacaktır.
+SQL Server şeması 3NF hedefler. Site veya birim kimliğini taşıyan bileşik FK'ler, ilişkili satırların aynı kapsamda bulunmasını doğrular. AuditLogs geçmişi, Announcements isteğe bağlı birim hedefini, Alerts ise akademik uyarıları tutar. Alerts, bu aşamada önerilen Notifications adının akademik karşılığıdır. UserRoles her site için ayrı rol verebilir. Hesap ve sakin bağlantısı isteğe bağlıdır. Yetkili yazımlar ve yönetici raporları Phase 3 SQL işlemlerinde sınırlandırılır. Web oturumu ve sakin okuma akışı Phase 4 kapsamındadır.
 
 - Sites → Blocks → Units yapısı konumu gösterir. UnitTypes bağımsız bölüm ve tarife tarafından paylaşılır. Residents kişi bilgisini, UnitResidents ise birimle tarihli malik veya kiracı ilişkisini tutar. Bu sayede taşınma ve geçmiş ilişkiler korunur.
 - DuesTariffs site, yıl ve tür bazında fiyat kaynağıdır. DuesAccruals tarife kimliğiyle beraber tahakkuk tutarını ve vadeyi saklar. Tam kapanışta ClosedOn ve FinalLateFee birlikte saklanır. Kalan bakiye ve ödenmiş/kısmi durum dağıtımlardan hesaplanır.
 - Payments bir tahsilatın başlığıdır. PaymentAllocations bir ödemenin her tahakkuka ayrılan anapara ve gecikme tutarını tutar. İki bileşik FK farklı birimlere dağıtımı reddeder. OperationId tekrar denemeyi tanımlamak için benzersizdir.
 - Expenses gider türünü ve siteye bağlı Accounts hesabını kullanır. Giderin sitesi hesap üzerinden belirlenir. Aynı sitede olmayan görevli veya duyuru hedefi bileşik FK'lerle reddedilir. MaintenanceStatusHistory önceki/yeni durum, aktör ve değişiklik zamanını saklar.
-- Tutarlar DECIMAL, iş tarihleri DATE, UTC zamanları DATETIME2 ve serbest metinler NVARCHAR kullanır. Silme ilişkileri NO ACTION. Finans kayıtlarında yetkili prosedürler ve tarihsel koruma bir sonraki aşamada eklenir.
+- Tutarlar DECIMAL, iş tarihleri DATE, UTC zamanları DATETIME2 ve serbest metinler NVARCHAR kullanır. Silme ilişkileri NO ACTION. Finans kayıtlarında yetkili prosedürler ve değişmezlik triggerları Phase 3'te eklendi.
 
 ## Finansal işlem planı
 
-K5 için birim kaydı transaction içinde kilitlenir. Borcu değiştiren işlemler aynı kilit sırasını izler. K4 doğrulaması kilitten sonra yapılır. Dağıtım dönem ve kimlik sırasıyla ilerler, her tahakkuk içinde gecikme önce gelir. Aynı OperationId ve aynı içerik önceki sonucu döndürür, içerik farklıysa reddedilir. Dağıtım toplamı, kısmi ödeme ve kapanış tutarlılığı transaction içinde sınanır. [Kararlar ve sınır durumları](PROJECT_RULES.md).
+K5 için finans uygulama kilidi transaction içinde alınır. Tahakkuk, ödeme ve uyarı yenilemesi aynı kilidi kullanır. K4 doğrulaması kilitten sonra yapılır. Dağıtım dönem ve kimlik sırasıyla ilerler, her tahakkuk içinde gecikme önce gelir. Aynı OperationId ve aynı içerik önceki sonucu döndürür, içerik farklıysa reddedilir. Dağıtım toplamı, kısmi ödeme ve kapanış tutarlılığı transaction içinde sınanır. [Kararlar ve sınır durumları](PROJECT_RULES.md).
 
 ## Phase 3 nesneleri
 
@@ -23,8 +23,10 @@ K5 için birim kaydı transaction içinde kilitlenir. Borcu değiştiren işleml
 | usp_RefreshOverdueAlerts | İş tarihi, ayarlar, açık tahakkuklar ve Alerts. Açılan/kapanan kayıt sayısı. 2/3 eşiği ve tekrar testi |
 | usp_AssignResidentToUnit, usp_RecordExpense | İkamet kaydı ve gider ekranı için yardımcı işlemler |
 | trg_ValidateDuesAccrual, trg_MaintenanceStatusHistory, trg_DuesAuditLog | Tahakkuk ve tarife denetimi, durum geçmişi ve tahakkuk denetim kaydı. Çok satırlı DML ile test edilir |
-| Dördüncü trigger | Dağıtımın birim kapsamı FK'lerle sağlanıyor. Phase 3'te FK'yi tekrarlamayan, örneğin dağıtımın ödeme tutarını aşmasını engelleyen koruma seçilir |
+| trg_ProtectPayments, trg_ValidateAllocations | Kayıt değişmezliği ve toplam sınırları. Birim kapsamı bileşik FK'lerle korunur |
 | fn_CalculateLateFee, fn_GetUnitOutstandingDebt, fn_GetOverdueDuesCount | K4, K6, K7. Settings ile açık borçları kullanır. Tarih ve bakiye sınırları sınanır |
-| vw_MonthlyFinancialSummary | Tahakkuk ve tahsilat önce kendi aylarında ayrı toplanır. Gider ve bakım view'ları ihtiyaç halinde eklenir |
+| vw_MonthlyAccrualAndCollection | Tahakkuk ve tahsilat önce kendi aylarında ayrı toplanır. Gider ve bakım view'ları ihtiyaç halinde eklenir |
 
 [Veri sözlüğü](DATA_DICTIONARY.md) ve [harici ER](../database/diagrams/ER.md) uygulanan fiziksel yapıyı gösterir. SSMS diyagramı ve geri yükleme kanıtı ayrıca izlenir.
+
+[Uygulanan SQL nesneleri](SQL_OBJECT_CATALOG.md) · [Finansal kararlar](FINANCIAL_RULES.md) · [Geri yükleme ve test](PHASE_3_VERIFICATION.md).

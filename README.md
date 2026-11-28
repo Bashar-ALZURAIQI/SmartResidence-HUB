@@ -20,4 +20,17 @@ Bağımsız bölüm, sakin, aidat, ödeme, gider ve arıza yönetimi için yerel
 | [SEED_PLAN](docs/SEED_PLAN.md) | Sentetik veri planı |
 | [PHASE_2_VERIFICATION](docs/PHASE_2_VERIFICATION.md) | Gerçek şema testi ve SSMS kaydı |
 
-Phase 2 şeması yerel SQL Server'da kurulup sınandı. [Kurulum ve doğrulama](database/README.md). Phase 3 iş kuralları ve uygulama sonraki aşamalardadır.
+Phase 2 şeması yerel SQL Server'da kurulup sınandı. [Kurulum ve doğrulama](database/README.md). Phase 3 SQL iş kuralları aşağıda belgelenmiştir.
+
+## GitHub yayını
+
+PUBLIC hedef kullanıcı tarafından seçildi. İçerik ve commit yazar üstverisi denetlenir. Kişisel bilgiler, ödev PDF'si ve yerel teslim dosyaları yayımlanmaz. Akademik teslim yalnızca DBS üzerinden yapılır.
+
+## Phase 3 veritabanı
+
+K3–K8, 8 prosedür, 5 trigger, 6 fonksiyon ve 4 rapor view'ı yerel SQL Server'da uygulandı. Uygulama ve web ekranları Phase 4 kapsamındadır. İlk yayın, eski commit üstverisindeki e-postalar nedeniyle bekliyor.
+
+- [SQL nesne kataloğu](docs/SQL_OBJECT_CATALOG.md)
+- [Finansal davranış](docs/FINANCIAL_RULES.md)
+- [Sentetik veri raporu](docs/SEED_DATA_REPORT.md)
+- [Phase 3 doğrulama kaydı](docs/PHASE_3_VERIFICATION.md)

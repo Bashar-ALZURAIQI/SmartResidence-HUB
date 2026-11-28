@@ -14,3 +14,5 @@
 | 9 | V1.0, dosya denetimi ve öğrencinin DBS teslimi |
 
 İlk plan Aralık ilk haftasında SQL, ortasında ekranlar ve 24 Aralık'ta paket incelemesidir. Resmî akademik teslim 27 Aralık 23:59. Bağımlılıklar, yardım sınırını doğrulama, finans kararları, Seed sayıları, SSMS diyagramı, geri yükleme ve prova zamanıdır. Her aşamada gerçek test, kanıt, hata, düzeltme ve sonraki iş kaydedilir.
+
+Phase 3 SQL çekirdeği, sentetik veri, SQL rolü, testler ve yerel geri yükleme doğrulandı. Phase 4 için ilk işler oturum kimliğini sunucuda bağlamak, SQL bağlantı rolünü güvenli atamak, sakin okuma kapsamını oluşturmak ve Türkçe ekranları bağlamaktır. GitHub yayını eski yazar üstverisi için kullanıcı kararı bekler.

@@ -4,24 +4,26 @@ Durum sözlüğü: Not Started (başlamadı), In Progress (sürüyor), Implement
 
 | Madde | Gereksinim | Puan | Dosya | SQL nesnesi | Test veya kanıt | Uygulama | İnceleme |
 |---|---|---:|---|---|---|---|---|
-| 8 | ER diyagramı | 10 | database/diagrams/ER.md | 24 tablo, 33 FK | Şema ve SSMS kaydı; geri yükleme bekliyor | In Progress | Not Started |
-| 9 | 5 Stored Procedure | 20 | database/procedures/ | Beş ana usp_ nesnesi | Çalıştır ve açıkla | Not Started | Not Started |
-| 10 | 4 Trigger | 16 | database/triggers/ | Tahakkuk, geçmiş, denetim, finansal koruma | Çok satırlı DML | Not Started | Not Started |
-| 11 | View | 2 | database/views/ | vw_MonthlyFinancialSummary | RPT-02 | Not Started | Not Started |
-| 12 | 3 Function | 6 | database/functions/ | fn_CalculateLateFee, fn_GetUnitOutstandingDebt, fn_GetOverdueDuesCount | Tarih ve bakiye sınırı | Not Started | Not Started |
-| 13.4 | K3 | 3 | database/tests/ | usp_GenerateMonthlyDues | DB-K3 | Not Started | Not Started |
-| 13.4 | K4 | 3 | database/tests/ | usp_RecordPaymentAndAllocate | DB-K4 | Not Started | Not Started |
-| 13.4 | K5 | 3 | database/tests/ | Payments, PaymentAllocations | DB-K5 | Not Started | Not Started |
-| 13.4 | K6 | 3 | database/tests/ | fn_CalculateLateFee, Settings | DB-K6 | Not Started | Not Started |
-| 13.4 | K7 | 3 | database/tests/ | usp_RefreshOverdueAlerts, Alerts | DB-K7 | Not Started | Not Started |
-| 13.4 | K8 | 3 | database/tests/ | usp_CreateMaintenanceRequest, UnitResidents | DB-K8 | Not Started | Not Started |
+| 8 | ER diyagramı | 10 | database/diagrams/ER.md | 24 tablo, 33 FK | Şema, SSMS kaydı ve geri yükleme doğrulandı | Tested | Not Started |
+| 9 | 5 Stored Procedure | 20 | database/procedures/ | Beş ana usp_ nesnesi | Çalıştır ve açıkla | Tested | Not Started |
+| 10 | 4 Trigger | 16 | database/triggers/ | Tahakkuk, geçmiş, denetim, finansal koruma | Çok satırlı DML | Tested | Not Started |
+| 11 | View | 2 | database/views/ | vw_MonthlyAccrualAndCollection | RPT-02 | Tested | Not Started |
+| 12 | 3 Function | 6 | database/functions/ | fn_CalculateLateFee, fn_GetUnitOutstandingDebt, fn_GetOverdueDuesCount | Tarih ve bakiye sınırı | Tested | Not Started |
+| 13.4 | K3 | 3 | database/tests/ | usp_GenerateMonthlyDues | DB-K3 | Tested | Not Started |
+| 13.4 | K4 | 3 | database/tests/ | usp_RecordPaymentAndAllocate | DB-K4 | Tested | Not Started |
+| 13.4 | K5 | 3 | database/tests/ | Payments, PaymentAllocations | DB-K5 | Tested | Not Started |
+| 13.4 | K6 | 3 | database/tests/ | fn_CalculateLateFee, Settings | DB-K6 | Tested | Not Started |
+| 13.4 | K7 | 3 | database/tests/ | usp_RefreshOverdueAlerts, Alerts | DB-K7 | Tested | Not Started |
+| 13.4 | K8 | 3 | database/tests/ | usp_CreateMaintenanceRequest, UnitResidents | DB-K8 | Tested | Not Started |
 | 4.4, 13 | Yedi çalışan ekran | 7 | src/SmartResidence.Web/Pages/ | [Ekran–SQL eşlemesi](REQUIREMENTS.md) | APP-01–07, RPT-01–04, SEC-01 | Not Started | Not Started |
 | 14 | Canlı değişiklik | 15 | docs/PRESENTATION_GUIDE.md | Öğretim elemanının seçtiği nesne | 10 dakika, kabul ve ret | Not Started | Not Started |
 | 20 | Word raporu | 3 | submission-local/ ve docs/PRESENTATION_GUIDE.md | Gerçek SQL nesneleri | Şema ve çalıştırma ile karşılaştır | In Progress | Not Started |
 | 19 | Benioku.txt | 1 | Benioku.txt taslağı ve submission-local/ | Gerçek örnek ve deneme hesapları | Temiz ortam | In Progress | Not Started |
 | 18 | Kod açıklamaları | 2 | src/ ve database/ | Türkçe DDL ve sonraki SQL nesneleri | Öğrenci incelemesi | In Progress | Not Started |
 | 1–3, 5–7, 15–17 | Teslim, özgünlük ve sunum | — | submission-local/ | Geri yüklenebilir veritabanı | OPS-01/02, DBS paketi | In Progress | Not Started |
-| 4 | Örnek veriler | — | database/seed/ | Tanım ve işlem tabloları | 10/30 sayımı ve ilişkiler | Not Started | Not Started |
+| 4 | Örnek veriler | — | database/seed/ | Tanım ve işlem tabloları | 10/30 sayımı ve ilişkiler | Tested | Not Started |
 | **21** | **Toplam** | **100** | — | — | — | — | — |
 
 Phase 2'de fiziksel şema, kısıt ve indeks testi çalıştırıldı. Şema testi K3–K8, uygulama veya sunum puanlarını doğrulamaz. [Değerlendirme koşulları](ACADEMIC_REQUIREMENTS.md#değerlendirmeyi-doğrudan-etkileyen-koşullar) toplam puanın üzerinde uygulanır.
+
+Phase 3 SQL testleri ve yedekten geri yükleme tamamlandı. ER incelemesi, öğretim elemanı sunumu ve değerlendirmesi ayrıdır. [Kanıt](PHASE_3_VERIFICATION.md).

@@ -1,0 +1,40 @@
+# SQL nesne kataloğu
+
+İlk beş prosedür akademik gösterim için seçildi. Tarihler DATE, finansal tutarlar TRY ve DECIMAL'dir. Aktör parametresi güvenilir sunucu oturumundan gelir.
+
+| Prosedür | Girdi ve çıktı | Tablolar ve ekran | Başarı ve ret kanıtı |
+|---|---|---|---|
+| usp_GenerateMonthlyDues | Aktör, site, ay, isteğe bağlı birim → CreatedCount | Units, DuesTariffs, DuesAccruals. Aidat ve Gider | Etkin birim ve toplu üretim; pasif veya tarifsiz bölüm |
+| usp_RecordPaymentAndAllocate | Aktör, birim, tutar, yöntem, işlem kimliği, kontrollü tarih → PaymentId ve OUTPUT | Payments, PaymentAllocations, DuesAccruals, AuditLogs. Ödeme ve Borç | Kısmi ve tam ödeme; aşırı tutar ve geçersiz işlem |
+| usp_CreateMaintenanceRequest | Aktör, bölüm, kategori, açıklama, hedef tarih → RequestId ve OUTPUT | Users, UserRoles, UnitResidents, MaintenanceRequests. Arıza ve Hizmet | Güncel ikamet; yanlış bölüm, site, zaman veya hesap |
+| usp_UpdateMaintenanceRequest | Aktör, talep, durum, öncelik, görevli ve çözüm → RequestId, Status | MaintenanceRequests, MaintenanceStatusHistory. Arıza ve Hizmet | Geçerli durum ve tarihçe; sakin yetkisi reddi |
+| usp_RefreshOverdueAlerts | Aktör, site, isteğe bağlı kontrollü tarih → OpenedCount, ClosedCount | Settings, DuesAccruals, Alerts. Yönetici paneli | 2/3 eşiği, tekrarsız yenileme, ödeme sonrası kapanış; eksik ayar ve yetki reddi yolları |
+| usp_AssignResidentToUnit | Aktör, bölüm, sakin, ilişki ve tarihler → UnitResidentId | Residents, UnitResidents. Sakin ve Bağımsız Bölüm | Seed ilişkileri; geçersiz sakin reddi |
+| usp_RecordExpense | Aktör, hesap, tür, tarih, açıklama, tutar ve belge → ExpenseId | Accounts, ExpenseTypes, Expenses. Aidat ve Gider | Seed giderleri; geçersiz gider reddi |
+| usp_GetSiteReport | Aktör, site, rapor kodu, tarih, blok ve birim → rapor satırları | Dört view. Raporlar | Dört rapor ve başka site denemesi |
+
+## Trigger'lar
+
+- `trg_ValidateDuesAccrual` eklenen satırların aktif bölüm, doğru tarife ve vade kurallarını korur. Kimlik, tutar ve kapanmış geçmiş değişmez.
+- `trg_DuesAuditLog` her yeni tahakkuk için tek denetim satırı ekler. Tahakkuk denetim satırında aktör alanı boştur; ödeme denetiminde aktör kaydedilir.
+- `trg_ProtectPayments` yazılmış ödemenin güncelleme ve silmesini reddeder.
+- `trg_ValidateAllocations` ödeme ve tahakkuk anapara sınırlarını, kapalı tahakkuku ve değişmezliği denetler. Birim eşleşmesi bileşik FK ile sağlanır.
+- `trg_MaintenanceStatusHistory` yetkili durum değişikliğinde inserted/deleted üzerinden tek satır oluşturur. Prosedür, işlem süresince aktörü bağlantı bağlamına koyar ve önceki değeri geri yükler.
+
+## Fonksiyonlar ve view'lar
+
+- `fn_CalculateLateFee`, `fn_GetUnitOutstandingDebt` ve `fn_GetOverdueDuesCount` akademik üçlüdür. Yardımcı `fn_GetAccrualBalances`, `fn_BusinessDate` ve `fn_HasSiteRole`.
+- Borç ve inceleme farkı `vw_UnitDebtSummary`, aylık iki kaynak `vw_MonthlyAccrualAndCollection`, gider toplamı `vw_ExpenseCategorySummary`, açık ve gecikmiş talepler `vw_OpenAndOverdueMaintenance` üzerinden sunulur.
+- Aylık rapor ay düzeyinde, gider raporu site/tür/tarih, bakım raporu hedef tarih düzeyinde çalışır. Borç view'ı bugünkü bakiyeyi verir. Birim detay hesabı tarih parametreli fonksiyondan incelenebilir.
+- Rapor view'ları kullanıcıya doğrudan açılmaz. `SmartResidenceApp` yalnızca açıkça listelenmiş prosedürleri çalıştırır. Bağlantı rolü güvenilir sunucuya aittir. Kullanıcı kimliği web isteği gövdesinden alınmaz.
+
+## Kural eşlemesi
+
+| Kural | SQL nesnesi | Test |
+|---|---|---|
+| K3 | usp_GenerateMonthlyDues, trg_ValidateDuesAccrual | test-k3.sql |
+| K4 | usp_RecordPaymentAndAllocate, fn_GetAccrualBalances | test-k4.sql |
+| K5 | usp_RecordPaymentAndAllocate, trg_ValidateAllocations, bileşik FK | test-k5.sql ve test-concurrency.ps1 |
+| K6 | fn_CalculateLateFee, fn_GetAccrualBalances | test-k6.sql |
+| K7 | fn_GetOverdueDuesCount, usp_RefreshOverdueAlerts, filtreli indeks | test-k7.sql |
+| K8 | usp_CreateMaintenanceRequest, fn_HasSiteRole, uygulama rolü | test-k8.sql ve test-objects.sql |

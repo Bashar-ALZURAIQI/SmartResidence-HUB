@@ -424,3 +424,7 @@ Denetim kaydı. Akademik kapsam: Madde 4.4.
 - `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
 - `FOREIGN KEY (ActorUserId) REFERENCES dbo.Users (UserId)`
 - İndeks (SiteId,OccurredAt)
+
+## Phase 3 kullanımı
+
+Fiziksel sütun ve anahtarlar değişmedi. ClosedOn ve FinalLateFee ödeme transaction'ında sabitlenir. PaidLateFee, PrincipalDue, LateFeeDue ve LateFeeReviewAmount fiziksel sütunlar değildir; fn_GetAccrualBalances tarafından hesaplanır. Alerts yaşam döngüsü açık satırı tekilleştiren mevcut filtreli indeksi kullanır.

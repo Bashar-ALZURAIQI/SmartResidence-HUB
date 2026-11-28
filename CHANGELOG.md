@@ -15,3 +15,9 @@
 - SmartResidenceDB için 24 proje tablosu, ilişkiler, kısıtlar, indeksler ve doğrulama testi eklendi.
 - Veri sözlüğü, Mermaid ER, örnek veri planı ve Türkçe kurulum taslağı eklendi. SSMS diyagramı yerel veritabanında kaydedildi.
 - Uzak hedef PUBLIC görüldüğü için gönderim yapılmadı.
+
+## Phase 3 veritabanı
+
+- Akademik K3–K8, dört SQL raporu ve kısıtlı bağlantı rolü eklendi.
+- Sentetik gösterim, kural kartı, eşzamanlılık ve yedekten geri yükleme çalıştırıldı.
+- Kullanıcı PUBLIC yayını onayladı. Eski commit üstverisindeki adresler nedeniyle ilk push ertelendi.

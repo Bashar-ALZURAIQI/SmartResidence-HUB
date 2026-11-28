@@ -17,3 +17,5 @@ Kural dosyalarında önce ihlal, sonra kabul, beklenen Türkçe hata veya kayıt
 - SEC-01 yanlış rol/nesne kapsamı, CSRF, çıktı kodlama ve parametreli SQL. Birim testleri yetki ve hata eşlemeyi, entegrasyon testleri gerçek SQL Server'ı kapsar.
 - OPS-01 çevrimdışı paket, OPS-02 başka veritabanına geri yükleme ve ER/bakiye denetimi. UX-01 telefon, masaüstü, klavye, hata ve boş durum.
 - Kanıt kaydında tarih, ortam, senaryo, beklenen, gerçekleşen, sonuç ve düzeltme referansı bulunur.
+
+Phase 3 sonuçları [doğrulama kaydında](PHASE_3_VERIFICATION.md). Kurallar için test-k3.sql ile test-k8.sql, nesneler ve yetki için test-objects.sql, SQL bağlantı yarışması için test-concurrency.ps1 kullanılır. Uygulama ve temiz ortam testleri sonraki aşamalardadır.

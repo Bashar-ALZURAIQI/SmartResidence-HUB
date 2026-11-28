@@ -15,3 +15,5 @@
 5. Kural–nesne tablosu. Kural, SQL nesnesi, ihlal denemesi ve başarılı örnek.
 6. Ekran–veritabanı eşleme tablosu. Yedi ekranın kullandığı tablolar, SP, fonksiyonlar ve view'lar.
 7. Test sonuçları ve gösterilen örnekler. Nihai rapora doğrulanmış davranışları ekleyin.
+
+SQL incelemesi için [nesne kataloğu](SQL_OBJECT_CATALOG.md) ve [çalıştırma adımları](../database/README.md) kullanılır. Test kopyasında önce ilgili ret senaryosu, ardından doğru örnek çalıştırılır. Rapor View ile, gecikme SELECT ve fonksiyon ile, prosedür EXEC ile, trigger ise bağlı DML ile gösterilir. Hazırlık kaynakları resmî canlı değişiklikte kullanılmaz.
