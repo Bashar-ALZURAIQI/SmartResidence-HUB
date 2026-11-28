@@ -12,7 +12,7 @@
     var filterDates = Model.Section is "dues" or "expenses" or "reports" or "dashboard";
     var unitFilter = Model.Section is "payments" or "maintenance" or "residents" or "reports";
     var typeFilter = Model.Section is "dues" or "expenses" or "tariffs";
-    var reportOptions = new[] { ("Debt","Borçlu bağımsız bölümler"), ("Monthly","Aylık tahakkuk ve tahsilat"), ("Expenses","Gider türüne göre toplamlar"), ("Maintenance","Açık ve geciken hizmet talepleri") };
+    var reportOptions = SmartResidence.Web.Pages.Admin.WorkspaceModel.ReportTitles;
 }
 <div class="page-heading">
     <div><h1>@Model.Title</h1>
@@ -58,7 +58,7 @@
     @if (Model.Section == "reports")
     {
         <div><label for="report">Rapor</label><select id="report" name="report">
-        @foreach (var item in reportOptions) { <option value="@item.Item1" selected="@(item.Item1 == Model.Report)">@item.Item2</option> }
+        @foreach (var item in reportOptions) { <option value="@item.Key" selected="@(item.Key.Equals(Model.Report, StringComparison.OrdinalIgnoreCase))">@item.Value</option> }
         </select></div>
         @if (Model.Report != "Expenses" && Model.Options.TryGetValue("blocks", out var blockOptions))
         {
@@ -94,6 +94,10 @@
         <div><label for="to">Bitiş</label><input id="to" name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
     }
     <button type="submit" class="quiet">Uygula</button>
+    @if (Model.Section == "reports" && Model.ActiveSite)
+    {
+        <button type="submit" class="quiet" name="download" value="xlsx">Excel indir</button>
+    }
     @if (Model.Section == "dashboard")
     {
         <small class="filter-help">Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır.</small>
@@ -157,7 +161,7 @@ else
             "expenses" => ["Gider kayıtları"],
             "payments" => ["Borç özeti","Tahakkuk ayrıntıları","Ödeme geçmişi","Ödeme dağıtımı"],
             "maintenance" => ["Hizmet talepleri","Durum geçmişi"],
-            "reports" => [reportOptions.FirstOrDefault(r => r.Item1 == Model.Report).Item2 ?? "Rapor"],
+            "reports" => [reportOptions.GetValueOrDefault(Model.Report, "Rapor")],
             _ => ["Kayıtlar"]
         };
     @for (var index = 0; index < Model.Tables.Count; index++)

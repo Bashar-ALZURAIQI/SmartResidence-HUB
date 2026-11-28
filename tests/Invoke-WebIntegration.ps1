@@ -1,5 +1,5 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
-param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly)
+param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -123,6 +123,35 @@ try {
     foreach($report in @('Debt','Monthly','Expenses','Maintenance')){
         $page=Send $admin "/Admin/Workspace/reports?siteId=$site&report=$report"
         Verify ($page.Status -eq 200 -and $page.Text.Contains('table')) "SQL raporu $report"
+    }
+    if ($ReportExports) {
+        $export = "/Admin/Workspace/reports?report=Expenses&download=xlsx"
+        Verify ((Send $admin "$export&siteId=$otherSite").Location -like '*Denied*') 'Excel başka siteye kapalı'
+        Verify ((Send $resident "$export&siteId=$site").Location -like '*Denied*') 'Excel sakin rolüne kapalı'
+        Verify ((Send $admin "/Admin/Workspace/reports?siteId=$site&report=Unknown&download=xlsx").Status -eq 400) 'Excel geçersiz raporu reddeder'
+        foreach ($report in @('Debt','Monthly','Expenses','Maintenance')) {
+            $response = $admin.GetAsync("/Admin/Workspace/reports?siteId=$site&report=$report&download=xlsx").GetAwaiter().GetResult()
+            try {
+                Verify ($response.IsSuccessStatusCode -and $response.Content.Headers.ContentType.MediaType -eq 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') "Excel indirme $report"
+                $bytes = $response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+                $stream = [IO.MemoryStream]::new($bytes)
+                $archive = [IO.Compression.ZipArchive]::new($stream)
+                try {
+                    $reader = [IO.StreamReader]::new($archive.GetEntry('xl/worksheets/sheet1.xml').Open())
+                    try { [xml]$sheet = $reader.ReadToEnd() } finally { $reader.Dispose() }
+                    Verify ($sheet.worksheet.autoFilter.ref -like 'A5:*' -and $sheet.SelectNodes('//*[local-name()="f"]').Count -eq 0) "Excel filtre ve formülsüz hücreler $report"
+                    if ($report -eq 'Expenses') {
+                        $expectedTotal = [decimal](SqlValue "SELECT COALESCE(SUM(TotalAmount),0) FROM dbo.vw_ExpenseCategorySummary WHERE SiteId=$site;")
+                        $lastRow = @($sheet.worksheet.sheetData.row)[-1]
+                        Verify ($lastRow.c[2].t -eq 'n' -and [decimal]$lastRow.c[2].v -eq $expectedTotal) 'Excel gider toplamı SQL ile eşleşir'
+                    }
+                } finally { $archive.Dispose(); $stream.Dispose() }
+                if ($CaptureDirectory) {
+                    [IO.Directory]::CreateDirectory($CaptureDirectory) | Out-Null
+                    [IO.File]::WriteAllBytes((Join-Path (Resolve-Path $CaptureDirectory) "$report.xlsx"), $bytes)
+                }
+            } finally { $response.Dispose() }
+        }
     }
     $mine=Send $resident "/Resident/Portal?unitId=$unit"
     Verify ($mine.Status -eq 200 -and $mine.Text.Contains('Güncel borç')) 'Sakin portalı ve güncel borç'

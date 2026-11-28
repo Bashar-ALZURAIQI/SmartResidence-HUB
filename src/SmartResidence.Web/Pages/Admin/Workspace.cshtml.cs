@@ -10,6 +10,14 @@ namespace SmartResidence.Web.Pages.Admin;
 
 public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> logger) : PageModel
 {
+    public static IReadOnlyDictionary<string, string> ReportTitles { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Debt"] = "Borçlu bağımsız bölümler",
+        ["Monthly"] = "Aylık tahakkuk ve tahsilat",
+        ["Expenses"] = "Gider türüne göre toplamlar",
+        ["Maintenance"] = "Açık ve geciken hizmet talepleri"
+    };
+
     [BindProperty(SupportsGet = true)] public string Section { get; set; } = "dashboard";
     [BindProperty(SupportsGet = true)] public int SiteId { get; set; }
     [BindProperty(SupportsGet = true)] public int? UnitId { get; set; }
@@ -53,9 +61,10 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
     public bool HasNext => Tables.FirstOrDefault() is { } first && (first.Total is int total ? PageNo * 20 < total : first.Rows.Count == 20);
     private int Actor => AccountService.Actor(User);
 
-    public async Task<IActionResult> OnGetAsync(CancellationToken token)
+    public async Task<IActionResult> OnGetAsync(string? download, CancellationToken token)
     {
         if (!WorkspaceFields.Sections.ContainsKey(Section)) return NotFound();
+        if (download is not null && (Section != "reports" || download != "xlsx")) return NotFound();
         if (ModelState.Any(entry => entry.Value?.Errors.Count > 0 && entry.Key is
             (nameof(Section) or nameof(SiteId) or nameof(UnitId) or nameof(TypeId) or nameof(BlockId)
              or nameof(PeriodMonth) or nameof(PeriodYear) or nameof(RecordId) or nameof(PageNo) or nameof(Search) or nameof(FromDate) or nameof(ToDate) or nameof(Report))))
@@ -65,7 +74,30 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
         }
         try
         {
+            if (Section == "reports" && !ReportTitles.ContainsKey(Report))
+                return BadRequest("Rapor türü geçersiz.");
             await LoadAsync(token);
+            if (download == "xlsx")
+            {
+                if (!ActiveSite) return Forbid();
+                if (Tables[0].Rows.Count > 1_048_570)
+                    return BadRequest("Excel satır sınırı aşıldı. Rapor kapsamını daraltın.");
+                var site = (string)Sites.Rows.Single(row => (int)row[0]! == SiteId)[1]!;
+                var filters = new List<string>();
+                if (!Report.Equals("Expenses", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (BlockId is int block) filters.Add($"Blok: {block}");
+                    if (UnitId is int unit) filters.Add($"Bağımsız bölüm: {unit}");
+                }
+                if (!Report.Equals("Debt", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (FromDate is DateOnly from) filters.Add($"Başlangıç: {from:dd.MM.yyyy}");
+                    if (ToDate is DateOnly to) filters.Add($"Bitiş: {to:dd.MM.yyyy}");
+                }
+                return File(ReportSpreadsheet.Create(Tables[0], ReportTitles[Report], site,
+                    filters.Count == 0 ? "Filtre: Tümü" : string.Join(" · ", filters), DateTime.UtcNow.AddHours(3)),
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "smartresidence-rapor.xlsx");
+            }
             return Page();
         }
         catch (UnauthorizedAccessException)

@@ -7,3 +7,7 @@
 - Debug ve Release başlangıç derlemeleri ve sentetik HTTP paketi geçti. START.cmd ve STATUS.cmd uygulama rolüyle SQL bağlantısını doğruladı. İlk yalıtılmış SQL denemesi bağlantı zaman aşımı verdi, aynı yerel işlem yetkili süreçte geçti.
 - PRODUCT_SPEC.md çalışan Phase 5 kapsamına göre güncellendi. Akademik SQL şeması değişmedi.
 - Sıradaki adım dört raporun Excel ve PDF çıktısını doğrulamak. Makbuz, belgeler, diğer ticari modüller ve kapanış doğrulaması bekliyor.
+
+## Excel raporları
+
+Önceki doğrulanan push 6ccff7e. Workspace, ReportSpreadsheet ve web entegrasyon paketi dört raporun XLSX çıktısını destekliyor. SQL migration uygulanmadı. Dört dosya, gider toplamı ve rol/site reddi geçti. REPORT_EXPORTS.md belgeyi ve MIT bağımlılığını açıklar. Sıradaki adım PDF çıktısı.
