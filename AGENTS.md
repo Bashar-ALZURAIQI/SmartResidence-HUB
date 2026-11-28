@@ -10,3 +10,7 @@
 ## Atomik geliştirme
 
 Bağımsız ve anlamlı her değişiklik için ilgili testi çalıştır, diff ve hassas bilgi denetimlerini yap, ilgili dosyaları stage et ve Türkçe Conventional Commit oluştur. Güvenli yayın koşulları sağlandığında hemen push yap ve uzak SHA'yı yerel SHA ile karşılaştır. Çalışmayan özelliği main dalına birleştirme. Yayın engelini atlama. Git geçmişinde metadata düzeltmesi için ayrı açık onay, yerel yedek ve ağaç, sıra, mesaj ve tarih karşılaştırması gerekir.
+
+## Yerel çalıştırma
+
+Kullanıcının başlatma yolu START.cmd, STOP.cmd, STATUS.cmd ve ACCOUNTS.cmd dosyalarıdır. Çalışma zamanı PowerShell 7 gerektirmez. SQL geçişi ve örnek hesap güvenliği yerel başlatmada korunur. Parolalar, süreç dosyaları, günlükler ve sentetik ekran görüntüleri submission-local altında kalır.

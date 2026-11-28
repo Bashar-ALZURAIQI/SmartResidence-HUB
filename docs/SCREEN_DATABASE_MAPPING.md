@@ -13,3 +13,5 @@ Uygulama durumunun kanıtı SQL ve HTTP testleriyle ayrı ayrı kaydedilir. Razo
 | Raporlar | /Admin/Workspace/reports; yönetici | usp_GetSiteReport; vw_UnitDebtSummary, vw_MonthlyAccrualAndCollection, vw_ExpenseCategorySummary, vw_OpenAndOverdueMaintenance | K6, borç ve tahsilat | HTTP dört raporu ve gider tarih filtresini doğruladı; kaynak toplamları SQL paketinde karşılaştırıldı. Tested. |
 
 Test edilen işlev ve veri güvenliği senaryoları [Phase 4 doğrulama kaydında](PHASE_4_VERIFICATION.md). Borç raporu güncel iş tarihini; aylık rapor, gider ve bakım raporları türlerine uygun tarih filtrelerini kullanır.
+
+Phase 5 akademik yolları korur. Yönetici panosu usp_WebDashboardAnalytics, site duyuruları usp_WebAdminRead kullanır. Ödeme özetleri ve tablo sayıları aynı SQL okuma sözleşmesine eklenmiştir. Bakım zaman çizelgesi mevcut trigger tarihçesini, sakin bölümleri mevcut yetki kapsamını gösterir.

@@ -35,17 +35,18 @@ K3–K8, 8 prosedür, 5 trigger, 6 fonksiyon ve 4 rapor view'ı yerel SQL Server
 - [Sentetik veri raporu](docs/SEED_DATA_REPORT.md)
 - [Phase 3 doğrulama kaydı](docs/PHASE_3_VERIFICATION.md)
 
-## Phase 4 web uygulaması
+## Yerel web uygulaması
 
-Mevcut SmartResidenceDB şeması ve örnek veri hazırsa PowerShell 7 ile çalıştırın.
+Windows'ta depo kökünde START.cmd dosyasına çift tıklayın. Mevcut SmartResidenceDB ve .NET 10 SDK kullanılır. CMD komutları Windows PowerShell 5.1 ile çalışır.
 
-```powershell
-dotnet restore src/SmartResidence.Web
-./scripts/Start-LocalWeb.ps1 -Initialize
-./scripts/Start-LocalWeb.ps1
-```
+| Komut | İşlev |
+|---|---|
+| START.cmd | SQL geçişi, sağlık denetimi ve tarayıcı açılışı |
+| ACCOUNTS.cmd | Yalnız bu Windows kullanıcısına ait yerel gösterim bilgileri |
+| STATUS.cmd | Süreç ve SQL bağlantısı |
+| STOP.cmd | Uygulama sürecinin düzenli kapanışı |
 
-Yerel adres `http://127.0.0.1:5094`. Gösterim hesaplarını ayrı yerel konsolda `./scripts/Start-LocalWeb.ps1 -ShowDemoAccounts` ile görüntüleyin.
+Yerel adres http://127.0.0.1:5094.
 
 - [Kullanıcı kılavuzu](docs/USER_GUIDE.md)
 - [Web mimarisi](docs/WEB_ARCHITECTURE.md)
@@ -54,3 +55,11 @@ Yerel adres `http://127.0.0.1:5094`. Gösterim hesaplarını ayrı yerel konsold
 - [Akademik ekran–SQL eşlemesi](docs/SCREEN_DATABASE_MAPPING.md)
 - [Doğrulama](docs/PHASE_4_VERIFICATION.md)
 - [İlerleme kaydı](docs/PHASE_4_PROGRESS.md)
+
+## Phase 5
+
+- [İlerleme kaydı](docs/PHASE_5_PROGRESS.md)
+- [Doğrulama](docs/PHASE_5_VERIFICATION.md)
+- [Pano ölçüleri](docs/DASHBOARD_METRICS.md)
+- [Arayüz bileşenleri](docs/UI_COMPONENTS.md)
+- [Erişilebilirlik incelemesi](docs/ACCESSIBILITY_REVIEW.md)

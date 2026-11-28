@@ -21,3 +21,5 @@ Kural dosyalarında önce ihlal, sonra kabul, beklenen Türkçe hata veya kayıt
 Phase 3 sonuçları [doğrulama kaydında](PHASE_3_VERIFICATION.md). Kurallar için test-k3.sql ile test-k8.sql, nesneler ve yetki için test-objects.sql, SQL bağlantı yarışması için test-concurrency.ps1 kullanılır. Uygulama ve temiz ortam testleri sonraki aşamalardadır.
 
 Phase 4 testleri ayrı sentetik kopyada `tests/Invoke-WebIntegration.ps1` ile çalışır. `-CaptureDirectory` kullanıldığında `SMARTRESIDENCE_PLAYWRIGHT` ve `SMARTRESIDENCE_EDGE` yollarıyla tarayıcı denetimi de çalışır. [Test sonuçları](PHASE_4_VERIFICATION.md).
+
+Phase 5 tarayıcı doğrulaması için tests/Invoke-WebIntegration.ps1 -Phase5 -CaptureDirectory <yerel-yol> kullanılır. Yalnızca tarayıcı turu için -BrowserOnly eklenebilir. Test koşucusu geliştirme aracıdır. Kullanıcı başlatma dosyaları Windows PowerShell 5.1 ile çalışır.

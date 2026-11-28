@@ -28,3 +28,9 @@
 - Yerel varlıklar, mobil gezinme, SQL verisinden üç grafik ve uygulama çalışırken K7 uyarı yenilemesini ekledi.
 - Windows kimliğiyle SQL, en az yetkili uygulama rolü ve DPAPI korumalı örnek hesap hazırlığını doğruladı.
 - HTTP entegrasyon ve Edge görsel doğrulama araçlarını ekledi.
+
+## Phase 5
+
+- Özgün yerel marka, katlanabilir gezinme, site seçimi ve açık/koyu/sistem teması.
+- SQL kapsamlı pano, dönem filtreleri, sekiz grafik, tablo sıralaması, ödeme özeti ve bakım geçmişi.
+- CMD başlatma, SQL geçiş denetimi, DPAPI hesap yenilemesi ve güvenli kapanış.

@@ -18,3 +18,5 @@
 Phase 3 SQL çekirdeği, sentetik veri, SQL rolü, testler ve yerel geri yükleme doğrulandı. Phase 4 için ilk işler oturum kimliğini sunucuda bağlamak, SQL bağlantı rolünü güvenli atamak, sakin okuma kapsamını oluşturmak ve Türkçe ekranları bağlamaktır. Phase 3 sonunda GitHub yayını eski yazar üstverisi nedeniyle bekledi. Phase 4'te onaylı düzeltmeyle yayımlandı.
 
 Phase 4 yerel uygulama ve yetki akışları test edildi. [Doğrulama](PHASE_4_VERIFICATION.md). Phase 5 ayrı onayla başlar. Temiz gösterim ortamı, Word raporu, öğrenci provası ve nihai DBS paketi açık işlerdir.
+
+Phase 5 kullanıcı başlangıcı CMD dosyalarından yapılır. Tarihsel gecikme eğilimi, kapsamlı erişilebilirlik denetimi ve büyük veri yük denemesi ayrı izlenir. Phase 6 için otomatik geçiş yapılmaz.

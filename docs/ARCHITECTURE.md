@@ -19,3 +19,5 @@ Kurulum sırası veritabanı, tablo, ilişkiler/kısıtlar ve indekslerdir. Sonr
 Phase 3 bağlantı rolü SmartResidenceApp yalnızca belirlenen prosedürlere EXECUTE verir. Kullanıcı kimliği güvenilir uygulama sunucusundan gelmelidir. Phase 4 web kimlik doğrulaması, ikamete göre sakin okuma kapsamı ve uygulama zamanlayıcısı ayrı iş kalemleridir.
 
 Phase 4 Razor Pages, SQL bağlantı katmanı, işlevsel ekranlar ve yetkilendirme [web mimarisinde](WEB_ARCHITECTURE.md) belgelenmiştir.
+
+Phase 5 SQL okuma nesnesi filtreli istatistik döndürür. CMD başlangıcı sürüm değiştiğinde mevcut SQL veritabanının doğrulanmış kopya yedeğini alır ve çalışma zamanı bağlantısını kısıtlı rolle yoklar. [Pano ölçüleri](DASHBOARD_METRICS.md) · [Yerel başlatma](USER_GUIDE.md).

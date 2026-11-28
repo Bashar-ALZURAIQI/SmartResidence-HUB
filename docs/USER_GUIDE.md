@@ -2,15 +2,14 @@
 
 ## Başlatma
 
-PowerShell 7, .NET 10 SDK ve SQL Server Express ile depo kökünden çalıştırın. SQL şeması ve örnek veri yoksa [veritabanı kılavuzundaki](../database/README.md) kurulum ve veri adımlarını önce uygulayın.
+Windows'ta depo kökünde START.cmd dosyasına çift tıklayın. .NET 10 SDK, SQL Server Express ve sqlcmd gerekir. Betik Windows PowerShell 5.1 kullanır. İlk kurulumda yerel proje veritabanı ve sentetik veri hazır olmalıdır. [SQL kurulum kılavuzu](../database/README.md).
 
-```powershell
-dotnet restore src/SmartResidence.Web
-./scripts/Start-LocalWeb.ps1 -Initialize
-./scripts/Start-LocalWeb.ps1
-```
+- START.cmd SQL sürümü değiştiğinde yerel yedeği doğrular ve yeni arayüzleri uygular. SQL'e erişim sağlandığında tarayıcıyı http://127.0.0.1:5094 adresinde açar.
+- ACCOUNTS.cmd iki gösterim hesabını bu Windows kullanıcısının yerel konsolunda gösterir. DPAPI ile korunan bilgileri GitHub'a veya görüntülere eklemeyin.
+- STATUS.cmd süreç durumunu ve SQL erişimini gösterir.
+- STOP.cmd yalnızca bu proje kökünün başlattığı sürece düzenli kapanış sinyali gönderir.
 
-Tarayıcıda `http://127.0.0.1:5094` açılır. Örnek hesap parolalarını ikinci yerel konsolda `./scripts/Start-LocalWeb.ps1 -ShowDemoAccounts` ile görüntüleyin. Parolaları açık depoya veya ekrana alınan doğrulama kanıtlarına eklemeyin. Kişisel akademik teslim için Benioku kopyası yerel olarak hazırlanır. Kurulum sırasında SQL bağlantısı ve yetki hatasında `.\SQLEXPRESS`, Windows kimliği ve SmartResidenceDB adını kontrol edin.
+Giriş formu doğrulanamadığında sayfadaki bağlantıdan yeni bir form açın. Yerel hizmetin tanılama günlükleri submission-local/web-console.log ve submission-local/web-errors.log altındadır. Başka bir uygulama 5094 portunu kullanıyorsa betik o sürece dokunmadan durur.
 
 ## Ekranlar
 
@@ -18,3 +17,5 @@ Tarayıcıda `http://127.0.0.1:5094` açılır. Örnek hesap parolalarını ikin
 - Aidat ve gider bölümünde ayı ve isteğe bağlı türü seçer, gideri belge ve hesapla girer. Ödeme ekranında birimi seçer, borç dökümünü görür, tutar ve yöntemi gönderir. Dağıtımı ödeme geçmişinden açar.
 - Yönetici arıza kaydını düzenleyerek atama, öncelik, durum ve çözümü günceller. Sakin kendi portalında bölüm, hesap hareketleri, duyuru ve bildirimleri görür; talep açar ve durum geçmişini seçer.
 - Raporlar ekranında dört rapordan birini seçer. Rapor türüne göre blok, bölüm ve tarih filtrelerini uygular.
+
+Pano filtrelerinde tarih aralığı ay ve yıl seçiminden önceliklidir. Borç ve doluluk bugünkü durumu gösterir. Ödeme öncesinde bölümü seçip borç özetini açın. Başarılı ödeme, kendi SQL dağıtım ayrıntısına döner. Tema üst menüden veya girişten değiştirilebilir. Yalnızca tema tercihi tarayıcıda saklanır.

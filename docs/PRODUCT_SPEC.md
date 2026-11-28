@@ -9,3 +9,5 @@ Türkçe LTR arayüz. Geniş ekranda yan menü, telefonda açılır menü. Yöne
 İleri kapsam, yetkili çoklu site yönetimi, SaaS paneli, doluluk, gerçek zamanlı istatistik, PDF/Excel, makbuz, sözleşme ve belge ekleri, arıza fotoğrafı, bakım personeli, bildirimler ve kullanıcı/rol/yedek yönetimidir. Arıza sınıflandırma, finansal analiz, sakin asistanı ve OCR önerileri insan denetimine tabidir. Akademik çekirdek yerel kalır. Ticari kullanım güvenlik, gizlilik ve dayanıklılık doğrulamasına bağlıdır.
 
 Phase 4 yerel Türkçe arayüz ve SQL grafiklerini uygular. Phase 5 kapsamı görsel incelik, klavye/ekran okuyucu incelemesi ve yüksek hacimli liste iyileştirmeleridir. Bu aşamada Phase 5 geliştirmesi başlatılmadı.
+
+Phase 5 yönetici panosu, filtreler, sakin bölümleri, ödeme öncesi özet ve bakım zaman çizelgesini getirir. Geçmiş gecikme eğilimi için tarihsel veri modeli gerekir. Makbuz ve dosya işlemleri sonraki ürün aşamalarındadır.

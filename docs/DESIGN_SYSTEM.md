@@ -8,3 +8,5 @@ Geniş ekranda menü sabittir. Dar ekranda erişilebilir menü düğmesiyle aç�
 - Chart.js 4.5.1 yereldir ve MIT lisansı `wwwroot/lib/chart/` altındadır.
 - SVG simgeler proje için çizildi. Yazı tipi işletim sistemi üzerinden gelir.
 - Para gösterimi TRY ve Türkçe sayı biçimi. Tarih gösterimi gün.ay.yıl. Mali hesap iş tarihi SQL'in İstanbul UTC+3 kuralını izler.
+
+Phase 5 renk ve bileşenleri interface.css altında açık/koyu token çiftleriyle sunulur. Ortak kabuk, SVG marka, tema seçici, pano ve veri tablosu bileşenlerini kullanır. [Bileşenler](UI_COMPONENTS.md) · [Erişilebilirlik](ACCESSIBILITY_REVIEW.md).

@@ -38,3 +38,7 @@
 | K6 | fn_CalculateLateFee, fn_GetAccrualBalances | test-k6.sql |
 | K7 | fn_GetOverdueDuesCount, usp_RefreshOverdueAlerts, filtreli indeks | test-k7.sql |
 | K8 | usp_CreateMaintenanceRequest, fn_HasSiteRole, uygulama rolü | test-k8.sql ve test-objects.sql |
+
+## Phase 5 okuma nesnesi
+
+usp_WebDashboardAnalytics yetkili site ve isteğe bağlı blok, başlangıç ve bitiş tarihi alır. KPI, aylık hareketler, giderler, durumlar, uyarılar, gelir/gider, borç bileşenleri, öncelikler, doluluk ve dönem tahsilat oranı döndürür. [Kaynaklar ve formüller](DASHBOARD_METRICS.md).
