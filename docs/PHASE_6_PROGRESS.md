@@ -31,3 +31,9 @@ Yönetici ve sakin HTML erişimi, bölüm ve site reddi, içerik tutarlılığı
 Önceki doğrulanan push 8911b57. Documents tablosu, site/bölüm/kullanıcı ilişkileri, yükleme ve arşivleme prosedürü, yetkili liste ve indirme prosedürü eklendi. Phase 6 SQL geçişi geri yüklenen test kopyasında iki kez çalıştı. START.cmd yerel ana veritabanını yedekleyip doğruladı ve geçişi uyguladı. Yeni nesneler ve saklama kararları DOCUMENT_STORAGE.md ile veri sözlüğünde yer alır.
 
 Edge'de PDF yükleme, yanlış biçim ve dosya adı reddi, 10 MB sınırı, aynı byte dizisinin indirilmesi, site kapsamı, sakin reddi ve arşivleme geçti. SQL'de yükleme, indirme isteği ve arşiv kaydı ile EXECUTE izinleri doğrulandı. PDF içeriğinde antivirüs taraması yoktur. Sıradaki geliştirme sözleşme kaydı ve bitiş uyarısıdır. Bakım fotoğrafı, personel, bildirim merkezi, kullanıcı, ayarlar, denetim arayüzü, yerelleştirme, yedekleme aracı ve büyük veri sınaması bekliyor.
+
+## Sözleşme yönetimi
+
+Önceki doğrulanan push 46b118b. Contracts tablosu, yönetici ekranı, AuditLogs geçmişi, isteğe bağlı PDF eki ve veri kaynaklı bitiş uyarısı eklendi. Phase 6 migration betiği ayrı SQL kopyasında çalıştı. İlk Edge denemesi rowversion değerini dönüştürürken boş metin aldı. SQL'de önce binary(8) dönüşümü kullanıldı. Tekrarda oluşturma, uyarı, düzenleme, geçmiş, eski sürüm reddi ve site sınırı geçti.
+
+Sıradaki adım talebe bağlı, yeniden kodlanan arıza fotoğraflarıdır. Personel, bildirim merkezi, hesap yönetimi, ayarlar, denetim ekranı, yerelleştirme ve yedek araçları bekliyor.

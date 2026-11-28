@@ -436,3 +436,7 @@ Makbuz ayrı satır olarak tutulmaz. SRH öneki ve Payments.PaymentId ile türet
 ## Phase 6 belge metadata kaydı
 
 Documents, SiteId, isteğe bağlı UnitId ve UploadedByUserId yabancı anahtarlarını taşır. DocumentType izin verilen altı türden biridir. OriginalName kullanıcıya gösterilen dosya adıdır. StorageKey benzersiz rastgele anahtardır. ByteLength ve Sha256 indirme bütünlüğünü doğrular. UploadedAt UTC zamanıdır. ArchivedAt dolu olduğunda dosya web üzerinden indirilmez.
+
+## Phase 6 sözleşmeleri
+
+Contracts, site ve UnitResidents üzerinden bağımsız bölüm ile tarafı tanımlar. İsteğe bağlı DocumentId sözleşme PDF kaydına bağlanır. Başlangıç ve bitiş tarihleri sıralıdır. Tür ve durum kısıtlı değerlerdir. Revision eşzamanlı güncellemeleri ayıran rowversion alanıdır. Yetki ve ilişkili site doğrulaması SQL prosedüründedir. Akademik ikamet ilişkisi değişmez.

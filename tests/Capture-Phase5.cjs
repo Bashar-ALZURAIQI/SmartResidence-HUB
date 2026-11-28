@@ -53,6 +53,45 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        let contractUrl;
+        if (process.env.SR_TEST_CONTRACTS === "1") {
+            const contracts = "/Admin/Contracts?siteId=" + site;
+            await visit(admin, contracts);
+            const editor = admin.locator("section.entry form");
+            const relation = await editor.locator("#RelationId option").nth(1).getAttribute("value");
+            const date = offset => new Date(Date.now() + 3 * 3600000 + offset * 86400000).toISOString().slice(0, 10);
+            await editor.locator("#RelationId").selectOption(relation);
+            await editor.locator("#Start").fill(date(-1));
+            await editor.locator("#End").fill(date(7));
+            await editor.locator("#Status").selectOption("Active");
+            await editor.locator("#Notes").fill("Sentetik sözleşme");
+            await Promise.all([
+                admin.waitForURL(url => url.searchParams.has("id")),
+                editor.getByRole("button", { name: "Kaydet" }).click()
+            ]);
+            contractUrl = admin.url();
+            assert.ok(await admin.getByText("Bitiş yaklaşıyor", { exact: true }).count() > 0);
+            const revision = await editor.locator("#Revision").inputValue();
+            await editor.locator("#Status").selectOption("Ended");
+            await editor.getByRole("button", { name: "Kaydet" }).click();
+            assert.match(await editor.locator("#Revision").inputValue(), /^0x/);
+            assert.notEqual(await editor.locator("#Revision").inputValue(), revision);
+            const history = admin.locator("section.table-panel").filter({ has: admin.getByRole("heading", { name: "Sözleşme geçmişi" }) });
+            assert.match(await history.textContent(), /Sona erdi/);
+            const stale = await admin.request.post(contractUrl, {
+                maxRedirects: 0, form: {
+                    __RequestVerificationToken: await editor.locator("input[name=__RequestVerificationToken]").inputValue(),
+                    RelationId: relation, Start: date(-1), End: date(7),
+                    Type: "Lease", Status: "Active", Revision: revision
+                }
+            });
+            assert.equal(stale.status(), 409);
+            await photo(admin, "sozlesme-masaustu");
+            const moved = new URL(contractUrl);
+            moved.searchParams.set("siteId", alternate);
+            assert.equal((await admin.request.get(moved.href)).status(), 404);
+            console.log("PASS: Sözleşme açma, bitiş uyarısı, güncelleme, geçmiş ve site sınırı.");
+        }
         let uploadedDocument;
         if (process.env.SR_TEST_DOCUMENTS === "1") {
             const reportResponse = await admin.request.get(origin + "/Admin/Workspace/reports?siteId=" + site + "&report=Expenses&download=pdf");
@@ -215,6 +254,12 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (contractUrl) {
+            const rejected = await resident.request.get(contractUrl, { maxRedirects: 0 });
+            assert.equal(rejected.status(), 302);
+            assert.match(rejected.headers().location, /Denied/);
+            console.log("PASS: Sakin yönetici sözleşmesine erişemedi.");
+        }
         if (uploadedDocument) {
             const rejected = await resident.request.get(new URL(uploadedDocument, origin).href, { maxRedirects: 0 });
             assert.equal(rejected.status(), 302);

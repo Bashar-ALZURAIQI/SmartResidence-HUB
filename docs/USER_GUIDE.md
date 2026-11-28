@@ -27,3 +27,7 @@ Raporlar bölümünde siteyi, rapor türünü ve varsa filtreleri seçin. PDF in
 ## Belgeler
 
 Operasyon menüsünde Belgeler sayfasını açın. Site ve belge türünü seçin ve en çok 10 MB PDF yükleyin. Bölüm belgesi yüklemek için ayrıca bağımsız bölüm seçin. İndir düğmesi dosyayı ek olarak verir. Arşivle düğmesi dosyayı etkin listeden ve indirme erişiminden çıkarır. Yerel saklama ve yedekleme için [belge kılavuzuna](DOCUMENT_STORAGE.md) bakın.
+
+## Sözleşmeler
+
+Operasyon menüsünde Sözleşmeler ekranını açın. Mevcut ikamet ilişkisi, tür, tarihler ve durum seçilir. Yüklü sözleşme PDF'si isteğe bağlı bağlanır. Düzenle bağlantısı geçmişi ve kaydı açar. Etkin sözleşmeler için 30 günlük bitiş bildirimi listede görünür. Ayrıntılar [sözleşme kılavuzundadır](COMMERCIAL_FEATURES.md).

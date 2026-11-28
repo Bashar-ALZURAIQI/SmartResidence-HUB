@@ -1,0 +1,85 @@
+@page
+@model SmartResidence.Web.Pages.Admin.ContractsModel
+@using SmartResidence.Web.Models
+@using SmartResidence.Web.Pages.Admin
+@{
+    ViewData["Title"] = "Sözleşmeler";
+    ViewData["ActiveSiteId"] = Model.SiteId;
+    ViewData["AuthorizedSites"] = Model.Sites;
+}
+<div class="page-heading"><h1>Sözleşmeler</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+}
+<form method="get" class="panel filters">
+    <div><label for="contract-site">Site</label>
+    <select id="contract-site" name="siteId">
+        @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
+        {
+            <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
+        }
+    </select></div>
+    <button class="quiet" type="submit">Göster</button>
+</form>
+<section class="panel entry">
+    <h2>@(Model.Id is null ? "Yeni sözleşme" : "Sözleşmeyi düzenle")</h2>
+    <form method="post" asp-route-siteId="@Model.SiteId" asp-route-id="@Model.Id">
+        <input asp-for="Revision" type="hidden" />
+        <div class="field-grid">
+            <div><label asp-for="RelationId">Taraf ve bağımsız bölüm</label>
+            <select asp-for="RelationId" required>
+                <option value="">Seçin</option>
+                @foreach (var row in Model.Relations.Rows) { <option value="@row[0]">@row[1]</option> }
+            </select></div>
+            <div><label asp-for="Type">Sözleşme türü</label>
+            <select asp-for="Type">
+                @foreach (var type in ContractsModel.Types) { <option value="@type.Key">@type.Value</option> }
+            </select></div>
+            <div><label asp-for="Status">Durum</label>
+            <select asp-for="Status">
+                @foreach (var status in ContractsModel.Statuses) { <option value="@status.Key">@status.Value</option> }
+            </select></div>
+            <div><label for="Start">Başlangıç tarihi</label>
+                <input id="Start" name="Start" type="date" value="@ContractsModel.DateField(Model.Start)" required /></div>
+            <div><label for="End">Bitiş tarihi</label>
+                <input id="End" name="End" type="date" value="@ContractsModel.DateField(Model.End)" required /></div>
+            <div><label asp-for="DocumentId">Belge eki</label>
+            <select asp-for="DocumentId">
+                <option value="">Belge yok</option>
+                @foreach (var row in Model.Documents.Rows) { <option value="@row[0]">@row[1]</option> }
+            </select></div>
+        </div>
+        <div><label asp-for="Notes">Açıklama</label><textarea asp-for="Notes" rows="3" maxlength="1000"></textarea></div>
+        <button type="submit" class="primary">Kaydet</button>
+        @if (Model.Id is not null) { <a class="quiet" asp-route-siteId="@Model.SiteId">Yeni kayıt</a> }
+    </form>
+</section>
+@if (Model.Id is not null)
+{
+    <partial name="_DataTable" model='new TableView(Model.History,"Sözleşme geçmişi")' />
+}
+<section class="panel table-panel">
+    <h2>Sözleşme listesi</h2>
+    @if (Model.Contracts.Rows.Count == 0) { <div class="empty">Gösterilecek sözleşme yok.</div> }
+    else
+    {
+        <div class="table-scroll" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Taraf</th><th scope="col">Bağımsız bölüm</th><th scope="col">Tür</th>
+                <th scope="col">Başlangıç</th><th scope="col">Bitiş</th><th scope="col">Durum</th><th scope="col">Bildirim</th><th scope="col">İşlem</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Contracts.Rows)
+            {
+                <tr><td>@row[1]</td><td>@row[2]</td><td>@ContractsModel.Types[(string)row[3]!]</td>
+                    <td>@TableView.Display(row[4])</td><td>@TableView.Display(row[5])</td>
+                    <td>@ContractsModel.Statuses[(string)row[6]!]</td>
+                    <td>@if (row[7] is string alert) { <span class="status-pill warning">@alert</span> }</td>
+                    <td><a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">Düzenle</a></td></tr>
+            }
+            </tbody>
+        </table>
+        </div>
+    }
+</section>

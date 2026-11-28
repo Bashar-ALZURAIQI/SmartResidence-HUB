@@ -50,3 +50,7 @@ usp_WebPaymentReceipt ödeme kimliğini ve sunucudan gelen aktör kimliğini al�
 ## Phase 6 belge nesneleri
 
 usp_WebDocuments yönetici ve site kapsamını, bir belge seçildiyse aktif kaydı doğrular. Liste 20 satırlık güvenli sayfalama ile gelir. usp_WebWriteDocument yükleme metadata kaydını veya arşivlemeyi denetim kaydıyla aynı transaction içinde tamamlar. Yeni tablo ve erişim izinleri Phase 6 betiğinin içinde uygulanır.
+
+## Phase 6 sözleşme nesneleri
+
+usp_WebContracts site sınırında listeyi, ilişkileri, uygun ek belgeleri, seçili sözleşmeyi ve denetim geçmişini döndürür. usp_WebWriteContract, yetki, belge ve ikamet ilişkisini denetler. Yazım ile AuditLogs kaydı aynı transaction içindedir. Düzenleme için rowversion eşleşmelidir.
