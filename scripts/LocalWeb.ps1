@@ -1,6 +1,10 @@
 ﻿# Windows'un yerleşik PowerShell 5.1 ortamında yerel uygulamayı yönetir.
 param([ValidateSet('Start','Stop','Status','Accounts')][string]$Action='Start',[switch]$NoBrowser)
 $ErrorActionPreference='Stop'
+trap {
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
+}
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
 $local=Join-Path $root 'submission-local'
@@ -12,7 +16,7 @@ $exe=Join-Path $project 'bin/Release/net10.0/SmartResidence.Web.exe'
 $url='http://127.0.0.1:5094'
 $server='.\SQLEXPRESS'
 $database='SmartResidenceDB'
-$script:exitStatus=0
+
 
 function Get-OwnedProcess {
     if(!(Test-Path -LiteralPath $receipt)){return $null}
@@ -38,6 +42,14 @@ function New-Secret([int]$Length) {
     ConvertTo-SecureString ([BitConverter]::ToString($bytes).Replace('-','')+'Aa!') -AsPlainText -Force
 }
 
+if($Action -in @('Start','Stop')){
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try {$lockKey=[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($root.ToUpperInvariant()))).Replace('-','')}
+    finally {$sha.Dispose()}
+    $mutex=New-Object Threading.Mutex($false,('Local\SmartResidence_Command_'+$lockKey))
+    try {$acquired=$mutex.WaitOne(0)} catch [Threading.AbandonedMutexException] {$acquired=$true}
+    if(!$acquired){throw 'Bir SmartResidence başlatma veya durdurma işlemi zaten sürüyor.'}
+}
 $owned=Get-OwnedProcess
 if($Action -eq 'Accounts'){
     if(!(Test-Path -LiteralPath $credentials)){throw 'Önce START.cmd çalıştırın.'}
@@ -49,13 +61,14 @@ if($Action -eq 'Accounts'){
 if($Action -eq 'Status'){
     if($owned){Write-Output ('SmartResidence HUB: çalışıyor (PID {0})' -f $owned.Process.Id)}
     else{Write-Output 'SmartResidence HUB: durdu'}
-    if(Get-Health){Write-Output 'SQL: uygulama rolüyle erişilebilir';exit 0}
+    if($owned -and (Get-Health)){Write-Output 'SQL: uygulama rolüyle erişilebilir';exit 0}
     & sqlcmd -S $server -E -C -b -l 4 -d $database -Q 'SET NOCOUNT ON; SELECT 1;' | Out-Null
     if($LASTEXITCODE -eq 0){Write-Output 'SQL: Windows kimliğiyle erişilebilir';exit 0}
     throw 'SQL Server bağlantısı kurulamadı.'
 }
 if($Action -eq 'Stop'){
     if(!$owned){Write-Output 'SmartResidence HUB zaten durdu.';exit 0}
+    if($owned.EventName -notmatch '^Local\\SmartResidence_[0-9a-f]{32}$'){throw 'Kapanış kimliği geçersiz.'}
     $signal=[Threading.EventWaitHandle]::OpenExisting($owned.EventName)
     try { $null=$signal.Set() } finally { $signal.Dispose() }
     if(!$owned.Process.WaitForExit(10000)){throw 'Uygulama kapanış işlemini tamamlamadı.'}

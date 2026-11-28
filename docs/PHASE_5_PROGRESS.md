@@ -19,3 +19,5 @@ Dört CMD dosyası gerçek cmd.exe içinde sınandı. Edge'de eski parola redded
 Sonraki adım pano, tablo, ödeme ve sakin arayüzü regresyonunu ve görsel kontrolleri tamamlamak.
 
 CMD düzeltmesi dd5133f ile yayımlandı. Eski Start-LocalWeb.ps1 komutu CMD akışına yönlendirildi ve eski hesabı geri yüklemiyor. Eski hesap komutunun yeni DPAPI değerine eriştiği doğrulandı. SQL regresyonu 52 + 7, eşzamanlılık 3 PASS.
+
+Eski yol düzeltmesi fe4463f ile yayımlandı. CMD başlatma/durdurma kilidi ve kapanış kimliği denetimi gerçek CMD ile sınandı. Başlatma, SQL sağlık denetimi, düzenli kapanış ve başka dinleyiciyi koruma geçti.
