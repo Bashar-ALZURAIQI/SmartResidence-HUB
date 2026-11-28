@@ -1,5 +1,7 @@
 # Veritabanı tasarımı
 
+Phase 7 katalog sorgusu ticari şemada 28 tablo, 164 sütun, 28 PK, 43 FK, 21 UNIQUE, 25 CHECK, 22 DEFAULT, 67 indeks, 43 prosedür, 6 trigger, 8 işlev ve 4 view doğruladı. Ayrı temiz akademik SQL kurulumu 24 tablo, 33 FK ve 8 çekirdek prosedür içerdi. Phase 5 akademik temel yedeği ayrıca web prosedürlerini içerir ve 22 prosedür ile Diagram_0 kaydı doğrulandı. Asıl veritabanında Diagram_0 korundu. [SQL sürüm ve kurulum kapsamı](SQL_SERVER_COMPATIBILITY.md).
+
 SQL Server şeması 3NF hedefler. Site veya birim kimliğini taşıyan bileşik FK'ler, ilişkili satırların aynı kapsamda bulunmasını doğrular. AuditLogs geçmişi, Announcements isteğe bağlı birim hedefini, Alerts ise akademik uyarıları tutar. Alerts, bu aşamada önerilen Notifications adının akademik karşılığıdır. UserRoles her site için ayrı rol verebilir. Hesap ve sakin bağlantısı isteğe bağlıdır. Yetkili yazımlar ve yönetici raporları Phase 3 SQL işlemlerinde sınırlandırılır. Web oturumu ve sakin okuma akışı Phase 4 kapsamındadır.
 
 - Sites → Blocks → Units yapısı konumu gösterir. UnitTypes bağımsız bölüm ve tarife tarafından paylaşılır. Residents kişi bilgisini, UnitResidents ise birimle tarihli malik veya kiracı ilişkisini tutar. Bu sayede taşınma ve geçmiş ilişkiler korunur.

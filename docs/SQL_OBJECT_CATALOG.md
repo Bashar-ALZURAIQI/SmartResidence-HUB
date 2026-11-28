@@ -1,5 +1,7 @@
 # SQL nesne kataloğu
 
+Phase 7, temiz akademik betik kurulumunda 8 çekirdek prosedür ve ticari şemada 43 prosedür doğruladı. [Motor, uyumluluk düzeyi ve BAK kapsamı](SQL_SERVER_COMPATIBILITY.md).
+
 İlk beş prosedür akademik gösterim için seçildi. Tarihler DATE, finansal tutarlar TRY ve DECIMAL'dir. Aktör parametresi güvenilir sunucu oturumundan gelir.
 
 | Prosedür | Girdi ve çıktı | Tablolar ve ekran | Başarı ve ret kanıtı |

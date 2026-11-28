@@ -1,5 +1,7 @@
 # Akademik uyum matrisi
 
+Phase 7 temiz akademik kurulumda örnek veri denetimi geçti. Roles doğal olarak iki kayıt içerir ve öğretim elemanının örnek kayıt istisnası kararı beklenir. Diagram_0 akademik temel yedeğinden daha önce geri yüklenen kopyada ve asıl yerel veritabanında doğrulandı.
+
 Durum sözlüğü: Not Started (başlamadı), In Progress (sürüyor), Implemented (uygulandı), Tested (test edildi), Verified (doğrulandı). Yalnızca gerçek kanıtla ilerler. İnceleme sütunu öğrenci incelemesini ve gerektiğinde öğretim elemanı gösterimini ifade eder.
 
 | Madde | Gereksinim | Puan | Dosya | SQL nesnesi | Test veya kanıt | Uygulama | İnceleme |

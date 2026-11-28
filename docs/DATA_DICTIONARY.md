@@ -1,5 +1,7 @@
 # Veri sözlüğü
 
+Phase 7 temiz akademik örnek veri sorgusunda Roles 2, Settings 10, Users 60 ve UserRoles 60 satır içerdi. Kayıt sayısı denetimi tanım ve işlem tabloları için geçti. Doğal iki rolün sayısı değerlendirmede öğretim elemanına sorulmalıdır. Ticari örnek kayıt sayısı ayrı sınanır.
+
 FK ilişkilerinde silme davranışı NO ACTION'dır. PK ve UNIQUE kısıtlarının destek indeksleri SQL Server tarafından oluşturulur.
 
 ## Sites

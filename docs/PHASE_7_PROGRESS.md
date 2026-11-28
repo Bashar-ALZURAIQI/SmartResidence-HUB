@@ -26,3 +26,7 @@ Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş 
 ## İzole yedek ve hata denetimleri
 
 Önceki doğrulanmış push c150fba. Yerel başlatma ve yedek SQL örneği, veritabanı ve port ayarlarını ortak okuyor. RestoreTest mantıksal dosya adlarını yedekten alıyor. İlk denemede sqlcmd satır sayısı bildirimini dosya olarak okudu. SET NOCOUNT ON ile düzeltildi. Windows PowerShell 5.1 üzerinde Backup, List, Verify ve RestoreTest geçti. Ayrı SQL ve iki fiziksel dosya geri yüklemesi 2,69 saniye sürdü. Eksik dosya, göreli yol, yarım paket, geçersiz manifest ve bozuk ZIP reddedildi. Migration yok. Bozuk BAK, gerçek disk doluluğu ve üretim RPO/RTO açık. Sıradaki adım SQL uyumluluk ve kontrollü HTTP yük kanıtıdır.
+
+## SQL bütünlüğü ve uyumluluk
+
+Önceki doğrulanmış push e96c8fd. SQL Server 2025 Express 17.0.1155.3 üzerinde 130 düzeyindeki ayrı akademik ve ticari kopyalarda şema, 52 akademik kural/örnek veri, 7 web sözleşmesi ve 3 eşzamanlı ödeme kontrolü geçti. Migration tekrarları ve sentetik hata ile transaction geri alma geçti. Ödeme, dağıtım ve tahakkuk SHA-256 değerleri değişmedi. Katalog ve Diagram_0 denetlendi. SQL Server 2016 motoru çalıştırılmadı. Asıl veritabanı sadece okundu. Sıradaki adım CMD hata senaryoları ve kademeli yük çalıştırmasıdır.
