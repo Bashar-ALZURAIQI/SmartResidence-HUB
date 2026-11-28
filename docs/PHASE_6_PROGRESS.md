@@ -49,3 +49,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Personel yönetimi
 
 Önceki doğrulanan push d715f13. Phase 6 migration, Staff.Specialization ve iki site kapsamlı SQL prosedürünü ekledi. Ayrı veritabanında migration ve uyarısız yapı geçti. Edge personel oluşturma, uzmanlık güncellemesi, pasife alma, gerçek arıza ataması ve kapanış olayından SQL çözüm göstergesi ile site izolasyonunu doğruladı. Yeni rol veya kimlik tablosu yoktur. Sıradaki modül bildirim merkezi.
+
+## Bildirim merkezi
+
+Önceki doğrulanan push efc5e93. NotificationReadStates, kaynakları birleştiren SQL fonksiyonu ve üç dar yetkili prosedür eklendi. Ayrı SQL kopyasında migration, beş kaynak ve sözleşme tarafı denetimi geçti. Edge ayrıntı, farklı site reddi, aynı bildirimi eşzamanlı okundu işaretleme ve kullanıcı bazlı okundu/okunmamış durumunu doğruladı. Phase 5 tarayıcı paketi geçti. Sıradaki modül kullanıcı yönetimi.

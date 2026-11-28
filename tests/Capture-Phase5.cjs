@@ -53,6 +53,29 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        let news;
+        if (process.env.SR_TEST_NEWS) {
+            news = "/Notifications?siteId=" + site + "&kind=News&sourceId=" + process.env.SR_TEST_NEWS + "&occurrence=0";
+            await visit(admin, news);
+            assert.match(await admin.locator("main").textContent(), /Bildirim içeriği/);
+            const form = admin.locator("main form[method='post']");
+            const action = new URL(await form.getAttribute("action"), origin);
+            const read = () => admin.request.post(action.href, { maxRedirects: 0, form: {
+                __RequestVerificationToken: token
+            } });
+            const token = await form.locator("input[name=__RequestVerificationToken]").inputValue();
+            const marks = await Promise.all([read(), read()]);
+            assert.ok(marks.every(response => response.status() === 302));
+            await visit(admin, news);
+            assert.equal(await admin.getByText("Okundu", { exact: true }).count(), 1);
+            const wrongSite = new URL(origin + news);
+            wrongSite.searchParams.set("siteId", alternate);
+            assert.equal((await admin.request.get(wrongSite.href)).status(), 404);
+            await visit(admin, "/Notifications?siteId=" + site + "&unread=true");
+            assert.equal(await admin.locator("a[href*='sourceId=" + process.env.SR_TEST_NEWS + "&']").count(), 0);
+            await photo(admin, "bildirimler-masaustu");
+            console.log("PASS: Bildirim ayrıntısı, site sınırı, eşzamanlı okundu ve okunmamış filtresi.");
+        }
         let staffUrl;
         if (process.env.SR_TEST_STAFF_REQUEST) {
             await visit(admin, "/Admin/Staff?siteId=" + site);
@@ -320,6 +343,11 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (news) {
+            await visit(resident, news);
+            assert.equal(await resident.getByRole("button", { name: "Okundu olarak işaretle" }).count(), 1);
+            console.log("PASS: Bildirim okundu durumu kullanıcıya özel.");
+        }
         if (staffUrl) assert.equal((await resident.request.get(staffUrl, { maxRedirects: 0 })).status(), 302);
         if (process.env.SR_TEST_PHOTO_REQUEST) {
             const path = "/MaintenancePhotos/" + process.env.SR_TEST_PHOTO_REQUEST;

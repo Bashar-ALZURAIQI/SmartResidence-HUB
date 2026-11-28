@@ -446,3 +446,5 @@ Contracts, site ve UnitResidents üzerinden bağımsız bölüm ile tarafı tan�
 MaintenanceAttachments, RequestId üzerinden MaintenanceRequests ve UploadedByUserId üzerinden Users ile ilişkilidir. AttachmentId birincil anahtar ve StorageKey dosyanın benzersiz adıdır. ByteLength, Sha256 ve UploadedAt bütünlük ve tarih bilgisidir. Site kapsamı talep kaydından gelir. Dosya biçimi yeniden kodlanmış PNG'dir.
 
 Staff.Specialization, ticari aşamada eklenen isteğe bağlı nvarchar(120) uzmanlık alanıdır. Kimlik doğrulama ilişkisi eklenmez.
+
+NotificationReadStates, UserId ve SiteId yabancı anahtarları ile Kind, SourceId ve Occurrence anahtarlarını içerir. ReadAt UTC zamanıdır. Kaynak kimliği türle birlikte yorumlanır. İçerik Alerts, MaintenanceRequests, MaintenanceStatusHistory, Contracts veya Announcements kayıtlarından okunur.

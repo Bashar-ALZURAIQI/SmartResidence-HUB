@@ -33,3 +33,7 @@ Edge ile JPG ve PNG yükleme, iki fotoğrafın önizlemesi, 390 pikselde indirme
 ## Personel
 
 Edge'de kayıt, atama, açık iş, kapanış olayı, ölçüm sayısı ve pasife alma doğrulandı. Farklı site kimliği ile personel ayrıntısı bulunamadı. Ortalama yalnızca kapanış kaydı mevcut görevlerden hesaplandı.
+
+## Bildirim merkezi
+
+SQL'de K7, bakım gecikmesi, bakım durumu, sözleşme ve duyuru kaynakları doğrulandı. Edge'de ayrıntı içerikleri, yinelenen okundu isteğinin kararlı davranışı, site sınırı, okunmamış filtresi ve diğer kullanıcıda durumun değişmemesi geçti.

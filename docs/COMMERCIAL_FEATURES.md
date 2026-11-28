@@ -13,3 +13,9 @@ Her değişiklik AuditLogs üzerinde kullanıcı ve durum/tarih özeti bırakır
 Personel sayfası mevcut Staff kaydına uzmanlık alanı ekler. Personel için ayrı oturum veya rol oluşturulmaz. Pasif personel yeni göreve atanamaz. Mevcut görevler listelenmeye devam eder ve gerektiğinde bakım ekranından yeniden atanır.
 
 Açık, geciken ve kapanmış adetler güncel atamadan gelir. Ortalama süre, güncel atamalı kapanmış kayıtlarda açılış ile son kapanış olayı arasındaki farktır. Kapanış olayı olmayan kayıtlarda süre uydurulmaz. Bu ölçüm, geçmiş atama değişiklikleri bilinmediğinde bireysel performans kanıtı olarak kullanılmaz.
+
+## Bildirim merkezi
+
+Bildirim merkezi, geciken aidat K7 uyarılarını, geciken bakım taleplerini, durum değişikliklerini, ilgili sözleşme bitişlerini ve duyuruları SQL kaynaklarından okur. Yönetici site kapsamını, sakin etkin ikamet ve kendi talep kapsamını kullanır. Sözleşme uyarısı ilgili sakine ve yetkili yöneticiye gösterilir.
+
+Kullanıcı bildirimin ayrıntısında okundu durumunu kaydedebilir veya listede yalnızca okunmamış bildirimleri filtreleyebilir. İçerik kopyalanmadığı ve kullanıcı, site, tür, kaynak, oluşum anahtarı tekil olduğu için tekrar çalıştırma çoğaltmaz. E-posta ve SMS gönderilmez.

@@ -63,7 +63,7 @@
                                aria-current="@(staffCurrent ? "page" : null)" title="Personel">
                                 <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">Personel</span>
                             </a>
-                            <a class="nav-link" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts" title="Bildirimler">
+                            <a class="nav-link" asp-page="/Notifications" asp-route-siteId="@site" title="Bildirimler">
                                 <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span>
                             </a>
                         }
@@ -74,6 +74,10 @@
             {
                 <div class="menu-label">Sakin portalı</div>
                 <a class="nav-link" asp-page="/Resident/Portal"><svg aria-hidden="true"><use href="/icons.svg#building"></use></svg><span class="nav-label">Bağımsız bölümüm</span></a>
+                @if (!admin)
+                {
+                    <a class="nav-link" asp-page="/Notifications"><svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span></a>
+                }
             }
         </nav>
         @if (User.Identity?.IsAuthenticated == true)

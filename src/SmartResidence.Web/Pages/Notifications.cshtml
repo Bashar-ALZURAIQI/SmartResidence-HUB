@@ -1,0 +1,73 @@
+@page
+@model SmartResidence.Web.Pages.NotificationsModel
+@using SmartResidence.Web.Models
+@{
+    ViewData["Title"] = "Bildirim merkezi";
+}
+<div class="page-heading"><h1>Bildirim merkezi</h1></div>
+@if (Model.IsDetail)
+{
+    var item = Model.Items.Rows[0];
+    <section class="panel">
+        <a class="quiet" asp-route-siteId="@Model.SiteId">Bildirimlere dön</a>
+        <h2>@item[4]</h2>
+        <p>@item[5]</p>
+        <p>@TableView.Display(item[3])</p>
+        @if (item[6] is false)
+        {
+            <form method="post" asp-page-handler="Read" asp-route-siteId="@Model.SiteId" asp-route-kind="@Model.Kind"
+                  asp-route-sourceId="@Model.SourceId" asp-route-occurrence="@Model.Occurrence">
+                <button class="quiet" type="submit">Okundu olarak işaretle</button>
+            </form>
+        }
+        else { <span class="status-pill success">Okundu</span> }
+    </section>
+}
+else
+{
+    @if (Model.Sites.Rows.Count > 0)
+    {
+        <form method="get" class="panel filters">
+            <div><label for="notification-site">Site</label>
+                <select id="notification-site" name="siteId">
+                    @foreach (var row in Model.Sites.Rows)
+                    {
+                        <option value="@row[0]" selected="@(Equals(row[0], Model.SiteId))">@row[1]</option>
+                    }
+                </select>
+            </div>
+            <label><input type="checkbox" name="unread" value="true" checked="@Model.Unread" /> Yalnızca okunmamış</label>
+            <button class="quiet" type="submit">Göster</button>
+        </form>
+    }
+    <section class="panel table-panel">
+        @if (Model.Items.Rows.Count == 0) { <div class="empty">Gösterilecek bildirim yok.</div> }
+        else
+        {
+            <div class="table-scroll" tabindex="0">
+            <table>
+                <thead><tr><th scope="col">Bildirim</th><th scope="col">Tarih</th><th scope="col">Durum</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Items.Rows)
+                {
+                    <tr>
+                        <td><a asp-route-siteId="@Model.SiteId" asp-route-kind="@item[0]" asp-route-sourceId="@item[1]"
+                               asp-route-occurrence="@item[2]">@item[4]</a></td>
+                        <td>@TableView.Display(item[3])</td>
+                        <td><span class="status-pill @(item[6] is true ? "success" : "warning")">@(item[6] is true ? "Okundu" : "Okunmadı")</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            </div>
+        }
+    </section>
+    @if (Model.PageNo > 1 || Model.Items.Total > Model.PageNo * 20)
+    {
+        <nav class="pagination" aria-label="Bildirim sayfaları">
+            @if (Model.PageNo > 1) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-unread="@Model.Unread" asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a> }
+            <span>Sayfa @Model.PageNo</span>
+            @if (Model.Items.Total > Model.PageNo * 20) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-unread="@Model.Unread" asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a> }
+        </nav>
+    }
+}
