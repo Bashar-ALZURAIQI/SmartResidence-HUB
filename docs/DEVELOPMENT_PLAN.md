@@ -1,18 +1,16 @@
-# خطة التطوير
+# Geliştirme planı
 
-| المرحلة | العمل | دليل الإغلاق |
-|---|---|---|
-| 0 | فحص Windows وSDK وGit وSSMS وSQL Server | سجل البيئة واستعلام الاتصال |
-| 1 | مراجعة PDF ومطابقة المتطلبات والرسم الأولي وخطة الاختبار | مراجعة الطالب للقرارات المفتوحة قبل التنفيذ |
-| 2 | اعتماد العلاقات ومفاتيحها، كتابة المخطط والفهارس وإنشاء ER داخل SQL Server | إنشاء قاعدة منفصلة ومراجعة العلاقات والمخطط مع الطالب |
-| 3 | تنفيذ K3–K8 وعناصر SQL والبيانات الاصطناعية | اختبار القواعد والدوال والعبارات متعددة الصفوف والتزامن |
-| 4 | الدخول، صلاحيات الدور والنطاق، سبع شاشات وأربعة تقارير | رحلة مدير وساكن متصلة بقاعدة فعلية |
-| 5 | تحسين واجهة العرض، المخططات، الهواتف ولوحة المفاتيح | مراجعة بصرية وتشغيل دون إنترنت |
-| 6 | تقييم الخصائص التجارية بعد استقرار الأكاديمي | نطاق معتمد قبل أي إضافة، مع تقديم التسليم الأكاديمي |
-| 7 | تكامل وأمان واستعادة واختبار نسخة معزولة | سجل اختبارات ومشكلات وإصلاحات وتجربة الاستعادة |
-| 8 | تقرير Word تركي، Benioku تركي وER وتمرين المناقشة | مطابقة الوثائق للسلوك المنفذ وبروفة شخصية |
-| 9 | تجهيز حزمة V1.0 واختبارها على بيئة نظيفة | ملفات التطبيق والقاعدة والتوثيق. الطالب يرفعها عبر DBS |
+| Aşama | İş ve kapanış kanıtı |
+|---|---|
+| 0 | Windows, SDK, Git, SSMS ve SQL Server incelemesi, bağlantı sorgusu |
+| 1 | PDF, gereksinimler, tasarım ve test planı, öğrenci incelemesi |
+| 2 | Tablo, anahtar, indeks, veri sözlüğü, ER ve fiziksel şema testleri. SSMS içi diyagram ayrı doğrulanır |
+| 3 | K3–K8, SQL nesneleri, sentetik veri, finansal sınırlar, eşzamanlılık ve çok satırlı DML testleri |
+| 4 | Giriş, rol ve kapsam, yedi ekran ve dört rapor. Yönetici ve sakin için gerçek SQL yolculuğu |
+| 5 | Dashboard, grafik, mobil ve klavye, yerel varlıklarla çevrimdışı gösterim |
+| 6 | Akademik çekirdek kararlı olduğunda ticari kapsamı değerlendir |
+| 7 | Entegrasyon, güvenlik, ayrı veritabanına geri yükleme, temiz ortam ve çevrimdışı test |
+| 8 | Türkçe Word, Benioku, ER ve 10 dakikalık bireysel prova |
+| 9 | V1.0, dosya denetimi ve öğrencinin DBS teslimi |
 
-هدف داخلي مقترح هو إنهاء SQL في الأسبوع الأول من ديسمبر، والشاشات في منتصفه، وحزمة مختبرة قبل 24 ديسمبر 2026 لإتاحة ثلاثة أيام قبل التسليم. التقدير يعتمد على مراجعة التصميم، وسياسة المساعدة المسموح بها، وتوفر جهاز نظيف ووقت البروفة. أكبر مخاطر الجدول هي غموض معالجة الرسوم، تزامن الدفع، توافق نسخة الاستعادة، والتحقق من مخطط SSMS وأعداد Seed. يضبط نطاق الأكاديمي أولًا عند تأخر أي مرحلة.
-
-عند نهاية كل مرحلة سجّل الملفات والاختبارات المنفذة ونتائجها والعوائق والمرحلة التالية، واحفظ التغييرات في Git على دفعات مفهومة.
+İlk plan Aralık ilk haftasında SQL, ortasında ekranlar ve 24 Aralık'ta paket incelemesidir. Resmî akademik teslim 27 Aralık 23:59. Bağımlılıklar, yardım sınırını doğrulama, finans kararları, Seed sayıları, SSMS diyagramı, geri yükleme ve prova zamanıdır. Her aşamada gerçek test, kanıt, hata, düzeltme ve sonraki iş kaydedilir.

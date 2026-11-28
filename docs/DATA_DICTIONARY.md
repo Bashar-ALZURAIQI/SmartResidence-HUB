@@ -1,0 +1,426 @@
+# Veri sözlüğü
+
+FK ilişkilerinde silme davranışı NO ACTION'dır. PK ve UNIQUE kısıtlarının destek indeksleri SQL Server tarafından oluşturulur.
+
+## Sites
+
+Site. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| SiteId | `int` | Hayır | IDENTITY(1,1) |
+| Code | `nvarchar(24)` | Hayır | — |
+| Name | `nvarchar(160)` | Hayır | — |
+| IsActive | `bit` | Hayır | `1` |
+
+- PK (SiteId)
+- `UNIQUE (Code)`
+
+## Blocks
+
+Blok. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| BlockId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| Name | `nvarchar(80)` | Hayır | — |
+| IsActive | `bit` | Hayır | `1` |
+
+- PK (BlockId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `UNIQUE (SiteId,Name)`
+- `UNIQUE (SiteId,BlockId)`
+
+## UnitTypes
+
+Bölüm türü. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| UnitTypeId | `int` | Hayır | IDENTITY(1,1) |
+| Name | `nvarchar(80)` | Hayır | — |
+
+- PK (UnitTypeId)
+- `UNIQUE (Name)`
+
+## Units
+
+Bağımsız bölüm. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| UnitId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| BlockId | `int` | Hayır | — |
+| UnitTypeId | `int` | Hayır | — |
+| UnitNumber | `nvarchar(24)` | Hayır | — |
+| Floor | `smallint` | Hayır | — |
+| GrossArea | `decimal(9,2)` | Hayır | — |
+| IsActive | `bit` | Hayır | `1` |
+
+- PK (UnitId)
+- `FOREIGN KEY (SiteId,BlockId) REFERENCES dbo.Blocks (SiteId,BlockId)`
+- `FOREIGN KEY (UnitTypeId) REFERENCES dbo.UnitTypes (UnitTypeId)`
+- `UNIQUE (BlockId,UnitNumber)`
+- `UNIQUE (SiteId,UnitId)`
+- `CHECK (GrossArea > 0)`
+- İndeks (SiteId,UnitTypeId,IsActive)
+
+## Residents
+
+Sakin iletişimi. Akademik kapsam: Madde 4.4 ve K8.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| ResidentId | `int` | Hayır | IDENTITY(1,1) |
+| FullName | `nvarchar(160)` | Hayır | — |
+| Phone | `nvarchar(32)` | Evet | — |
+| Email | `nvarchar(254)` | Evet | — |
+
+- PK (ResidentId)
+
+## UnitResidents
+
+İkamet ve malik/kiracı geçmişi. Akademik kapsam: Madde 4.4 ve K8.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| UnitResidentId | `int` | Hayır | IDENTITY(1,1) |
+| UnitId | `int` | Hayır | — |
+| ResidentId | `int` | Hayır | — |
+| RelationshipType | `varchar(6)` | Hayır | — |
+| StartDate | `date` | Hayır | — |
+| EndDate | `date` | Evet | — |
+
+- PK (UnitResidentId)
+- `FOREIGN KEY (UnitId) REFERENCES dbo.Units (UnitId)`
+- `FOREIGN KEY (ResidentId) REFERENCES dbo.Residents (ResidentId)`
+- `UNIQUE (UnitId,ResidentId,RelationshipType,StartDate)`
+- `CHECK (RelationshipType IN ('Owner','Tenant'))`
+- `CHECK (EndDate >= StartDate)`
+- İndeks (ResidentId,StartDate,EndDate,UnitId)
+
+## Users
+
+Hesap ve parola karması. Akademik kapsam: Madde 4.4 ve K8.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| UserId | `int` | Hayır | IDENTITY(1,1) |
+| ResidentId | `int` | Evet | — |
+| Username | `nvarchar(100)` | Hayır | — |
+| PasswordHash | `nvarchar(512)` | Hayır | — |
+| IsActive | `bit` | Hayır | `1` |
+
+- PK (UserId)
+- `FOREIGN KEY (ResidentId) REFERENCES dbo.Residents (ResidentId)`
+- `UNIQUE (Username)`
+- İndeks (ResidentId)
+
+## Roles
+
+Rol tanımı. Akademik kapsam: Madde 4.4 ve K8.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| RoleId | `int` | Hayır | IDENTITY(1,1) |
+| Code | `varchar(32)` | Hayır | — |
+
+- PK (RoleId)
+- `UNIQUE (Code)`
+
+## UserRoles
+
+Site bazında rol. Akademik kapsam: Madde 4.4 ve K8.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| UserId | `int` | Hayır | — |
+| SiteId | `int` | Hayır | — |
+| RoleId | `int` | Hayır | — |
+
+- PK (UserId,SiteId,RoleId)
+- `FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId)`
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `FOREIGN KEY (RoleId) REFERENCES dbo.Roles (RoleId)`
+- İndeks (SiteId,RoleId,UserId)
+
+## DuesTariffs
+
+Yıllık aidat tarifesi. Akademik kapsam: Madde 4.4 ve K3–K6.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| TariffId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| UnitTypeId | `int` | Hayır | — |
+| TariffYear | `smallint` | Hayır | — |
+| MonthlyAmount | `decimal(19,2)` | Hayır | — |
+| DueDay | `tinyint` | Hayır | — |
+
+- PK (TariffId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `FOREIGN KEY (UnitTypeId) REFERENCES dbo.UnitTypes (UnitTypeId)`
+- `UNIQUE (SiteId,UnitTypeId,TariffYear)`
+- `UNIQUE (SiteId,TariffId)`
+- `CHECK (MonthlyAmount > 0 AND DueDay BETWEEN 1 AND 31 AND TariffYear BETWEEN 1900 AND 9999)`
+
+## DuesAccruals
+
+Aidat ve kapanış kaydı. Akademik kapsam: Madde 4.4 ve K3–K6.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| AccrualId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| UnitId | `int` | Hayır | — |
+| TariffId | `int` | Hayır | — |
+| BillingPeriod | `date` | Hayır | — |
+| AccruedAmount | `decimal(19,2)` | Hayır | — |
+| DueDate | `date` | Hayır | — |
+| ClosedOn | `date` | Evet | — |
+| FinalLateFee | `decimal(19,2)` | Evet | — |
+
+- PK (AccrualId)
+- `FOREIGN KEY (SiteId,UnitId) REFERENCES dbo.Units (SiteId,UnitId)`
+- `FOREIGN KEY (SiteId,TariffId) REFERENCES dbo.DuesTariffs (SiteId,TariffId)`
+- `UNIQUE (UnitId,BillingPeriod)`
+- `UNIQUE (UnitId,AccrualId)`
+- `CHECK (AccruedAmount > 0 AND DAY(BillingPeriod) = 1 AND DueDate >= BillingPeriod)`
+- `CHECK ((ClosedOn IS NULL AND FinalLateFee IS NULL) OR (ClosedOn IS NOT NULL AND FinalLateFee IS NOT NULL AND FinalLateFee >= 0 AND ClosedOn >= BillingPeriod))`
+- İndeks (UnitId,DueDate)
+
+## Payments
+
+Ödeme ve işlem anahtarı. Akademik kapsam: Madde 4.4 ve K3–K6.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| PaymentId | `int` | Hayır | IDENTITY(1,1) |
+| UnitId | `int` | Hayır | — |
+| RecordedByUserId | `int` | Hayır | — |
+| PaymentDate | `date` | Hayır | — |
+| Amount | `decimal(19,2)` | Hayır | — |
+| PaymentMethod | `varchar(24)` | Hayır | — |
+| OperationId | `uniqueidentifier` | Hayır | — |
+
+- PK (PaymentId)
+- `FOREIGN KEY (UnitId) REFERENCES dbo.Units (UnitId)`
+- `FOREIGN KEY (RecordedByUserId) REFERENCES dbo.Users (UserId)`
+- `UNIQUE (UnitId,PaymentId)`
+- `UNIQUE (OperationId)`
+- `CHECK (Amount > 0)`
+- İndeks (UnitId,PaymentDate)
+
+## PaymentAllocations
+
+Anapara ve gecikme dağılımı. Akademik kapsam: Madde 4.4 ve K3–K6.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| PaymentId | `int` | Hayır | — |
+| AccrualId | `int` | Hayır | — |
+| UnitId | `int` | Hayır | — |
+| PrincipalAmount | `decimal(19,2)` | Hayır | `0` |
+| LateFeeAmount | `decimal(19,2)` | Hayır | `0` |
+
+- PK (PaymentId,AccrualId)
+- `FOREIGN KEY (UnitId,PaymentId) REFERENCES dbo.Payments (UnitId,PaymentId)`
+- `FOREIGN KEY (UnitId,AccrualId) REFERENCES dbo.DuesAccruals (UnitId,AccrualId)`
+- `CHECK (PrincipalAmount >= 0 AND LateFeeAmount >= 0 AND (PrincipalAmount > 0 OR LateFeeAmount > 0))`
+- İndeks (AccrualId,PaymentId)
+
+## ExpenseTypes
+
+Gider tipi. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| ExpenseTypeId | `int` | Hayır | IDENTITY(1,1) |
+| Name | `nvarchar(100)` | Hayır | — |
+
+- PK (ExpenseTypeId)
+- `UNIQUE (Name)`
+
+## Accounts
+
+Site ödeme hesabı. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| AccountId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| Name | `nvarchar(100)` | Hayır | — |
+| IsActive | `bit` | Hayır | `1` |
+
+- PK (AccountId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `UNIQUE (SiteId,Name)`
+
+## Expenses
+
+Gider ve belge. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| ExpenseId | `int` | Hayır | IDENTITY(1,1) |
+| AccountId | `int` | Hayır | — |
+| ExpenseTypeId | `int` | Hayır | — |
+| ExpenseDate | `date` | Hayır | — |
+| Description | `nvarchar(1000)` | Hayır | — |
+| Amount | `decimal(19,2)` | Hayır | — |
+| DocumentNumber | `nvarchar(80)` | Hayır | — |
+
+- PK (ExpenseId)
+- `FOREIGN KEY (AccountId) REFERENCES dbo.Accounts (AccountId)`
+- `FOREIGN KEY (ExpenseTypeId) REFERENCES dbo.ExpenseTypes (ExpenseTypeId)`
+- `CHECK (Amount > 0)`
+- İndeks (AccountId,ExpenseDate)
+- İndeks (ExpenseTypeId,ExpenseDate)
+
+## MaintenanceCategories
+
+Arıza kategorisi. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| CategoryId | `int` | Hayır | IDENTITY(1,1) |
+| Name | `nvarchar(100)` | Hayır | — |
+
+- PK (CategoryId)
+- `UNIQUE (Name)`
+
+## Staff
+
+Bakım görevlisi. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| StaffId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| FullName | `nvarchar(160)` | Hayır | — |
+| IsActive | `bit` | Hayır | `1` |
+
+- PK (StaffId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `UNIQUE (SiteId,StaffId)`
+
+## MaintenanceRequests
+
+Bakım talebi. Akademik kapsam: Madde 4.4 ve K8.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| RequestId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| UnitId | `int` | Hayır | — |
+| CategoryId | `int` | Hayır | — |
+| CreatedByUserId | `int` | Hayır | — |
+| AssignedStaffId | `int` | Evet | — |
+| Description | `nvarchar(2000)` | Hayır | — |
+| Priority | `varchar(10)` | Hayır | `'Normal'` |
+| Status | `varchar(16)` | Hayır | `'Open'` |
+| OpenedAt | `datetime2(0)` | Hayır | `SYSUTCDATETIME()` |
+| TargetDate | `date` | Hayır | — |
+| ResolutionNote | `nvarchar(2000)` | Evet | — |
+
+- PK (RequestId)
+- `FOREIGN KEY (SiteId,UnitId) REFERENCES dbo.Units (SiteId,UnitId)`
+- `FOREIGN KEY (CategoryId) REFERENCES dbo.MaintenanceCategories (CategoryId)`
+- `FOREIGN KEY (CreatedByUserId) REFERENCES dbo.Users (UserId)`
+- `FOREIGN KEY (SiteId,AssignedStaffId) REFERENCES dbo.Staff (SiteId,StaffId)`
+- `CHECK (Priority IN ('Low','Normal','High','Urgent'))`
+- `CHECK (Status IN ('Open','InProgress','Closed','Cancelled'))`
+- İndeks (SiteId,Status,TargetDate)
+- İndeks (UnitId,OpenedAt)
+
+## MaintenanceStatusHistory
+
+Durum geçmişi. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| HistoryId | `int` | Hayır | IDENTITY(1,1) |
+| RequestId | `int` | Hayır | — |
+| ChangedByUserId | `int` | Hayır | — |
+| PreviousStatus | `varchar(16)` | Hayır | — |
+| NewStatus | `varchar(16)` | Hayır | — |
+| ChangedAt | `datetime2(0)` | Hayır | `SYSUTCDATETIME()` |
+| Description | `nvarchar(1000)` | Evet | — |
+
+- PK (HistoryId)
+- `FOREIGN KEY (RequestId) REFERENCES dbo.MaintenanceRequests (RequestId)`
+- `FOREIGN KEY (ChangedByUserId) REFERENCES dbo.Users (UserId)`
+- `CHECK (PreviousStatus <> NewStatus AND PreviousStatus IN ('Open','InProgress','Closed','Cancelled') AND NewStatus IN ('Open','InProgress','Closed','Cancelled'))`
+- İndeks (RequestId,ChangedAt)
+
+## Settings
+
+Gecikme ve uyarı ayarları. Akademik kapsam: Madde 4.4 ve K6–K7.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| SiteId | `int` | Hayır | — |
+| DailyLateFee | `decimal(19,2)` | Hayır | — |
+| OverdueAlertThreshold | `int` | Hayır | `3` |
+
+- PK (SiteId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `CHECK (DailyLateFee >= 0 AND OverdueAlertThreshold > 0)`
+
+## Announcements
+
+Duyuru. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| AnnouncementId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| UnitId | `int` | Evet | — |
+| Title | `nvarchar(180)` | Hayır | — |
+| Body | `nvarchar(4000)` | Hayır | — |
+| PublishedAt | `datetime2(0)` | Hayır | `SYSUTCDATETIME()` |
+
+- PK (AnnouncementId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `FOREIGN KEY (SiteId,UnitId) REFERENCES dbo.Units (SiteId,UnitId)`
+- İndeks (SiteId,PublishedAt)
+
+## Alerts
+
+Bölüm uyarısı. Akademik kapsam: Madde 4.4 ve K7.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| AlertId | `int` | Hayır | IDENTITY(1,1) |
+| UnitId | `int` | Hayır | — |
+| AlertType | `varchar(32)` | Hayır | — |
+| OpenedAt | `datetime2(0)` | Hayır | `SYSUTCDATETIME()` |
+| ClosedAt | `datetime2(0)` | Evet | — |
+| Description | `nvarchar(1000)` | Hayır | — |
+
+- PK (AlertId)
+- `FOREIGN KEY (UnitId) REFERENCES dbo.Units (UnitId)`
+- `CHECK (ClosedAt >= OpenedAt)`
+- İndeks (UnitId,AlertType) benzersiz, ClosedAt IS NULL
+
+## AuditLogs
+
+Denetim kaydı. Akademik kapsam: Madde 4.4.
+
+| Sütun | SQL türü | NULL | Varsayılan |
+|---|---|---|---|
+| AuditLogId | `int` | Hayır | IDENTITY(1,1) |
+| SiteId | `int` | Hayır | — |
+| ActorUserId | `int` | Evet | — |
+| EntityType | `varchar(50)` | Hayır | — |
+| EntityId | `int` | Hayır | — |
+| ActionCode | `varchar(32)` | Hayır | — |
+| OccurredAt | `datetime2(0)` | Hayır | `SYSUTCDATETIME()` |
+| Description | `nvarchar(1000)` | Evet | — |
+
+- PK (AuditLogId)
+- `FOREIGN KEY (SiteId) REFERENCES dbo.Sites (SiteId)`
+- `FOREIGN KEY (ActorUserId) REFERENCES dbo.Users (UserId)`
+- İndeks (SiteId,OccurredAt)

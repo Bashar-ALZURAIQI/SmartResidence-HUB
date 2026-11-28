@@ -1,12 +1,12 @@
-# مسودة دليل التشغيل
+# Kurulum ve kullanıcı kılavuzu taslağı
 
-الخطوات التالية تتبع إصدار التطبيق بعد تنفيذه. تُراجع أسماء قاعدة البيانات ومفاتيح الإعداد والأوامر على جهاز نظيف قبل اعتمادها في Benioku.txt.
+Phase 2 kurulum ve doğrulama adımları [veritabanı kılavuzunda](../database/README.md). Uygulama yayınlandığında aşağıdaki adımlar temiz bir ortamda doğrulanacaktır.
 
-1. تأكد من الإصدار الفعلي في SSMS واتصل بالمثيل المحلي بحساب Windows.
-2. أنشئ قاعدة مخصصة عبر سكربت الإعداد المرتب، أو استعد نسخة المشروع في قاعدة مستقلة. تحقق من المخطط وبيانات العرض.
-3. اضبط ConnectionStrings__SmartResidence محليًا في إعدادات البيئة. راجع ملف Release لتحديد طريقة TLS وصلاحيات حساب التطبيق.
-4. شغّل التطبيق المنشور محليًا وافتح العنوان المعروض. اختبر حسابًا اصطناعيًا لكل دور.
-5. يستخدم المدير تعريفات الوحدات ثم يولّد مستحقات ويسجل عملية دفع ويستعرض توزيعها. يدخل الساكن لعرض كشف وحدته وتقديم طلب ومتابعته.
-6. عند تعذّر الاتصال تحقق من المثيل والخدمة وصلاحية مستخدم Windows، ثم راجع رسائل التشغيل المحلية دون نسخ أسرار الاتصال.
+1. SSMS'de Windows Authentication ile yerel örneğe bağlanın ve sürümü doğrulayın.
+2. Proje veritabanını kurun veya yedeğini ayrı kopyaya geri yükleyin. Şemayı ve gösterim verisini kontrol edin.
+3. ConnectionStrings__SmartResidence değerini yerel ayarlara girin. Yayın kılavuzundaki TLS ve hesap yetkilerini kullanın.
+4. Yayımlanmış uygulamayı çalıştırın ve gösterilen yerel adrese gidin. Her rol için sentetik örnek hesapla giriş yapın.
+5. Yönetici tanımlardan başlayarak tahakkuk oluşturur, ödeme kaydeder ve dağılımı doğrular. Sakin kendi dökümünü ve talebini görür.
+6. Bağlantı hatasında örnek, hizmet, Windows hesabı ve yerel kayıtları kontrol edin. Bağlantı sırlarını paylaşmayın.
 
-في ملف Benioku.txt التركي النهائي تضاف بيانات الطالب محليًا، وD وS وR والقواعد، والإصدار الفعلي عند التسليم، وأسماء وكلمات مرور الحسابات الاصطناعية، والأوامر المجربة. موضع الملف داخل جذر حزمة التسليم.
+Teslim kökündeki Türkçe Benioku.txt, yerel öğrenci bilgilerini, konu D'yi, S/R ve kuralları, çalıştırılan SQL Server sürümünü, örnek hesapları ve doğrulanmış komutları içerecektir.

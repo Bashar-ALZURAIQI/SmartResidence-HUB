@@ -1,19 +1,19 @@
-# خطة الاختبار
+# Test planı
 
-جميع حالات التطبيق وSQL أدناه مخططة. الفحص المنفذ في Phase 0 هو استعلام اتصال وإصدار، وتوثيقه في ENVIRONMENT.
+Phase 0 bağlantısı [ortam belgesinde](ENVIRONMENT.md). Phase 2 şema testleri [veritabanı çalışma kılavuzunda](../database/README.md). Aşağıdaki testler sonraki aşamalara aittir.
 
-| ID | المخالفة أو الحد | النجاح المتوقع |
+| Kimlik | İhlal veya sınır | Başarı |
 |---|---|---|
-| DB-K3 | وحدة غير نشطة أو تعرفة مفقودة ← خطأ أعمال ولا سجل خاطئ | وحدة نشطة ← المبلغ من تعرفتها، وتاريخ صحيح لشهر قصير |
-| DB-K4 | صفر، سالب، أكبر من الدين ← رفض بلا أثر | دفعة موجبة ضمن الدين ← دفعة وتوزيع متوازنان |
-| DB-K5 | فشل في وسط الحفظ أو دفعتان تتجاوزان الرصيد معًا ← لا بيانات نصفية أو رصيد سالب | الأقدم يسدد أولًا، ثم يتوزع الباقي. تحقق من إعادة الطلب بنفس معرف العملية |
-| DB-K6 | قبل أو عند الاستحقاق ← صفر، والدين المسدد لا يستمر في زيادة الرسم | أيام التأخر × الرسم اليومي. افحص دفعة جزئية والإغلاق |
-| DB-K7 | مستحقان متأخران ← لا تنبيه جديد | ثلاثة ← تنبيه واحد بعد مرور التاريخ دون دفع. أعد التحديث ثم سجّل السداد وتحقق من الإغلاق |
-| DB-K8 | وحدة لشخص آخر أو علاقة منتهية أو معرّف وحدة معدّل ← رفض | الساكن صاحب العلاقة الحالية ينشئ طلبًا ويشاهده |
+| DB-K3 | Pasif birim, eksik tarife | Aktif birime doğru tarife, kısa ayda vade |
+| DB-K4 | Sıfır, negatif, borcu aşan tutar | Borç sınırında ödeme ve dağıtım dengesi |
+| DB-K5 | Yarıda hata veya iki eşzamanlı aşırı ödeme | En eski borç önce, tekrar isteğinde tek işlem |
+| DB-K6 | Vade öncesi ve vade günü sıfır, kapalı borç sabit | Gün × ücret, kısmi ödeme, kapanış ve oran değişikliği |
+| DB-K7 | İki gecikmiş aidat uyarı oluşturmaz | Üçte tek açık uyarı, tekrar ve ödeme sonrası kapanış |
+| DB-K8 | Başka birim, bitmiş ikamet, değiştirilmiş birim kimliği | Güncel birimin sakini talep açar |
 
-توضع حالات القواعد في `database/tests/` على قاعدة اختبار مخصصة مع بيانات متكررة الإنشاء، وتوثق لكل حالة خطوات المخالفة ثم النجاح ورقم الخطأ التركي أو السجل المتوقع. يستخدم اختبار تزامن الدفع جلستي SQL مستقلتين وتحققًا بعد COMMIT. يُختبر كل مشغّل بعملية متعددة الصفوف، وكل إجراء ودالة وView بنتائج متوقعة ثابتة، وتحصى صفوف Seed آليًا حسب تصنيف الجدول.
+Kural dosyalarında önce ihlal, sonra kabul, beklenen Türkçe hata veya kayıt tanımlanır. Eşzamanlı test iki SQL oturumu kullanır. Trigger'lar çok satırlı DML, her SP/fonksiyon/view sabit beklenti, Seed 10/30 sayımları ile doğrulanır.
 
-- APP-01 يجرب دخول الدورين والخروج والجلسة المنتهية. APP-02 حتى APP-07 تماثل شاشات البند 4.4 وتتحقق من الحفظ والقراءة الفعلية، وتفحص RPT-01 إلى RPT-04 الفلاتر وتطابق المخرجات مع SQL.
-- SEC-01 يتحقق من رفض الدور الخطأ والوصول إلى سجل خارج النطاق، ونماذج بلا CSRF، وسلامة ترميز النصوص ومعاملات SQL. اختبار الوحدة يغطي سياسة التفويض وتحويل أخطاء الأعمال. اختبار التكامل يستخدم SQL Server الفعلي.
-- OPS-01 يشغّل الحزمة دون الإنترنت ويعرض الشاشات بأصول محلية. OPS-02 يستعيد النسخة في قاعدة منفصلة ويتحقق من العلاقات وER وعينات الأرصدة. UX-01 يفحص عرض الهاتف والكمبيوتر ولوحة المفاتيح وحالات الفراغ والخطأ.
-- سجل الأدلة يحفظ بيئة الاختبار، السيناريو، المتوقع والفعلي، تاريخ التشغيل، النتيجة، ومرجع الدليل أو الإصلاح.
+- APP-01 giriş, çıkış ve biten oturum. APP-02–07 yedi ekran kapsamını tamamlar. RPT-01–04 filtreleri ve SQL toplamlarını karşılaştırır.
+- SEC-01 yanlış rol/nesne kapsamı, CSRF, çıktı kodlama ve parametreli SQL. Birim testleri yetki ve hata eşlemeyi, entegrasyon testleri gerçek SQL Server'ı kapsar.
+- OPS-01 çevrimdışı paket, OPS-02 başka veritabanına geri yükleme ve ER/bakiye denetimi. UX-01 telefon, masaüstü, klavye, hata ve boş durum.
+- Kanıt kaydında tarih, ortam, senaryo, beklenen, gerçekleşen, sonuç ve düzeltme referansı bulunur.

@@ -1,20 +1,20 @@
-# بطاقة القواعد D — البند 13.4
+# D projesi kural kartı
 
-| القاعدة | السلوك الإلزامي | قرار التنفيذ الأولي |
+| Kural | Resmî davranış | Phase 3 yaklaşımı |
 |---|---|---|
-| K3 | الاشتراك لوحدة نشطة فقط، والمبلغ من تعرفة الفترة آليًا | الإجراء يأخذ وحدة أو نطاقًا وفترة ويقرأ التعرفة حسب السنة والنوع والموقع. عند غياب التعرفة يعيد سببًا واضحًا |
-| K4 | الدفع موجب ولا يتجاوز مجموع الدين المفتوح | التحقق في SQL داخل معاملة K5 بعد قفل الوحدة |
-| K5 | يبدأ التوزيع من أقدم اشتراك غير مسدد بالكامل، ويكتب الدفع والتوزيع في معاملة واحدة | الترتيب بالفترة ثم المعرّف. `TRY/CATCH` و`XACT_ABORT` و`BEGIN TRANSACTION` و`COMMIT` و`ROLLBACK` و`THROW` |
-| K6 | الاشتراك المتأخر غير المسدد بالكامل يستحق غرامة يومية | دالة SQL تحسب عدد الأيام من تاريخ الاستحقاق إلى تاريخ الحساب دون قيم سالبة، وتقرأ الرسم اليومي من Settings |
-| K7 | ثلاثة اشتراكات متأخرة غير مدفوعة على الأقل تولّد سجل تنبيه | قيمة الإعداد الأكاديمية 3. إجراء تحديث عند بدء التطبيق ودوريًا أثناء تشغيله وعند فتح لوحة المدير، مع إغلاق التنبيه عند انخفاض العدد وإتاحة تنبيه جديد عند عودته |
-| K8 | الساكن يفتح الطلب لوحدة يرتبط بها حاليًا | إجراء يتحقق من هوية المستخدم ودوره وعلاقته في تاريخ اليوم قبل الحفظ. هوية المستخدم تأتي من الجلسة الموثقة |
+| K3 | Yalnızca aktif birime tahakkuk ve tutar dönem tarifesinden | Site, yıl ve tür tarifesi. Eksik tarife açık hata |
+| K4 | Pozitif ödeme, toplam ödenmemiş borcu aşamaz | Birim kilidinden sonra SQL borç kontrolü |
+| K5 | En eski tam ödenmemiş tahakkuktan başlayarak tek transaction ile dağıtım | Dönem ve kimlik sırası. XACT_ABORT, TRY/CATCH, COMMIT ve ROLLBACK, THROW |
+| K6 | Vadesi geçmiş tam ödenmemiş tahakkuka gün bazlı bedel | Ayarlardaki günlük tutar × vade sonrası gün sayısı |
+| K7 | En az üç gecikmiş ve ödenmemiş tahakkukta uyarı kaydı | Açılışta, uygulama çalışırken düzenli ve yönetici ekranı açılırken yenileme |
+| K8 | Sakin yalnızca güncel ilişkili birimine talep açabilir | Oturumdan aktarılan kullanıcı kimliği SQL'de rol ve güncel ilişkiyle doğrulanır |
 
-## افتراضات تحتاج مراجعة
+## Tasarım varsayımları
 
-- التاريخ المحلي هو تاريخ أعمال إسطنبول. يوم الاستحقاق نفسه بلا غرامة. إذا تجاوز يوم التعرفة طول الشهر، يعتمد آخر يوم فيه.
-- يحتسب الاشتراك المتأخر المسدد جزئيًا ضمن K7 ما دام له رصيد. مقترح K6 هو رسم يومي ثابت حتى السداد الكامل، مع حفظ الرسم المحصل وسقف الاحتساب بتاريخ الإغلاق. يلزم اعتماد توزيع الدفعة داخل الاشتراك الواحد (الغرامة أولًا أو الأصل أولًا)، وكيفية تثبيت الرسم عند تعديل الإعداد، قبل كتابة الإجراء المالي.
-- يحدد الأستاذ أو الطالب قيمة الرسم اليومية. سجلات العرض تستخدم قيمة اصطناعية موثقة. اقتراح النسخة الأولى رفض الدفعات المؤرخة بأثر رجعي إلى أن تُحدد طريقة إعادة الحساب.
-- توليد الاشتراكات دفعة واحدة مع رفض دفعة النطاق إذا فقدت وحدة نشطة تعرفة. مفتاح الوحدة والفترة يجعل إعادة الطلب آمنة من التكرار كقيد تصميم، وK2 ليست ضمن درجات البطاقة الشخصية.
-- العلاقة المقترحة تبدأ في تاريخ البداية وتشمل تاريخ النهاية، وغياب النهاية يعني أنها مستمرة. راجع إمكان وجود ملاك أو مستأجرين متزامنين وما يسمح الساكن الحالي برؤيته من الحركات السابقة.
-- يعمل تحديث K7 أثناء تشغيل المضيف ويستدرك فور بدء التشغيل بعد التوقف. راجع الحاجة إلى Windows Task Scheduler إذا وجب التحديث والتطبيق مطفأ.
-- بقية البطاقة K1 وK2 وK9–K12 خارج درجات القواعد الشخصية. يبقى تاريخ حالة الصيانة مطلوبًا بحسب 4.4.
+- Para birimi TRY, iş tarihi İstanbul yerel tarihidir. Vade günü ücret sıfır. Tarife günü ay uzunluğunu aşarsa ay sonu. Kısmi ödenmiş ve pozitif bakiyeli gecikmiş tahakkuk K7 sayımına girer.
+- Tahakkuklar en eskiden başlayarak ödenir. Aynı tahakkukta önce gecikme bedeli, sonra anapara. İkisi ayrı saklanır. Geçmiş ödeme ve kapanış değerleri korunur. Açık kayıtlar için güncel günlük tutar başlangıç varsayımıdır.
+- Günlük tutar azalırsa brüt hesap geçmişte tahsil edilen bedelin altına düşebilir. Öneri açık gecikme borcunu sıfırda sınırlandırmak ve tarihsel tahsilatı saklamaktır. Otomatik iade veya alacak oluşturma ayrı politikadır. Alternatifler, oranı tahakkukta sabitlemek veya yürürlük tarihli oranlarla günleri bölmektir. Bunlar sırasıyla geçmişi öngörülebilir kılar veya değişiklikleri ileriye dönük uygular. Phase 3 öncesinde karar kaydedilir.
+- Geriye dönük ödeme ilk sürümde reddedilir. Toplu tahakkukta eksik tarife tüm grubu engeller. Birim/dönem benzersizliği yapısal güvence olup K2 ek kart puanı getirmez.
+- İkamet aralığında başlangıç ve bitiş dâhildir. Sonu boş ilişki sürer. Sakin güncel yetkili birimin güncel borcunu ve kendi ilişki dönemiyle sınırlı hareket ayrıntılarını görür. Önceki sakinlerin kişisel bilgileri sunulmaz. Eşzamanlı malik ve kiracı erişim kapsamı Phase 3 öncesinde gözden geçirilir.
+- K7 yenilemesi uygulama yeniden başladığında kaçırılan vadeleri yakalar. Uygulama kapalıyken zamanında bildirim gerekirse Windows Task Scheduler değerlendirilir. Eşik altına inince uyarı kapatılır; yeni eşik aşımında yeniden açılabilir.
+- K1, K2 ve K9–K12 kişisel puana dahil değildir. Durum geçmişi genel madde 4.4 gereğidir.

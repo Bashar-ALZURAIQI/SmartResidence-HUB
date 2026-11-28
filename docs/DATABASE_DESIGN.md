@@ -1,32 +1,30 @@
-# تصميم SQL Server الأولي
+# Veritabanı tasarımı
 
-الهدف 3NF حيث يلائم السلوك. لكل جدول معرّف PK إلا جداول الربط التي تستخدم مفتاحًا مركبًا عند الملاءمة. الأعمدة التالية مرشحة للمراجعة.
+SQL Server şeması 3NF hedefler. Site veya birim kimliğini taşıyan bileşik FK'ler, ilişkili satırların aynı kapsamda bulunmasını doğrular. AuditLogs geçmişi, Announcements isteğe bağlı birim hedefini, Alerts ise akademik uyarıları tutar. Alerts, bu aşamada önerilen Notifications adının akademik karşılığıdır. UserRoles her site için ayrı rol verebilir. Hesap ve sakin bağlantısı isteğe bağlıdır. Yetkili site ve kayıt erişimi Phase 3–4'te SQL işlemleri ve sunucu tarafından uygulanacaktır.
 
-| الجداول | العلاقات والحقول الرئيسية |
+- Sites → Blocks → Units yapısı konumu gösterir. UnitTypes bağımsız bölüm ve tarife tarafından paylaşılır. Residents kişi bilgisini, UnitResidents ise birimle tarihli malik veya kiracı ilişkisini tutar. Bu sayede taşınma ve geçmiş ilişkiler korunur.
+- DuesTariffs site, yıl ve tür bazında fiyat kaynağıdır. DuesAccruals tarife kimliğiyle beraber tahakkuk tutarını ve vadeyi saklar. Tam kapanışta ClosedOn ve FinalLateFee birlikte saklanır. Kalan bakiye ve ödenmiş/kısmi durum dağıtımlardan hesaplanır.
+- Payments bir tahsilatın başlığıdır. PaymentAllocations bir ödemenin her tahakkuka ayrılan anapara ve gecikme tutarını tutar. İki bileşik FK farklı birimlere dağıtımı reddeder. OperationId tekrar denemeyi tanımlamak için benzersizdir.
+- Expenses gider türünü ve siteye bağlı Accounts hesabını kullanır. Giderin sitesi hesap üzerinden belirlenir. Aynı sitede olmayan görevli veya duyuru hedefi bileşik FK'lerle reddedilir. MaintenanceStatusHistory önceki/yeni durum, aktör ve değişiklik zamanını saklar.
+- Tutarlar DECIMAL, iş tarihleri DATE, UTC zamanları DATETIME2 ve serbest metinler NVARCHAR kullanır. Silme ilişkileri NO ACTION. Finans kayıtlarında yetkili prosedürler ve tarihsel koruma bir sonraki aşamada eklenir.
+
+## Finansal işlem planı
+
+K5 için birim kaydı transaction içinde kilitlenir. Borcu değiştiren işlemler aynı kilit sırasını izler. K4 doğrulaması kilitten sonra yapılır. Dağıtım dönem ve kimlik sırasıyla ilerler, her tahakkuk içinde gecikme önce gelir. Aynı OperationId ve aynı içerik önceki sonucu döndürür, içerik farklıysa reddedilir. Dağıtım toplamı, kısmi ödeme ve kapanış tutarlılığı transaction içinde sınanır. [Kararlar ve sınır durumları](PROJECT_RULES.md).
+
+## Phase 3 nesneleri
+
+| Nesne | Kullanım ve doğrulama |
 |---|---|
-| Sites, Blocks, UnitTypes, Units | الموقع 1:N بلوكات. البلوك 1:N وحدات. النوع 1:N وحدات. تحفظ الوحدة الرقم والطابق والمساحة والحالة. فريد (BlockId, UnitNumber) |
-| Residents, UnitResidents | الساكن N:M الوحدات عبر جدول العلاقة الذي يحفظ Owner/Tenant وStartDate وEndDate |
-| Users, Roles, UserRoles | حساب اختياري مرتبط بسجل الساكن، واسم دخول فريد وتجزئة كلمة المرور والحالة. ربط المستخدم بالدور N:M |
-| DuesTariffs, DuesAccruals | التعرفة فريدة حسب الموقع والسنة والنوع، مع مبلغ ويوم استحقاق. لكل وحدة عدة اشتراكات. الاشتراك يحفظ التعرفة والمبلغ المؤرخ وتاريخ الاستحقاق، وفريد (UnitId, BillingPeriod) |
-| Payments, PaymentAllocations | الوحدة 1:N دفعات. Allocation يربط الدفعة والمستحق ويحفظ جزء الأصل والغرامة. الدفعة تحفظ الطريقة والتاريخ والمبلغ ومفتاح إعادة المحاولة |
-| ExpenseTypes, Accounts, Expenses | نوع 1:N مصروفات، حساب دفع تابع لموقع 1:N مصروفات. المصروف يحفظ التاريخ والمستند والوصف والمبلغ |
-| MaintenanceCategories, Staff, MaintenanceRequests | الطلب يتبع وحدة وفئة ومقدمًا، وموظف اختياري. يحفظ الحالة والأولوية وتاريخ الفتح والهدف والوصف والحل |
-| MaintenanceStatusHistory | الطلب 1:N سجلات. كل سجل يحفظ الحالة السابقة والجديدة والوقت والممثل والوصف |
-| Announcements, Settings, Alerts, AuditLogs | الإعلانات ترتبط بالموقع مع نطاق جمهور. Settings تحفظ القيم المالية والحدود مقيدة النوع. التنبيهات ترتبط بالوحدة، مع فريدة مُرشحة لتنبيه مفتوح من النوع نفسه. سجل التدقيق يحفظ الممثل والعملية والكيان والوقت |
+| usp_GenerateMonthlyDues | K3. Aktör, dönem ve kapsamdan Units, DuesTariffs ve DuesAccruals. Aktif/pasif ve eksik tarife testi |
+| usp_RecordPaymentAndAllocate | K4–K6. Aktör, birim, tutar, yöntem ve işlem kimliğinden ödeme ve dağıtım. Kısmi, aşırı, eşzamanlı ve atomik geri alma testi |
+| usp_CreateMaintenanceRequest | K8. Aktör, birim, kategori ve açıklamadan talep kimliği. Users, UserRoles, UnitResidents, MaintenanceRequests |
+| usp_UpdateMaintenanceRequest | Aktör, talep, durum, öncelik, görevli ve çözümden güncel kayıt. Yönetici yetkisi ile tarihçe testi |
+| usp_RefreshOverdueAlerts | İş tarihi, ayarlar, açık tahakkuklar ve Alerts. Açılan/kapanan kayıt sayısı. 2/3 eşiği ve tekrar testi |
+| usp_AssignResidentToUnit, usp_RecordExpense | İkamet kaydı ve gider ekranı için yardımcı işlemler |
+| trg_ValidateDuesAccrual, trg_MaintenanceStatusHistory, trg_DuesAuditLog | Tahakkuk ve tarife denetimi, durum geçmişi ve tahakkuk denetim kaydı. Çok satırlı DML ile test edilir |
+| Dördüncü trigger | Dağıtımın birim kapsamı FK'lerle sağlanıyor. Phase 3'te FK'yi tekrarlamayan, örneğin dağıtımın ödeme tutarını aşmasını engelleyen koruma seçilir |
+| fn_CalculateLateFee, fn_GetUnitOutstandingDebt, fn_GetOverdueDuesCount | K4, K6, K7. Settings ile açık borçları kullanır. Tarih ve bakiye sınırları sınanır |
+| vw_MonthlyFinancialSummary | Tahakkuk ve tahsilat önce kendi aylarında ayrı toplanır. Gider ve bakım view'ları ihtiyaç halinde eklenir |
 
-نستخدم `decimal(19,2)` للأموال، و`date` للتواريخ التشغيلية، و`datetime2` بتوقيت UTC للسجل. قيود CHECK لحدود اليوم، والمبالغ الموجبة، وتواريخ العلاقات، وقيم الحالات، وNOT NULL للحقول الإلزامية. تحمي المفاتيح الأجنبية التاريخ. يُشتق الرصيد والحالة من التوزيعات وما استحق من رسوم. راجع backdating وسياسة تغيّر الإعداد قبل تحديد صيغة تاريخية. الفهارس المرشحة تشمل (UnitId, BillingPeriod) و(UnitId, DueDate) ومفاتيح تخصيص الدفعات ومجال العضوية وتاريخ الطلب. يستخدم K5 قفلًا على سجل الوحدة داخل معاملة، وتلتزم جميع مسارات تغيير الدين بترتيب القفل نفسه. ترفض إعادة المحاولة بنفس المفتاح ومحتوى مختلف، وتعيد النتيجة السابقة للمحتوى المطابق.
-
-## عناصر العرض الأساسية
-
-| الإجراء | المدخل ← المخرج | دليل العرض |
-|---|---|---|
-| usp_GenerateMonthlyDues | الممثل، الفترة، النطاق ← عدد السجلات أو سبب رفض | وحدة نشطة وأخرى غير نشطة، وتعرفة مفقودة |
-| usp_RecordPaymentAndAllocate | الممثل، الوحدة، المبلغ، الطريقة، معرف العملية ← رقم الدفعة والتوزيع | دفعة جزئية وتجاوز ورجوع ذري |
-| usp_CreateMaintenanceRequest | الممثل، الوحدة، الفئة، الوصف ← رقم الطلب | علاقة حالية ومنتهية |
-| usp_UpdateMaintenanceRequest | الممثل، الطلب، الأولوية، الحالة، الموظف والحل ← السجل المحدث | تحديث صحيح وسجل تاريخ، ورفض دور ساكن |
-| usp_RefreshOverdueAlerts | تاريخ أعمال موثوق ← أعداد فتح وإغلاق التنبيهات | حد 2/3، إعادة التشغيل، وتسوية دين |
-
-- المشغلات المقترحة هي `trg_ValidateDuesAccrual` للتحقق من الاستحقاق والتعرفة عند الإنشاء، و`trg_MaintenanceStatusHistory` لتسجيل تغيّر الحالة، و`trg_DuesAuditLog` لتدقيق إنشاء المستحقات، و`trg_ValidateAllocationUnit` لمنع توزيع دفعة على اشتراك لوحدة مختلفة. تختبر بعبارات متعددة الصفوف. لا يكرر الإجراء تسجيل ما يملكه المشغّل.
-- الدوال هي `fn_CalculateLateFee` و`fn_GetUnitOutstandingDebt` و`fn_GetOverdueDuesCount`. تستخدمها عمليات الدفع أو كشوف الديون أو تحديث التنبيهات. يختبر كل منها عند حدود التاريخ والرصيد.
-- `vw_MonthlyFinancialSummary` يجمع الاستحقاق والقبض كلًا حسب شهره قبل الربط، ويغذي التقرير. يمكن أن تُضاف Views للمصروفات والصيانة عند الحاجة.
-- جداول التعريف المرشحة تشمل Sites وBlocks وUnitTypes وUnits وResidents وDuesTariffs وExpenseTypes وAccounts وMaintenanceCategories وStaff. تشمل العمليات UnitResidents وDuesAccruals وPayments وPaymentAllocations وExpenses وMaintenanceRequests وMaintenanceStatusHistory وAlerts وAuditLogs وAnnouncements. يُراجع تصنيف Users وUserRoles وRoles وSettings والجداول التقنية مع الأستاذ قبل تثبيت أعداد Seed. توثق في Phase 2 جميع المفاتيح والعلاقات في ER وتنشأ العلاقات والمخطط داخل SQL Server ويختبر ظهوره بعد الاستعادة.
+[Veri sözlüğü](DATA_DICTIONARY.md) ve [harici ER](../database/diagrams/ER.md) uygulanan fiziksel yapıyı gösterir. SSMS diyagramı ve geri yükleme kanıtı ayrıca izlenir.
