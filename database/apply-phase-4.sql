@@ -10,6 +10,7 @@ GO
 :r database/procedures/02-web-identity.sql
 :r database/procedures/03-web-operations.sql
 :r database/procedures/04-web-reads.sql
+:r database/procedures/05-dashboard.sql
 :r database/permissions/02-web-role.sql
 COMMIT TRANSACTION;
 GO

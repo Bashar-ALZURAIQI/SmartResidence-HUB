@@ -19,6 +19,7 @@ BEGIN
         GRANT EXECUTE ON OBJECT::dbo.usp_WebAdminOptions TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_WebAdminRead TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_WebDashboard TO SmartResidenceWeb;
+        GRANT EXECUTE ON OBJECT::dbo.usp_WebDashboardAnalytics TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_WebResidentRead TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveDefinition TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveResident TO SmartResidenceWeb;
@@ -39,6 +40,7 @@ GRANT EXECUTE ON OBJECT::dbo.usp_WebAlertSites TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebAdminOptions TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebAdminRead TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebDashboard TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebDashboardAnalytics TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebResidentRead TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveDefinition TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveResident TO SmartResidenceApp;
