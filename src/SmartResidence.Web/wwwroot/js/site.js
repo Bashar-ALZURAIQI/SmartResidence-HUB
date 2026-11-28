@@ -45,7 +45,7 @@ document.querySelector("[data-password-toggle]")?.addEventListener("click", even
     const input = button.parentElement.querySelector("input");
     const showing = input.type === "password";
     input.type = showing ? "text" : "password";
-    button.textContent = showing ? "Gizle" : "Göster";
+    button.textContent = showing ? button.dataset.hide : button.dataset.show;
     button.setAttribute("aria-pressed", String(showing));
 });
 
@@ -60,7 +60,7 @@ document.addEventListener("submit", event => {
     form.setAttribute("aria-busy", "true");
     if (event.submitter && !event.submitter.name) {
         event.submitter.disabled = true;
-        event.submitter.textContent = "İşleniyor…";
+        event.submitter.textContent = document.documentElement.dataset.busy ?? "İşleniyor…";
     }
 });
 

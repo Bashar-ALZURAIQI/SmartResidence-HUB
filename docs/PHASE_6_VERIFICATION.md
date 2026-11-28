@@ -49,3 +49,7 @@ Edge üç ondalıklı örneği reddetti, iki ondalıklı oranı ve değişen 1 M
 ## İşlem geçmişi
 
 Gider SQL aracılığıyla kaydedildi ve tek güvenli kayıt üretildi. Edge sayfalama, tarih, arama ve site filtrelerini doğruladı. Sentetik serbest metin ekrana gelmedi. SQL rolünde yalnızca prosedür çalıştırma izni vardı. Şema doğrudan yazma ve silme yetkisini reddetti.
+
+## Dil ve RTL
+
+Edge, Türkçe başlangıç ve dönüşü, İngilizce giriş ve pano, Arapça giriş, sağ kenar menüsü, grafik başlıkları, ticari ekran başlıkları, koyu tema ve 390 piksel sakin portalını doğruladı. Dil tercihi gezinmede korundu. Sabit metin ve eski SQL açıklamalarının kapsamı LOCALIZATION.md dosyasındadır.

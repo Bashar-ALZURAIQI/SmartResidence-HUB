@@ -30,7 +30,7 @@ public sealed class StaffModel(SqlGateway database) : PageModel
     public async Task<IActionResult> OnPostAsync(CancellationToken token)
     {
         if (SiteId < 1 || Id is <= 0) return BadRequest();
-        FullName = FullName.Trim();
+        FullName = FullName?.Trim() ?? "";
         if (FullName.Length is < 1 or > 160 || Specialization?.Length > 120)
             ModelState.AddModelError("", "Personel adı ile uzmanlık alanını denetleyin.");
         try

@@ -152,7 +152,7 @@ async function run() {
                 await visit(page, "/Account/Login");
                 await page.locator("#Username").fill(username);
                 await page.locator("#Password").fill(password);
-                await Promise.all([page.waitForURL("**/Resident/Portal**"), page.locator("form button[type=submit]").click()]);
+                await Promise.all([page.waitForURL("**/Resident/Portal**"), page.locator(".login-form-zone form button[type=submit]").click()]);
             }
             await signManaged(managed, initial);
             await signManaged(otherSession, initial);
@@ -560,6 +560,52 @@ async function run() {
         await photo(anon, "mobil-giris");
         assert.deepEqual(violations, []);
         assert.equal(external, 0);
+        if (process.env.SR_TEST_LOCALIZATION === "1") {
+            async function setLanguage(page, culture, direction) {
+                const picker = page.locator(".language-picker");
+                await picker.locator("#culture-mode").selectOption(culture);
+                await picker.locator("button[type=submit]").click();
+                assert.equal(await page.locator("html").getAttribute("lang"), culture);
+                assert.equal(await page.locator("html").getAttribute("dir"), direction);
+            }
+            await visit(anon, "/Account/Login");
+            await setLanguage(anon, "en-US", "ltr");
+            assert.match(await anon.locator("h1").textContent(), /Sign in/);
+            await setLanguage(anon, "ar-EG", "rtl");
+            assert.match(await anon.locator("h1").textContent(), /\p{Script=Arabic}/u);
+            await photo(anon, "arapca-giris");
+            await admin.setViewportSize({ width: 1440, height: 960 });
+            await visit(admin, adminPath("dashboard"));
+            await setLanguage(admin, "en-US", "ltr");
+            assert.match(await admin.locator("h1").textContent(), /Overview/);
+            assert.equal(await admin.locator(".chart-panel h3").first().textContent(), "Monthly accruals and collections");
+            await photo(admin, "ingilizce-pano");
+            await setLanguage(admin, "ar-EG", "rtl");
+            assert.ok(await admin.locator(".sidebar").evaluate(node => node.getBoundingClientRect().right >= innerWidth - 2));
+            assert.match(await admin.locator(".chart-panel h3").first().textContent(), /\p{Script=Arabic}/u);
+            await admin.locator("#theme-mode").selectOption("dark");
+            await photo(admin, "arapca-pano", true);
+            for (const route of [
+                adminPath("payments") + "&unitId=" + unit, adminPath("reports"), "/Notifications?siteId=" + site,
+                ...["Contracts","Documents","Staff","Users","Settings","Audit"].map(name => "/Admin/" + name + "?siteId=" + site)
+            ]) {
+                await visit(admin, route);
+                assert.equal(await admin.locator("html").getAttribute("dir"), "rtl");
+                assert.match(await admin.locator("h1").textContent(), /\p{Script=Arabic}/u);
+            }
+            await resident.setViewportSize({ width: 390, height: 900 });
+            await visit(resident, "/Resident/Portal");
+            await setLanguage(resident, "ar-EG", "rtl");
+            assert.match(await resident.locator("h1").textContent(), /\p{Script=Arabic}/u);
+            assert.equal(await resident.evaluate(() => document.documentElement.scrollWidth), 390);
+            await resident.locator("[data-menu]").click();
+            assert.ok(await resident.locator(".sidebar").evaluate(node => node.getBoundingClientRect().right >= innerWidth - 2));
+            await resident.keyboard.press("Escape");
+            await photo(resident, "arapca-sakin-mobil");
+            await setLanguage(resident, "tr-TR", "ltr");
+            assert.match(await resident.locator("h1").textContent(), /Hoş geldiniz/);
+            console.log("PASS: Üç dil, kalıcılık, Arapça RTL masaüstü ve mobil, grafik ve ticari ekranlar.");
+        }
         console.log("PASS: Sakin bölüm bağlantısı, yerel kaynaklar ve CSP.");
         console.log("Pano ölçümü: " + JSON.stringify(timings[0]));
     } finally {

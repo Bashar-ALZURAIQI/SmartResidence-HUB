@@ -3,6 +3,8 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using SmartResidence.Web;
 using SmartResidence.Web.Data;
 using SmartResidence.Web.Services;
 
@@ -20,15 +22,24 @@ builder.Services.AddSingleton<SqlGateway>();
 builder.Services.AddSingleton<AccountService>();
 builder.Services.AddSingleton<ProtectedDocuments>();
 builder.Services.AddSingleton<PasswordHasher<string>>();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.SetDefaultCulture("tr-TR").AddSupportedCultures(UiText.Cultures).AddSupportedUICultures(UiText.Cultures);
+    options.RequestCultureProviders = [new CookieRequestCultureProvider()];
+});
 builder.Services.AddHostedService<AlertWorker>();
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizeFolder("/");
     options.Conventions.AllowAnonymousToPage("/Account/Login");
+    options.Conventions.AllowAnonymousToPage("/Account/Language");
     options.Conventions.AllowAnonymousToPage("/Error");
     options.Conventions.AuthorizeFolder("/Admin", "Yonetici");
     options.Conventions.AuthorizeFolder("/Resident", "Sakin");
-}).AddMvcOptions(options => options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true);
+}).AddMvcOptions(options => options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(UiText)));
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -70,6 +81,7 @@ builder.Services.AddRateLimiter(options =>
         }));
 });
 var app = builder.Build();
+app.UseRequestLocalization();
 app.UseExceptionHandler("/Error");
 app.Use(async (context, next) =>
 {
@@ -87,11 +99,15 @@ app.UseStatusCodePages(async status =>
 
     context.Response.ContentType = "text/html; charset=utf-8";
     context.Response.Headers.CacheControl = "no-store";
-    await context.Response.WriteAsync("""
-        <!doctype html><html lang="tr"><meta charset="utf-8"><title>Form doğrulanamadı</title>
-        <main><h1>Giriş formu doğrulanamadı</h1>
-        <p>Yeni bir giriş formu açıp tekrar deneyin.</p>
-        <a href="/Account/Login">Giriş sayfasını aç</a></main></html>
+    var language = CultureInfo.CurrentUICulture;
+    var direction = language.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    string Text(string key) => System.Net.WebUtility.HtmlEncode(UiText.Message(context, key));
+    var title = Text("Giriş formu doğrulanamadı");
+    await context.Response.WriteAsync($"""
+        <!doctype html><html lang="{language.Name}" dir="{direction}"><meta charset="utf-8"><title>{title}</title>
+        <main><h1>{title}</h1>
+        <p>{Text("Yeni bir giriş formu açıp tekrar deneyin.")}</p>
+        <a href="/Account/Login">{Text("Giriş sayfasını aç")}</a></main></html>
         """);
 });
 app.UseStaticFiles();

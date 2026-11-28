@@ -17,8 +17,8 @@ public sealed class PasswordModel(AccountService accounts) : PageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken token)
     {
-        if (!ModelState.IsValid || CurrentPassword.Length is < 1 or > 128
-            || !AccountService.ValidNewPassword(NewPassword) || NewPassword != RepeatPassword || NewPassword == CurrentPassword)
+        if (!ModelState.IsValid || CurrentPassword is null || CurrentPassword.Length is < 1 or > 128
+            || NewPassword is null || !AccountService.ValidNewPassword(NewPassword) || NewPassword != RepeatPassword || NewPassword == CurrentPassword)
         {
             ModelState.AddModelError("", "Mevcut paroladan farklı, 14–128 karakterlik eşleşen parola girin.");
             return Page();

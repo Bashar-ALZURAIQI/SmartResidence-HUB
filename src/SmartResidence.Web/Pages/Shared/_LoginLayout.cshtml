@@ -1,5 +1,9 @@
+@using System.Globalization
+@{
+    var language = CultureInfo.CurrentUICulture;
+}
 <!doctype html>
-<html lang="tr">
+<html lang="@language.Name" dir="@(language.TextInfo.IsRightToLeft ? "rtl" : "ltr")" data-busy="@L["İşleniyor…"]">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

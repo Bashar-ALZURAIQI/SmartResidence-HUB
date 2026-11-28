@@ -1,0 +1,17 @@
+@using System.Globalization
+@{
+    var current = CultureInfo.CurrentUICulture.Name;
+    var returnUrl = Context.Request.PathBase.Add(Context.Request.Path) + Context.Request.QueryString.ToUriComponent();
+    (string Code, string Label)[] languages = [("tr-TR","Türkçe"),("en-US","İngilizce"),("ar-EG","Arapça")];
+}
+<form method="post" asp-page="/Account/Language" class="language-picker">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <label for="culture-mode">@L["Dil"]</label>
+    <select id="culture-mode" name="culture">
+        @foreach (var language in languages)
+        {
+            <option value="@language.Code" selected="@(language.Code == current)">@L[language.Label]</option>
+        }
+    </select>
+    <button type="submit" class="quiet">@L["Uygula"]</button>
+</form>

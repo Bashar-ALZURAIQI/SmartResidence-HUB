@@ -33,7 +33,7 @@ public sealed class UsersModel(SqlGateway database, PasswordHasher<string> hashe
     public async Task<IActionResult> OnPostAsync(CancellationToken token)
     {
         if (SiteId < 1 || Id is <= 0) return BadRequest();
-        Username = Username.Trim();
+        Username = Username?.Trim() ?? "";
         if (Username.Length is < 3 or > 100 || Username.Any(c => char.IsWhiteSpace(c) || char.IsControl(c)) || ResidentId <= 0)
             ModelState.AddModelError("", "Kullanıcı adı ve sakin seçimi geçersiz.");
         if ((Id is null || !string.IsNullOrEmpty(NewPassword) || !string.IsNullOrEmpty(RepeatPassword))

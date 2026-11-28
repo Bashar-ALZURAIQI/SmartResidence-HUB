@@ -2,13 +2,16 @@
 
 // Grafikte yalnızca SQL'den gelen değerler biçimlendirilir.
 const palette = ["#598eff", "#25b9a4", "#9b77ef", "#f3aa50", "#718bad", "#dd73aa", "#50c3e4", "#a7ca62"];
-const tryMoney = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
-const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+const locale = document.documentElement.lang || "tr-TR";
+const rtl = document.documentElement.dir === "rtl";
+const tryMoney = new Intl.NumberFormat(locale, { style: "currency", currency: "TRY" });
+const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
 const charts = [];
 
 function formatted(value, format) {
     if (format === "money") return tryMoney.format(value);
-    if (format === "percent") return "%" + number.format(value);
+    if (format === "percent") return percent.format(value / 100);
     return number.format(value);
 }
 
@@ -44,14 +47,14 @@ document.querySelectorAll("[data-chart]").forEach(section => {
         type,
         data: { labels: rows.map(row => row[0].textContent), datasets },
         options: {
-            animation: false, responsive: true, maintainAspectRatio: false,
+            animation: false, responsive: true, maintainAspectRatio: false, locale,
             scales: type === "bar" ? {
-                x: { ticks: {}, grid: { display: false } },
+                x: { reverse: rtl, ticks: {}, grid: { display: false } },
                 y: { beginAtZero: true, ticks: { callback: value => formatted(value, format) }, grid: {} }
             } : {},
             plugins: {
-                legend: { position: "bottom", labels: { usePointStyle: true } },
-                tooltip: { callbacks: { label: item => item.dataset.label + ": " + formatted(item.parsed.y ?? item.parsed, format) } }
+                legend: { position: "bottom", rtl, labels: { usePointStyle: true } },
+                tooltip: { rtl, callbacks: { label: item => item.dataset.label + ": " + formatted(item.parsed.y ?? item.parsed, format) } }
             }
         }
     });

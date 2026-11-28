@@ -1,10 +1,13 @@
 @using SmartResidence.Web.Data
+@using System.Globalization
 @{
     var admin = User.IsInRole("SiteAdministrator");
     var resident = User.IsInRole("Resident");
     var selected = Convert.ToString(ViewContext.RouteData.Values["section"]) ?? "dashboard";
     var site = ViewData["ActiveSiteId"] ?? Context.Request.Query["siteId"].ToString();
     var sites = ViewData["AuthorizedSites"] as SqlResult;
+    var language = CultureInfo.CurrentUICulture;
+    var direction = language.TextInfo.IsRightToLeft ? "rtl" : "ltr";
     (string Title, (string Id, string Label, string Icon)[] Items)[] groups =
     [
         ("Genel", [("dashboard","Genel bakış","dashboard")]),
@@ -15,11 +18,11 @@
     ];
 }
 <!doctype html>
-<html lang="tr">
+<html lang="@language.Name" dir="@direction" data-busy="@L["İşleniyor…"]">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] · SmartResidence HUB</title>
+    <title>@L[ViewData["Title"]?.ToString() ?? "Ana sayfa"] · SmartResidence HUB</title>
     <link rel="icon" type="image/svg+xml" href="~/brand.svg" asp-append-version="true" />
     <script src="~/js/theme.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
@@ -27,59 +30,59 @@
     <link rel="stylesheet" href="~/css/interface.css" asp-append-version="true" />
 </head>
 <body>
-<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<a class="skip-link" href="#icerik">@L["İçeriğe geç"]</a>
 <div class="app-shell">
-    <aside class="sidebar" id="menu" aria-label="Gezinme paneli">
+    <aside class="sidebar" id="menu" aria-label="@L["Gezinme paneli"]">
         <partial name="_Brand" />
-        <button class="quiet sidebar-close" type="button" data-menu-close>Menüyü kapat</button>
-        <nav aria-label="Ana menü">
+        <button class="quiet sidebar-close" type="button" data-menu-close>@L["Menüyü kapat"]</button>
+        <nav aria-label="@L["Ana menü"]">
             @if (admin)
             {
                 @foreach (var group in groups)
                 {
                     <details open>
-                        <summary>@group.Title</summary>
+                        <summary>@L[group.Title]</summary>
                         @foreach (var link in group.Items)
                         {
                             var isCurrent = selected == link.Id || link.Id == "sites" && selected is "unit-types" or "expense-types";
-                            <a class="nav-link @(isCurrent ? "current" : "")" asp-page="/Admin/Workspace" asp-route-section="@link.Id" asp-route-siteId="@site" aria-current="@(isCurrent ? "page" : null)" title="@link.Label">
-                                <svg aria-hidden="true"><use href="/icons.svg#@link.Icon"></use></svg><span class="nav-label">@link.Label</span>
+                            <a class="nav-link @(isCurrent ? "current" : "")" asp-page="/Admin/Workspace" asp-route-section="@link.Id" asp-route-siteId="@site" aria-current="@(isCurrent ? "page" : null)" title="@L[link.Label]">
+                                <svg aria-hidden="true"><use href="/icons.svg#@link.Icon"></use></svg><span class="nav-label">@L[link.Label]</span>
                             </a>
                         }
                         @if (group.Title == "Operasyon")
                         {
                             var documentsCurrent = Equals(ViewContext.RouteData.Values["page"], "/Admin/Documents");
                             <a class="nav-link @(documentsCurrent ? "current" : "")" asp-page="/Admin/Documents" asp-route-siteId="@site"
-                               aria-current="@(documentsCurrent ? "page" : null)" title="Belgeler">
-                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Belgeler</span>
+                               aria-current="@(documentsCurrent ? "page" : null)" title="@L["Belgeler"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">@L["Belgeler"]</span>
                             </a>
                             var contractsCurrent = Equals(ViewContext.RouteData.Values["page"], "/Admin/Contracts");
                             <a class="nav-link @(contractsCurrent ? "current" : "")" asp-page="/Admin/Contracts" asp-route-siteId="@site"
-                               aria-current="@(contractsCurrent ? "page" : null)" title="Sözleşmeler">
-                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Sözleşmeler</span>
+                               aria-current="@(contractsCurrent ? "page" : null)" title="@L["Sözleşmeler"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">@L["Sözleşmeler"]</span>
                             </a>
                             var staffCurrent = Equals(ViewContext.RouteData.Values["page"], "/Admin/Staff");
                             <a class="nav-link @(staffCurrent ? "current" : "")" asp-page="/Admin/Staff" asp-route-siteId="@site"
-                               aria-current="@(staffCurrent ? "page" : null)" title="Personel">
-                                <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">Personel</span>
+                               aria-current="@(staffCurrent ? "page" : null)" title="@L["Personel"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">@L["Personel"]</span>
                             </a>
-                            <a class="nav-link" asp-page="/Notifications" asp-route-siteId="@site" title="Bildirimler">
-                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span>
+                            <a class="nav-link" asp-page="/Notifications" asp-route-siteId="@site" title="@L["Bildirimler"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">@L["Bildirimler"]</span>
                             </a>
                         }
                         @if (group.Title == "Site yönetimi")
                         {
-                            <a class="nav-link" asp-page="/Admin/Users" asp-route-siteId="@site" title="Sakin hesapları">
-                                <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">Sakin hesapları</span>
+                            <a class="nav-link" asp-page="/Admin/Users" asp-route-siteId="@site" title="@L["Sakin hesapları"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">@L["Sakin hesapları"]</span>
                             </a>
-                            <a class="nav-link" asp-page="/Admin/Settings" asp-route-siteId="@site" title="Site ayarları">
-                                <svg aria-hidden="true"><use href="/icons.svg#tool"></use></svg><span class="nav-label">Site ayarları</span>
+                            <a class="nav-link" asp-page="/Admin/Settings" asp-route-siteId="@site" title="@L["Site ayarları"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#tool"></use></svg><span class="nav-label">@L["Site ayarları"]</span>
                             </a>
                         }
                         @if (group.Title == "Analiz")
                         {
-                            <a class="nav-link" asp-page="/Admin/Audit" asp-route-siteId="@site" title="İşlem geçmişi">
-                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">İşlem geçmişi</span>
+                            <a class="nav-link" asp-page="/Admin/Audit" asp-route-siteId="@site" title="@L["İşlem geçmişi"]">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">@L["İşlem geçmişi"]</span>
                             </a>
                         }
                     </details>
@@ -87,47 +90,48 @@
             }
             @if (resident)
             {
-                <div class="menu-label">Sakin portalı</div>
-                <a class="nav-link" asp-page="/Resident/Portal"><svg aria-hidden="true"><use href="/icons.svg#building"></use></svg><span class="nav-label">Bağımsız bölümüm</span></a>
+                <div class="menu-label">@L["Sakin portalı"]</div>
+                <a class="nav-link" asp-page="/Resident/Portal"><svg aria-hidden="true"><use href="/icons.svg#building"></use></svg><span class="nav-label">@L["Bağımsız bölümüm"]</span></a>
                 @if (!admin)
                 {
-                    <a class="nav-link" asp-page="/Notifications"><svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span></a>
+                    <a class="nav-link" asp-page="/Notifications"><svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">@L["Bildirimler"]</span></a>
                 }
             }
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <a class="nav-link" asp-page="/Account/Password"><svg aria-hidden="true"><use href="/icons.svg#tool"></use></svg><span class="nav-label">Parola değiştir</span></a>
+                <a class="nav-link" asp-page="/Account/Password"><svg aria-hidden="true"><use href="/icons.svg#tool"></use></svg><span class="nav-label">@L["Parola değiştir"]</span></a>
             }
         </nav>
         @if (User.Identity?.IsAuthenticated == true)
         {
             <form class="logout" method="post" asp-page="/Account/Logout">
                 <span>@User.Identity.Name</span>
-                <button type="submit">Oturumu kapat</button>
+                <button type="submit">@L["Oturumu kapat"]</button>
             </form>
         }
     </aside>
-    <button class="mobile-dismiss" type="button" tabindex="-1" aria-label="Menüyü kapat" data-menu-backdrop></button>
+    <button class="mobile-dismiss" type="button" tabindex="-1" aria-label="@L["Menüyü kapat"]" data-menu-backdrop></button>
     <div class="main-shell" data-main-shell>
         <header class="topbar">
-            <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu>Menü</button>
-            <button class="quiet desktop-toggle" type="button" aria-controls="menu" aria-expanded="true" data-collapse title="Yan menüyü daralt veya genişlet" aria-label="Yan menüyü daralt veya genişlet">☰</button>
-            <nav aria-label="İçerik yolu"><a asp-page="/Index">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">@ViewData["Title"]</span></nav>
+            <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu>@L["Menü"]</button>
+            <button class="quiet desktop-toggle" type="button" aria-controls="menu" aria-expanded="true" data-collapse title="@L["Yan menüyü daralt veya genişlet"]" aria-label="@L["Yan menüyü daralt veya genişlet"]">☰</button>
+            <nav aria-label="@L["İçerik yolu"]"><a asp-page="/Index">@L["Ana sayfa"]</a><span aria-hidden="true">/</span><span aria-current="page">@L[ViewData["Title"]?.ToString() ?? "Ana sayfa"]</span></nav>
             <div class="topbar-tools">
                 @if (admin && sites?.Rows.Count > 0)
                 {
                     <form asp-page="/Admin/Workspace" asp-route-section="@selected" method="get" class="site-switch">
-                        <label for="topbar-site">Site</label><select id="topbar-site" name="siteId">
+                        <label for="topbar-site">@L["Site"]</label><select id="topbar-site" name="siteId">
                         @foreach (var row in sites.Rows)
                         {
                             <option value="@row[0]" selected="@(Equals(row[0],site))">@row[1]</option>
                         }
-                        </select><button type="submit" class="quiet">Geç</button>
+                        </select><button type="submit" class="quiet">@L["Geç"]</button>
                     </form>
-                    <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts">Uyarılar</a>
+                    <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts">@L["Uyarılar"]</a>
                 }
                 <partial name="_ThemePicker" />
-                <span class="account-label">@(admin ? "Site yöneticisi" : resident ? "Sakin" : "")</span>
+                <partial name="_LanguagePicker" />
+                <span class="account-label">@(admin ? L["Site yöneticisi"].Value : resident ? L["Sakin"].Value : "")</span>
             </div>
         </header>
         <main class="canvas" id="icerik" tabindex="-1">@RenderBody()</main>

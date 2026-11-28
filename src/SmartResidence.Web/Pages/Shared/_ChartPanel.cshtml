@@ -2,25 +2,27 @@
 @using SmartResidence.Web.Models
 @using SmartResidence.Web.Services
 <section class="panel chart-panel" data-chart="@Model.Type" data-format="@Model.Format">
-    <h3>@Model.Title</h3>
+    <h3>@L[Model.Title]</h3>
     @if (Model.Data.Rows.Count == 0)
     {
-        <div class="empty">Grafik için veri bulunamadı.</div>
+        <div class="empty">@L["Grafik için veri bulunamadı."]</div>
     }
     else
     {
-        <div class="chart-frame"><canvas role="img" aria-label="@Model.Title"></canvas></div>
-        <details><summary>Veri tablosu</summary>
+        <div class="chart-frame"><canvas role="img" aria-label="@L[Model.Title]"></canvas></div>
+        <details><summary>@L["Veri tablosu"]</summary>
             <div class="table-scroll">
-                <table class="chart-data"><caption class="visually-hidden">@Model.Title</caption>
-                    <thead><tr>@foreach (var column in Model.Data.Columns) { <th scope="col">@column</th> }</tr></thead>
+                <table class="chart-data"><caption class="visually-hidden">@L[Model.Title]</caption>
+                    <thead><tr>@foreach (var column in Model.Data.Columns) { <th scope="col">@L[column]</th> }</tr></thead>
                     <tbody>
                     @foreach (var row in Model.Data.Rows)
                     {
                         <tr>
                         @for (var col = 0; col < row.Length; col++)
                         {
-                            <td data-value="@WorkspaceFields.FormValue(row[col])">@(col > 0 && Model.Format == "percent" ? $"%{row[col]:N2}" : TableView.Display(row[col], Model.Data.Columns[col]))</td>
+                            var display = TableView.Display(row[col], Model.Data.Columns[col]);
+                            var fixedLabel = col == 0 && Model.Data.Columns[col] is ("Durum" or "Öncelik" or "Bileşen" or "Doluluk");
+                            <td data-value="@WorkspaceFields.FormValue(row[col])">@(col > 0 && Model.Format == "percent" ? $"%{row[col]:N2}" : fixedLabel ? L[display == "Açık" ? "Açık durum" : display].Value : display)</td>
                         }
                         </tr>
                     }

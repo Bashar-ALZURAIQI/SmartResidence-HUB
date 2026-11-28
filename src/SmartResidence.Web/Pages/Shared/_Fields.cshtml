@@ -7,17 +7,17 @@
     var name = "Input[" + field.Key + "]";
     var value = Model.Value(field);
     <div>
-        <label for="@id">@field.Label</label>
+        <label for="@id">@L[field.Label]</label>
         @if (field.Type == "select")
         {
             <select id="@id" name="@name" required="@(!field.Optional)">
-                <option value="">@(field.Optional ? "Seçim yok" : "Seçin")</option>
+                <option value="">@L[field.Optional ? "Seçim yok" : "Seçin"]</option>
                 @if (field.Options is not null && Model.Options.TryGetValue(field.Options, out var choices))
                 {
                     @foreach (var row in choices.Rows)
                     {
                         var option = WorkspaceFields.FormValue(row[0]);
-                        <option value="@option" selected="@(value == option)">@row[1]</option>
+                        <option value="@option" selected="@(value == option)">@(field.Options is "active" or "methods" or "relations" or "statuses" or "priorities" ? L[row[1] is "Açık" ? "Açık durum" : (string)row[1]!].Value : row[1])</option>
                     }
                 }
             </select>

@@ -2,84 +2,84 @@
 @model SmartResidence.Web.Pages.Resident.PortalModel
 @using SmartResidence.Web.Models
 @{
-    ViewData["Title"] = "Sakin portalı";
+    ViewData["Title"] = L["Sakin portalı"].Value;
 }
-<div class="page-heading"><div><h1>Hoş geldiniz</h1><p>Bağımsız bölümünüz, ödemeleriniz ve hizmet talepleriniz</p></div></div>
-@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<div class="page-heading"><div><h1>@L["Hoş geldiniz"]</h1><p>@L["Bağımsız bölümünüz, ödemeleriniz ve hizmet talepleriniz"]</p></div></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@L[Model.Notice]</div> }
 @if (!ViewData.ModelState.IsValid)
 {
-    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <partial name="_Validation" />
 }
 @if (Model.Tables[0].Rows.Count == 0)
 {
-    <section class="panel empty">Hesabınıza bağlı etkin bir bağımsız bölüm bulunamadı.</section>
+    <section class="panel empty">@L["Hesabınıza bağlı etkin bir bağımsız bölüm bulunamadı."]</section>
 }
 else
 {
     <form method="get" class="panel filters">
-        <div><label for="resident-unit">Bağımsız bölüm</label><select id="resident-unit" name="unitId">
+        <div><label for="resident-unit">@L["Bağımsız bölüm"]</label><select id="resident-unit" name="unitId">
         @foreach (var row in Model.Tables[0].Rows)
         {
             <option value="@row[0]" selected="@(Equals(row[0], Model.UnitId))">@row[1]</option>
         }
         </select></div>
-        <button class="quiet" type="submit">Göster</button>
+        <button class="quiet" type="submit">@L["Göster"]</button>
     </form>
-    <nav class="tabs resident-nav" aria-label="Sakin bölümleri">
-        <a href="#resident-home">Özet</a><a href="#resident-dues">Aidatlarım</a><a href="#resident-payments">Ödemelerim</a>
-        <a href="#resident-maintenance">Arıza taleplerim</a><a href="#resident-news">Duyurular</a><a href="#resident-alerts">Bildirimler</a>
+    <nav class="tabs resident-nav" aria-label="@L["Sakin bölümleri"]">
+        <a href="#resident-home">@L["Özet"]</a><a href="#resident-dues">@L["Aidatlarım"]</a><a href="#resident-payments">@L["Ödemelerim"]</a>
+        <a href="#resident-maintenance">@L["Arıza taleplerim"]</a><a href="#resident-news">@L["Duyurular"]</a><a href="#resident-alerts">@L["Bildirimler"]</a>
     </nav>
     @if (Model.Tables[1].Rows.FirstOrDefault() is { } balance)
     {
         var recentPayment = Model.Tables[3].Rows.FirstOrDefault();
         var openRequests = Model.RequestId is null ? Model.Tables[5].Rows.Count(row => row[3] is "Open" or "InProgress") : (int?)null;
         <div class="metric-grid resident-metrics" id="resident-home">
-            <article class="metric"><span>Güncel borç</span><strong>@TableView.Display(balance[1])</strong></article>
-            <article class="metric"><span>Güncel gecikme</span><strong>@TableView.Display(balance[2])</strong></article>
-            <article class="metric"><span>Son ödeme</span><strong>@(recentPayment is null ? "Kayıt yok" : TableView.Display(recentPayment[2]))</strong>
+            <article class="metric"><span>@L["Güncel borç"]</span><strong>@TableView.Display(balance[1])</strong></article>
+            <article class="metric"><span>@L["Güncel gecikme"]</span><strong>@TableView.Display(balance[2])</strong></article>
+            <article class="metric"><span>@L["Son ödeme"]</span><strong>@(recentPayment is null ? "Kayıt yok" : TableView.Display(recentPayment[2]))</strong>
             @if (recentPayment is not null) { <span>@TableView.Display(recentPayment[1])</span> }</article>
-            @if (openRequests.HasValue) { <article class="metric"><span>Açık talep</span><strong>@openRequests</strong></article> }
+            @if (openRequests.HasValue) { <article class="metric"><span>@L["Açık talep"]</span><strong>@openRequests</strong></article> }
         </div>
     }
     <section class="panel resident-highlights">
-        <h2>Son duyurular</h2>
-        @if (Model.Tables[7].Rows.Count == 0) { <p>Yeni duyuru bulunmuyor.</p> }
+        <h2>@L["Son duyurular"]</h2>
+        @if (Model.Tables[7].Rows.Count == 0) { <p>@L["Yeni duyuru bulunmuyor."]</p> }
         @foreach (var item in Model.Tables[7].Rows.Take(2)) { <p><strong>@item[0]</strong> · @TableView.Display(item[2])</p> }
-        <a class="primary" href="#resident-maintenance">Yeni talep oluştur</a>
+        <a class="primary" href="#resident-maintenance">@L["Yeni talep oluştur"]</a>
     </section>
     <section id="resident-maintenance" class="panel entry">
-        <h2>Yeni arıza veya hizmet talebi</h2>
+        <h2>@L["Yeni arıza veya hizmet talebi"]</h2>
         <form method="post" asp-route-unitId="@Model.UnitId">
             <div class="field-grid">
-                <div><label asp-for="CategoryId">Kategori</label><select asp-for="CategoryId" required>
-                    <option value="">Seçin</option>
+                <div><label asp-for="CategoryId">@L["Kategori"]</label><select asp-for="CategoryId" required>
+                    <option value="">@L["Seçin"]</option>
                     @foreach (var row in Model.Tables[9].Rows) { <option value="@row[0]">@row[1]</option> }
                 </select></div>
-                <div><label asp-for="TargetDate">Hedef bitiş tarihi</label><input asp-for="TargetDate" type="date" required /></div>
-                <div><label asp-for="Description">Açıklama</label><textarea asp-for="Description" maxlength="2000" rows="3" required></textarea></div>
+                <div><label asp-for="TargetDate">@L["Hedef bitiş tarihi"]</label><input asp-for="TargetDate" type="date" required /></div>
+                <div><label asp-for="Description">@L["Açıklama"]</label><textarea asp-for="Description" maxlength="2000" rows="3" required></textarea></div>
             </div>
-            <button class="primary" type="submit">Talep oluştur</button>
+            <button class="primary" type="submit">@L["Talep oluştur"]</button>
         </form>
     </section>
     @if (Model.Tables[5].Rows.Count > 0 && Model.RequestId is null)
     {
         <form method="get" class="panel filters">
             <input type="hidden" name="unitId" value="@Model.UnitId" />
-            <div><label for="my-request">Talep geçmişi</label><select name="requestId" id="my-request" required>
-                <option value="">Talep seçin</option>
+            <div><label for="my-request">@L["Talep geçmişi"]</label><select name="requestId" id="my-request" required>
+                <option value="">@L["Talep seçin"]</option>
                 @foreach (var row in Model.Tables[5].Rows) { <option value="@row[0]">@row[0] · @row[1]</option> }
             </select></div>
-            <button class="quiet" type="submit">Geçmişi göster</button>
+            <button class="quiet" type="submit">@L["Geçmişi göster"]</button>
         </form>
     }
     @if (Model.RequestId is not null)
     {
-        <a class="quiet" asp-route-unitId="@Model.UnitId">Tüm talepler</a>
-        <a class="quiet" asp-page="/MaintenancePhotos" asp-route-id="@Model.RequestId">Fotoğraflar</a>
+        <a class="quiet" asp-route-unitId="@Model.UnitId">@L["Tüm talepler"]</a>
+        <a class="quiet" asp-page="/MaintenancePhotos" asp-route-id="@Model.RequestId">@L["Fotoğraflar"]</a>
         <partial name="_StatusTimeline" model="Model.Tables[6]" />
     }
     <partial name="_DataTable" model='new TableView(Model.Tables[5],"Hizmet taleplerim")' />
-    <details class="portal-section" id="resident-payments"><summary>Ödemelerim</summary>
+    <details class="portal-section" id="resident-payments"><summary>@L["Ödemelerim"]</summary>
     @{
         var allocated = Model.Tables[4].Rows.GroupBy(row => (int)row[0]!)
             .ToDictionary(group => group.Key, group => group.Sum(row => (decimal)row[2]! + (decimal)row[3]!));
@@ -89,13 +89,13 @@ else
     <partial name="_DataTable" model='new TableView(Model.Tables[3],"Ödeme geçmişi", ReceiptIds: receipts)' />
     <partial name="_DataTable" model='new TableView(Model.Tables[4],"Ödeme dağıtımı")' />
     </details>
-    <details class="portal-section" id="resident-dues"><summary>Aidatlarım</summary>
+    <details class="portal-section" id="resident-dues"><summary>@L["Aidatlarım"]</summary>
     <partial name="_DataTable" model='new TableView(Model.Tables[2],"Tahakkuk geçmişi")' />
     </details>
-    <details class="portal-section" id="resident-news"><summary>Duyurular</summary>
+    <details class="portal-section" id="resident-news"><summary>@L["Duyurular"]</summary>
     <partial name="_DataTable" model='new TableView(Model.Tables[7],"Duyurular")' />
     </details>
-    <details class="portal-section" id="resident-alerts"><summary>Bildirimler</summary>
+    <details class="portal-section" id="resident-alerts"><summary>@L["Bildirimler"]</summary>
     <partial name="_DataTable" model='new TableView(Model.Tables[8],"Bildirimler")' />
     </details>
 }

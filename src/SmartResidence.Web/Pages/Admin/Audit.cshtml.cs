@@ -35,7 +35,7 @@ public sealed class AuditModel(SqlGateway database) : PageModel
     public async Task<IActionResult> OnGetAsync(CancellationToken token)
     {
         if (!ModelState.IsValid || PageNo is < 1 or > 100_000 || From > To || Search?.Length > 100
-            || Entity is not null && !Types.ContainsKey(Entity)) return BadRequest("Denetim filtresi geçersiz.");
+            || Entity is not null && !Types.ContainsKey(Entity)) return BadRequest(UiText.Message(HttpContext, "Denetim filtresi geçersiz."));
         try
         {
             Sites = (await database.CallAsync("dbo.usp_WebAdminSites", token, Param("@ActorUserId", Actor)))[0];

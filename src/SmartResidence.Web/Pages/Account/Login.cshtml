@@ -1,30 +1,33 @@
 @page
 @model SmartResidence.Web.Pages.Account.LoginModel
 @{
-    ViewData["Title"] = "Giriş";
+    ViewData["Title"] = L["Giriş"].Value;
     Layout = "_LoginLayout";
 }
-<partial name="_ThemePicker" />
+<div class="login-preferences">
+    <partial name="_ThemePicker" />
+    <partial name="_LanguagePicker" />
+</div>
 <section class="login-panel">
     <div class="login-brand-zone">
         <partial name="_Brand" />
-        <p>Site yönetimi ve sakin portalı</p>
+        <p>@L["Site yönetimi ve sakin portalı"]</p>
     </div>
     <div class="login-form-zone">
-        <h1>Hesabınıza giriş yapın</h1>
+        <h1>@L["Hesabınıza giriş yapın"]</h1>
         <form method="post">
             @if (!ViewData.ModelState.IsValid)
 {
-    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <partial name="_Validation" />
 }
-            <label asp-for="Username">Kullanıcı adı</label>
+            <label asp-for="Username">@L["Kullanıcı adı"]</label>
             <input asp-for="Username" autocomplete="username" maxlength="100" required />
-            <label asp-for="Password">Parola</label>
+            <label asp-for="Password">@L["Parola"]</label>
             <div class="password-wrap">
                 <input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" required />
-                <button type="button" data-password-toggle aria-pressed="false">Göster</button>
+                <button type="button" data-password-toggle data-show="@L["Göster"]" data-hide="@L["Gizle"]" aria-pressed="false">@L["Göster"]</button>
             </div>
-            <button class="primary" type="submit">Giriş yap</button>
+            <button class="primary" type="submit">@L["Giriş yap"]</button>
         </form>
     </div>
 </section>

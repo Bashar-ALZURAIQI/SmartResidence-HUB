@@ -1,0 +1,4 @@
+@foreach (var error in ViewData.ModelState.Values.SelectMany(value => value.Errors))
+{
+    <div class="validation" role="alert">@L[string.IsNullOrEmpty(error.ErrorMessage) ? "Form bilgileri geçersiz." : error.ErrorMessage]</div>
+}

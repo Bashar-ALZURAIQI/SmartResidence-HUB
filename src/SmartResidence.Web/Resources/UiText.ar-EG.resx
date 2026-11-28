@@ -1,0 +1,1260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="14–128 karakterlik eşleşen parolalar girin." xml:space="preserve">
+    <value>أدخل كلمتي مرور متطابقتين من 14 إلى 128 حرفًا.</value>
+  </data>
+  <data name="Acil" xml:space="preserve">
+    <value>عاجلة</value>
+  </data>
+  <data name="Ad" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Adı soyadı" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Aidat tahakkuku" xml:space="preserve">
+    <value>استحقاق الرسوم</value>
+  </data>
+  <data name="Aidat tarifeleri" xml:space="preserve">
+    <value>تعرفات الرسوم</value>
+  </data>
+  <data name="Aidat yönetimi" xml:space="preserve">
+    <value>إدارة الرسوم</value>
+  </data>
+  <data name="Aidatlarım" xml:space="preserve">
+    <value>رسومي</value>
+  </data>
+  <data name="Aktif uyarı" xml:space="preserve">
+    <value>تنبيه نشط</value>
+  </data>
+  <data name="Ana menü" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="Ana sayfa" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Ana sayfaya dön" xml:space="preserve">
+    <value>العودة إلى الرئيسية</value>
+  </data>
+  <data name="Analiz" xml:space="preserve">
+    <value>التحليلات</value>
+  </data>
+  <data name="Anapara" xml:space="preserve">
+    <value>أصل المبلغ</value>
+  </data>
+  <data name="Ara" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Arapça" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Arıza durumları" xml:space="preserve">
+    <value>حالات الصيانة</value>
+  </data>
+  <data name="Arıza fotoğrafları" xml:space="preserve">
+    <value>صور الصيانة</value>
+  </data>
+  <data name="Arıza talepleri" xml:space="preserve">
+    <value>طلبات الصيانة</value>
+  </data>
+  <data name="Arıza taleplerim" xml:space="preserve">
+    <value>طلبات الصيانة الخاصة بي</value>
+  </data>
+  <data name="Arıza ve hizmet talepleri" xml:space="preserve">
+    <value>طلبات الصيانة والخدمة</value>
+  </data>
+  <data name="Arıza veya hizmet talebiniz kaydedildi." xml:space="preserve">
+    <value>تم حفظ طلب الصيانة أو الخدمة.</value>
+  </data>
+  <data name="Arıza öncelikleri" xml:space="preserve">
+    <value>أولويات الصيانة</value>
+  </data>
+  <data name="Arşivle" xml:space="preserve">
+    <value>أرشفة</value>
+  </data>
+  <data name="Arşivleme" xml:space="preserve">
+    <value>أرشفة</value>
+  </data>
+  <data name="Atanmış bakım talepleri" xml:space="preserve">
+    <value>طلبات الصيانة المسندة</value>
+  </data>
+  <data name="Ay" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="Aylık tahakkuk ve tahsilat" xml:space="preserve">
+    <value>الاستحقاقات والتحصيل الشهري</value>
+  </data>
+  <data name="Ayrıntılı analizler" xml:space="preserve">
+    <value>تحليلات مفصلة</value>
+  </data>
+  <data name="Açık" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="Açık borçlarda yeni oran kullanılır. Kapanmış ödemeler ve dağıtımlar korunur. K7 uyarı eşiği {0} gecikmiş aidattır." xml:space="preserve">
+    <value>يطبّق السعر الجديد على الأرصدة المفتوحة. تُحفظ الدفعات والتوزيعات المغلقة. حد تنبيه K7 هو {0} رسوم متأخرة.</value>
+  </data>
+  <data name="Açık durum" xml:space="preserve">
+    <value>مفتوح</value>
+  </data>
+  <data name="Açık talep" xml:space="preserve">
+    <value>طلب مفتوح</value>
+  </data>
+  <data name="Açık ve geciken hizmet talepleri" xml:space="preserve">
+    <value>طلبات الخدمة المفتوحة والمتأخرة</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Açıklama en çok 2000 karakter olabilir." xml:space="preserve">
+    <value>الحد الأقصى للوصف 2000 حرف.</value>
+  </data>
+  <data name="Açıklama gerekli." xml:space="preserve">
+    <value>الوصف مطلوب.</value>
+  </data>
+  <data name="Açılış" xml:space="preserve">
+    <value>تاريخ الفتح</value>
+  </data>
+  <data name="Açılış tarihi" xml:space="preserve">
+    <value>تاريخ الفتح</value>
+  </data>
+  <data name="Bakım belgesi" xml:space="preserve">
+    <value>وثيقة صيانة</value>
+  </data>
+  <data name="Bayt" xml:space="preserve">
+    <value>بايت</value>
+  </data>
+  <data name="Bağlantıyı kontrol edin ve yeniden deneyin." xml:space="preserve">
+    <value>تحقق من الاتصال وحاول مجددًا.</value>
+  </data>
+  <data name="Bağımsız bölüm" xml:space="preserve">
+    <value>الوحدة</value>
+  </data>
+  <data name="Bağımsız bölüm numarası" xml:space="preserve">
+    <value>رقم الوحدة</value>
+  </data>
+  <data name="Bağımsız bölüm seçin." xml:space="preserve">
+    <value>اختر وحدة.</value>
+  </data>
+  <data name="Bağımsız bölümler" xml:space="preserve">
+    <value>الوحدات</value>
+  </data>
+  <data name="Bağımsız bölümüm" xml:space="preserve">
+    <value>وحدتي</value>
+  </data>
+  <data name="Bağımsız bölümünüz, ödemeleriniz ve hizmet talepleriniz" xml:space="preserve">
+    <value>وحدتك ومدفوعاتك وطلبات الخدمة</value>
+  </data>
+  <data name="Başlangıç" xml:space="preserve">
+    <value>البداية</value>
+  </data>
+  <data name="Başlangıç tarihi" xml:space="preserve">
+    <value>تاريخ البداية</value>
+  </data>
+  <data name="Başlangıç tarihi bitiş tarihini aşamaz." xml:space="preserve">
+    <value>لا يمكن أن يتجاوز تاريخ البداية تاريخ النهاية.</value>
+  </data>
+  <data name="Belge arşivlendi." xml:space="preserve">
+    <value>تمت أرشفة الوثيقة.</value>
+  </data>
+  <data name="Belge bilgileri geçersiz." xml:space="preserve">
+    <value>بيانات الوثيقة غير صالحة.</value>
+  </data>
+  <data name="Belge eki" xml:space="preserve">
+    <value>المرفق</value>
+  </data>
+  <data name="Belge numarası" xml:space="preserve">
+    <value>رقم الوثيقة</value>
+  </data>
+  <data name="Belge sayfaları" xml:space="preserve">
+    <value>صفحات الوثائق</value>
+  </data>
+  <data name="Belge türü" xml:space="preserve">
+    <value>نوع الوثيقة</value>
+  </data>
+  <data name="Belge yok" xml:space="preserve">
+    <value>لا يوجد مرفق</value>
+  </data>
+  <data name="Belge yükle" xml:space="preserve">
+    <value>رفع وثيقة</value>
+  </data>
+  <data name="Belge yüklendi." xml:space="preserve">
+    <value>تم رفع الوثيقة.</value>
+  </data>
+  <data name="Belgeler" xml:space="preserve">
+    <value>الوثائق</value>
+  </data>
+  <data name="Belgeler yüklendi." xml:space="preserve">
+    <value>تم رفع الوثائق.</value>
+  </data>
+  <data name="Bildirim" xml:space="preserve">
+    <value>إشعار</value>
+  </data>
+  <data name="Bildirim merkezi" xml:space="preserve">
+    <value>مركز الإشعارات</value>
+  </data>
+  <data name="Bildirim merkezinde bakım durumu ve gecikmeler" xml:space="preserve">
+    <value>حالات الصيانة والطلبات المتأخرة في مركز الإشعارات</value>
+  </data>
+  <data name="Bildirim sayfaları" xml:space="preserve">
+    <value>صفحات الإشعارات</value>
+  </data>
+  <data name="Bildirimler" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="Bildirimlere dön" xml:space="preserve">
+    <value>العودة إلى الإشعارات</value>
+  </data>
+  <data name="Bileşen" xml:space="preserve">
+    <value>المكوّن</value>
+  </data>
+  <data name="Bir talebe en fazla 12 fotoğraf eklenebilir." xml:space="preserve">
+    <value>يمكن إرفاق 12 صورة كحد أقصى لكل طلب.</value>
+  </data>
+  <data name="Bitiş" xml:space="preserve">
+    <value>النهاية</value>
+  </data>
+  <data name="Bitiş tarihi" xml:space="preserve">
+    <value>تاريخ النهاية</value>
+  </data>
+  <data name="Bitiş yaklaşıyor" xml:space="preserve">
+    <value>اقترب الانتهاء</value>
+  </data>
+  <data name="Blok" xml:space="preserve">
+    <value>المبنى</value>
+  </data>
+  <data name="Blok kimliği" xml:space="preserve">
+    <value>معرّف المبنى</value>
+  </data>
+  <data name="Bloklar" xml:space="preserve">
+    <value>المباني</value>
+  </data>
+  <data name="Borçlu bağımsız bölümler" xml:space="preserve">
+    <value>الوحدات ذات الأرصدة المستحقة</value>
+  </data>
+  <data name="Boş" xml:space="preserve">
+    <value>شاغر</value>
+  </data>
+  <data name="Boş bölüm" xml:space="preserve">
+    <value>الوحدات الشاغرة</value>
+  </data>
+  <data name="Brüt alan" xml:space="preserve">
+    <value>المساحة الإجمالية</value>
+  </data>
+  <data name="Bu ekran yalnızca seçilen siteye bağlı sakin rolü tanımlar. Güncellemede parolayı korumak için parola alanlarını boş bırakın." xml:space="preserve">
+    <value>تمنح هذه الصفحة دور الساكن للمجمع المحدد. اترك حقول كلمة المرور فارغة للإبقاء على الكلمة الحالية.</value>
+  </data>
+  <data name="Bu kayıt silinsin mi?" xml:space="preserve">
+    <value>هل تريد حذف هذا السجل؟</value>
+  </data>
+  <data name="Bu sayfayı görüntülemek için gerekli yetkiniz yok." xml:space="preserve">
+    <value>ليست لديك صلاحية عرض هذه الصفحة.</value>
+  </data>
+  <data name="Bu sayfayı sırala" xml:space="preserve">
+    <value>رتّب هذه الصفحة</value>
+  </data>
+  <data name="Bu seçim için kayıt bulunamadı." xml:space="preserve">
+    <value>لا توجد سجلات مطابقة للاختيار.</value>
+  </data>
+  <data name="Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz." xml:space="preserve">
+    <value>هذا المجمع غير نشط. يمكنك تغيير حالته من إعدادات التعريف.</value>
+  </data>
+  <data name="Bu talebe fotoğraf eklenmedi." xml:space="preserve">
+    <value>لم تُضف صورة لهذا الطلب.</value>
+  </data>
+  <data name="Bu talepte henüz durum değişikliği bulunmuyor." xml:space="preserve">
+    <value>لا توجد تغييرات في حالة هذا الطلب بعد.</value>
+  </data>
+  <data name="Bugüne dek" xml:space="preserve">
+    <value>حتى اليوم</value>
+  </data>
+  <data name="Bugünkü durum" xml:space="preserve">
+    <value>الوضع الحالي</value>
+  </data>
+  <data name="Bölüm" xml:space="preserve">
+    <value>الوحدة</value>
+  </data>
+  <data name="Bölüm belgesi" xml:space="preserve">
+    <value>وثيقة وحدة</value>
+  </data>
+  <data name="Bölüm kimliği" xml:space="preserve">
+    <value>معرّف الوحدة</value>
+  </data>
+  <data name="Bölüm türleri" xml:space="preserve">
+    <value>أنواع الوحدات</value>
+  </data>
+  <data name="Denetim filtresi geçersiz." xml:space="preserve">
+    <value>عامل تصفية التدقيق غير صالح.</value>
+  </data>
+  <data name="Detay" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Dil" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Dil seçimi geçersiz." xml:space="preserve">
+    <value>اللغة المحددة غير صالحة.</value>
+  </data>
+  <data name="Diğer" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="Dolu" xml:space="preserve">
+    <value>مشغول</value>
+  </data>
+  <data name="Dolu bölüm" xml:space="preserve">
+    <value>الوحدات المشغولة</value>
+  </data>
+  <data name="Doluluk" xml:space="preserve">
+    <value>الإشغال</value>
+  </data>
+  <data name="Doluluk ve boşluk" xml:space="preserve">
+    <value>الإشغال والشغور</value>
+  </data>
+  <data name="Dosya" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="Durum" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Durum geçmişi" xml:space="preserve">
+    <value>سجل الحالة</value>
+  </data>
+  <data name="Duyurular" xml:space="preserve">
+    <value>الإعلانات</value>
+  </data>
+  <data name="Dönem" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="Dönem tahakkuku oluştur" xml:space="preserve">
+    <value>إنشاء استحقاقات الفترة</value>
+  </data>
+  <data name="Düzenle" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Düzenle ve görevleri göster" xml:space="preserve">
+    <value>تعديل وعرض المهام</value>
+  </data>
+  <data name="Düşük" xml:space="preserve">
+    <value>منخفضة</value>
+  </data>
+  <data name="Ekle" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Eklenen fotoğraflar" xml:space="preserve">
+    <value>الصور المرفوعة</value>
+  </data>
+  <data name="En fazla {0} MB ve 12 fotoğraf." xml:space="preserve">
+    <value>الحد الأقصى {0} ميغابايت و12 صورة.</value>
+  </data>
+  <data name="En fazla {0} MB." xml:space="preserve">
+    <value>الحد الأقصى {0} ميغابايت.</value>
+  </data>
+  <data name="Erişim reddedildi" xml:space="preserve">
+    <value>رُفض الوصول</value>
+  </data>
+  <data name="Etkin" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Etkin bölüm" xml:space="preserve">
+    <value>الوحدات النشطة</value>
+  </data>
+  <data name="Etkin uyarılar" xml:space="preserve">
+    <value>التنبيهات النشطة</value>
+  </data>
+  <data name="Evet" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="Excel indir" xml:space="preserve">
+    <value>تنزيل Excel</value>
+  </data>
+  <data name="Fatura" xml:space="preserve">
+    <value>فاتورة</value>
+  </data>
+  <data name="Filtre bilgileri geçersiz." xml:space="preserve">
+    <value>عوامل التصفية غير صالحة.</value>
+  </data>
+  <data name="Finans" xml:space="preserve">
+    <value>المالية</value>
+  </data>
+  <data name="Finans işlemi sürüyor. Ayarları yeniden gönderin." xml:space="preserve">
+    <value>هناك عملية مالية جارية. أرسل الإعدادات مجددًا.</value>
+  </data>
+  <data name="Finans işlemleri" xml:space="preserve">
+    <value>العمليات المالية</value>
+  </data>
+  <data name="Finans ve operasyon" xml:space="preserve">
+    <value>المالية والعمليات</value>
+  </data>
+  <data name="Form bilgileri geçersiz." xml:space="preserve">
+    <value>يحتوي النموذج على معلومات غير صالحة.</value>
+  </data>
+  <data name="Fotoğraf ekle" xml:space="preserve">
+    <value>إضافة صورة</value>
+  </data>
+  <data name="Fotoğraf eklendi." xml:space="preserve">
+    <value>تمت إضافة الصورة.</value>
+  </data>
+  <data name="Fotoğraf seçilmelidir." xml:space="preserve">
+    <value>اختر صورة.</value>
+  </data>
+  <data name="Fotoğraflar" xml:space="preserve">
+    <value>الصور</value>
+  </data>
+  <data name="Geciken" xml:space="preserve">
+    <value>متأخر</value>
+  </data>
+  <data name="Geciken aidat · K7" xml:space="preserve">
+    <value>رسوم متأخرة · K7</value>
+  </data>
+  <data name="Geciken talep" xml:space="preserve">
+    <value>طلب متأخر</value>
+  </data>
+  <data name="Gecikme" xml:space="preserve">
+    <value>التأخير</value>
+  </data>
+  <data name="Gecikme bedeli" xml:space="preserve">
+    <value>رسوم التأخير</value>
+  </data>
+  <data name="Gecikmiş" xml:space="preserve">
+    <value>متأخر</value>
+  </data>
+  <data name="Gecikmiş aidat" xml:space="preserve">
+    <value>رسوم متأخرة</value>
+  </data>
+  <data name="Gelir" xml:space="preserve">
+    <value>الإيراد</value>
+  </data>
+  <data name="Gelir ve gider" xml:space="preserve">
+    <value>الإيرادات والمصروفات</value>
+  </data>
+  <data name="Genel" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="Genel bakış" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Genel, finans ve yükleme" xml:space="preserve">
+    <value>العامة والمالية والرفع</value>
+  </data>
+  <data name="Gezinme paneli" xml:space="preserve">
+    <value>لوحة التنقل</value>
+  </data>
+  <data name="Geç" xml:space="preserve">
+    <value>انتقال</value>
+  </data>
+  <data name="Geçerli tarifeler" xml:space="preserve">
+    <value>التعرفات الحالية</value>
+  </data>
+  <data name="Geçersiz dosya adı." xml:space="preserve">
+    <value>اسم الملف غير صالح.</value>
+  </data>
+  <data name="Geçmişi göster" xml:space="preserve">
+    <value>عرض السجل</value>
+  </data>
+  <data name="Gider" xml:space="preserve">
+    <value>مصروف</value>
+  </data>
+  <data name="Gider belgesi" xml:space="preserve">
+    <value>وثيقة مصروف</value>
+  </data>
+  <data name="Gider dağılımı" xml:space="preserve">
+    <value>توزيع المصروفات</value>
+  </data>
+  <data name="Gider tarihi" xml:space="preserve">
+    <value>تاريخ المصروف</value>
+  </data>
+  <data name="Gider türleri" xml:space="preserve">
+    <value>أنواع المصروفات</value>
+  </data>
+  <data name="Gider türü" xml:space="preserve">
+    <value>نوع المصروف</value>
+  </data>
+  <data name="Gider türüne göre toplamlar" xml:space="preserve">
+    <value>الإجماليات حسب نوع المصروف</value>
+  </data>
+  <data name="Gider yönetimi" xml:space="preserve">
+    <value>إدارة المصروفات</value>
+  </data>
+  <data name="Giderler" xml:space="preserve">
+    <value>المصروفات</value>
+  </data>
+  <data name="Giriş" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Giriş formu doğrulanamadı" xml:space="preserve">
+    <value>تعذّر التحقق من نموذج الدخول</value>
+  </data>
+  <data name="Giriş sayfasını aç" xml:space="preserve">
+    <value>افتح صفحة الدخول</value>
+  </data>
+  <data name="Giriş yap" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Gizle" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="Grafik için veri bulunamadı." xml:space="preserve">
+    <value>لا تتوفر بيانات للرسم البياني.</value>
+  </data>
+  <data name="Grafikler" xml:space="preserve">
+    <value>الرسوم البيانية</value>
+  </data>
+  <data name="Görevli" xml:space="preserve">
+    <value>الموظف المكلّف</value>
+  </data>
+  <data name="Görevli kimliği" xml:space="preserve">
+    <value>معرّف الموظف</value>
+  </data>
+  <data name="Göster" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="Gösterilecek belge yok." xml:space="preserve">
+    <value>لا توجد وثائق للعرض.</value>
+  </data>
+  <data name="Gösterilecek bildirim yok." xml:space="preserve">
+    <value>لا توجد إشعارات للعرض.</value>
+  </data>
+  <data name="Gösterilecek hesap yok." xml:space="preserve">
+    <value>لا توجد حسابات للعرض.</value>
+  </data>
+  <data name="Gösterilecek işlem yok." xml:space="preserve">
+    <value>لا توجد عمليات للعرض.</value>
+  </data>
+  <data name="Gösterilecek personel yok." xml:space="preserve">
+    <value>لا يوجد موظفون للعرض.</value>
+  </data>
+  <data name="Gösterilecek sözleşme yok." xml:space="preserve">
+    <value>لا توجد عقود للعرض.</value>
+  </data>
+  <data name="Güncel borç" xml:space="preserve">
+    <value>الرصيد المستحق</value>
+  </data>
+  <data name="Güncel borç dağılımı" xml:space="preserve">
+    <value>توزيع الرصيد المستحق</value>
+  </data>
+  <data name="Güncel gecikme" xml:space="preserve">
+    <value>رسوم التأخير الحالية</value>
+  </data>
+  <data name="Güncelle" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Güncelleme" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Günlük gecikme bedeli (TRY)" xml:space="preserve">
+    <value>رسوم التأخير اليومية (TRY)</value>
+  </data>
+  <data name="Havale" xml:space="preserve">
+    <value>تحويل مصرفي</value>
+  </data>
+  <data name="Hayır" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="Hedef" xml:space="preserve">
+    <value>الموعد المستهدف</value>
+  </data>
+  <data name="Hedef bitiş tarihi" xml:space="preserve">
+    <value>تاريخ الإنجاز المستهدف</value>
+  </data>
+  <data name="Hesabınıza bağlı etkin bir bağımsız bölüm bulunamadı." xml:space="preserve">
+    <value>لا توجد وحدة نشطة مرتبطة بحسابك.</value>
+  </data>
+  <data name="Hesabınıza giriş yapın" xml:space="preserve">
+    <value>سجّل الدخول إلى حسابك</value>
+  </data>
+  <data name="Hesap" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="Hesap değişti. Tekrar giriş yapın." xml:space="preserve">
+    <value>تغيّر الحساب. سجّل الدخول مجددًا.</value>
+  </data>
+  <data name="Hizmet talebi gecikti" xml:space="preserve">
+    <value>طلب خدمة متأخر</value>
+  </data>
+  <data name="Hizmet talebi güncellendi" xml:space="preserve">
+    <value>تم تحديث طلب الخدمة</value>
+  </data>
+  <data name="Hizmet taleplerim" xml:space="preserve">
+    <value>طلبات الخدمة الخاصة بي</value>
+  </data>
+  <data name="Hoş geldiniz" xml:space="preserve">
+    <value>أهلًا بك</value>
+  </data>
+  <data name="JPG veya PNG fotoğrafı" xml:space="preserve">
+    <value>صورة JPG أو PNG</value>
+  </data>
+  <data name="Kalan anapara" xml:space="preserve">
+    <value>أصل المبلغ المتبقي</value>
+  </data>
+  <data name="Kalan borç" xml:space="preserve">
+    <value>الرصيد المتبقي</value>
+  </data>
+  <data name="Kalan gecikme" xml:space="preserve">
+    <value>رسوم التأخير المتبقية</value>
+  </data>
+  <data name="Kapalı" xml:space="preserve">
+    <value>مغلق</value>
+  </data>
+  <data name="Kart" xml:space="preserve">
+    <value>بطاقة</value>
+  </data>
+  <data name="Kat" xml:space="preserve">
+    <value>الطابق</value>
+  </data>
+  <data name="Kategori" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="Kategori kimliği" xml:space="preserve">
+    <value>معرّف الفئة</value>
+  </data>
+  <data name="Kategori seçin." xml:space="preserve">
+    <value>اختر فئة.</value>
+  </data>
+  <data name="Kaydeden kullanıcı kimliği" xml:space="preserve">
+    <value>معرّف المستخدم المسجّل</value>
+  </data>
+  <data name="Kaydet" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Kaydı düzenle" xml:space="preserve">
+    <value>تعديل السجل</value>
+  </data>
+  <data name="Kayıt kimliği" xml:space="preserve">
+    <value>معرّف السجل</value>
+  </data>
+  <data name="Kayıt türü" xml:space="preserve">
+    <value>نوع السجل</value>
+  </data>
+  <data name="Kayıt yok" xml:space="preserve">
+    <value>لا توجد سجلات</value>
+  </data>
+  <data name="Kayıtlar" xml:space="preserve">
+    <value>السجلات</value>
+  </data>
+  <data name="Kira" xml:space="preserve">
+    <value>إيجار</value>
+  </data>
+  <data name="Kiracı" xml:space="preserve">
+    <value>مستأجر</value>
+  </data>
+  <data name="Koyu" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="Kullanıcı adı" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Kullanıcı adı en çok 100 karakter olabilir." xml:space="preserve">
+    <value>الحد الأقصى لاسم المستخدم 100 حرف.</value>
+  </data>
+  <data name="Kullanıcı adı gerekli." xml:space="preserve">
+    <value>اسم المستخدم مطلوب.</value>
+  </data>
+  <data name="Kullanıcı adı kullanımda." xml:space="preserve">
+    <value>اسم المستخدم مستخدم بالفعل.</value>
+  </data>
+  <data name="Kullanıcı adı ve sakin seçimi geçersiz." xml:space="preserve">
+    <value>اسم المستخدم أو اختيار الساكن غير صالح.</value>
+  </data>
+  <data name="Kullanıcı adı veya parola geçersiz." xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Kullanıcı, işlem kodu veya kayıt kimliği" xml:space="preserve">
+    <value>المستخدم أو رمز الإجراء أو معرّف السجل</value>
+  </data>
+  <data name="Kullanım" xml:space="preserve">
+    <value>إشغال</value>
+  </data>
+  <data name="Makbuz" xml:space="preserve">
+    <value>إيصال</value>
+  </data>
+  <data name="Makbuz numarası" xml:space="preserve">
+    <value>رقم الإيصال</value>
+  </data>
+  <data name="Malik" xml:space="preserve">
+    <value>مالك</value>
+  </data>
+  <data name="Menü" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="Menüyü kapat" xml:space="preserve">
+    <value>إغلاق القائمة</value>
+  </data>
+  <data name="Mevcut parola" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="Mevcut parola doğrulanamadı." xml:space="preserve">
+    <value>تعذّر التحقق من كلمة المرور الحالية.</value>
+  </data>
+  <data name="Mevcut paroladan farklı, 14–128 karakterlik eşleşen parola girin." xml:space="preserve">
+    <value>أدخل كلمتي مرور متطابقتين من 14 إلى 128 حرفًا تختلفان عن كلمة المرور الحالية.</value>
+  </data>
+  <data name="Mevcut sakini bir bölüme bağla" xml:space="preserve">
+    <value>ربط ساكن موجود بوحدة</value>
+  </data>
+  <data name="Nakit" xml:space="preserve">
+    <value>نقدًا</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>عادية</value>
+  </data>
+  <data name="Okundu" xml:space="preserve">
+    <value>مقروء</value>
+  </data>
+  <data name="Okundu olarak işaretle" xml:space="preserve">
+    <value>تحديد كمقروء</value>
+  </data>
+  <data name="Okunmadı" xml:space="preserve">
+    <value>غير مقروء</value>
+  </data>
+  <data name="Oluşturma" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="Operasyon" xml:space="preserve">
+    <value>العمليات</value>
+  </data>
+  <data name="Oran" xml:space="preserve">
+    <value>النسبة</value>
+  </data>
+  <data name="Ortalama süre (dk.)" xml:space="preserve">
+    <value>متوسط المدة (دقيقة)</value>
+  </data>
+  <data name="Oturumu kapat" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="PDF dosyası" xml:space="preserve">
+    <value>ملف PDF</value>
+  </data>
+  <data name="PDF indir" xml:space="preserve">
+    <value>تنزيل PDF</value>
+  </data>
+  <data name="Parola" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Parola değiştir" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="Parola değiştirme" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="Parola en çok 128 karakter olabilir." xml:space="preserve">
+    <value>الحد الأقصى لكلمة المرور 128 حرفًا.</value>
+  </data>
+  <data name="Parola gerekli." xml:space="preserve">
+    <value>كلمة المرور مطلوبة.</value>
+  </data>
+  <data name="Parola sıfırlama" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="Parola tekrarı" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Parolayı değiştir" xml:space="preserve">
+    <value>تحديث كلمة المرور</value>
+  </data>
+  <data name="Pasif" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Personel" xml:space="preserve">
+    <value>الموظفون</value>
+  </data>
+  <data name="Personel adı ile uzmanlık alanını denetleyin." xml:space="preserve">
+    <value>تحقق من اسم الموظف وتخصصه.</value>
+  </data>
+  <data name="Personel kaydedildi." xml:space="preserve">
+    <value>تم حفظ بيانات الموظف.</value>
+  </data>
+  <data name="Personel ve iş yükü" xml:space="preserve">
+    <value>الموظفون وعبء العمل</value>
+  </data>
+  <data name="Personeli düzenle" xml:space="preserve">
+    <value>تعديل الموظف</value>
+  </data>
+  <data name="Rapor" xml:space="preserve">
+    <value>التقرير</value>
+  </data>
+  <data name="Raporlar" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Sakin" xml:space="preserve">
+    <value>ساكن</value>
+  </data>
+  <data name="Sakin bölümleri" xml:space="preserve">
+    <value>أقسام بوابة الساكن</value>
+  </data>
+  <data name="Sakin hesabı kaydedildi." xml:space="preserve">
+    <value>تم حفظ حساب الساكن.</value>
+  </data>
+  <data name="Sakin hesabını düzenle" xml:space="preserve">
+    <value>تعديل حساب الساكن</value>
+  </data>
+  <data name="Sakin hesapları" xml:space="preserve">
+    <value>حسابات السكان</value>
+  </data>
+  <data name="Sakin portalı" xml:space="preserve">
+    <value>بوابة الساكن</value>
+  </data>
+  <data name="Sakinler" xml:space="preserve">
+    <value>السكان</value>
+  </data>
+  <data name="Sakinler ve ikamet" xml:space="preserve">
+    <value>السكان والإقامة</value>
+  </data>
+  <data name="Sayfa {0}" xml:space="preserve">
+    <value>صفحة {0}</value>
+  </data>
+  <data name="Sayfalama" xml:space="preserve">
+    <value>التنقل بين الصفحات</value>
+  </data>
+  <data name="Seçili sitenin finansal ve operasyonel durumu" xml:space="preserve">
+    <value>الوضع المالي والتشغيلي للمجمع المحدد</value>
+  </data>
+  <data name="Seçim yok" xml:space="preserve">
+    <value>لا يوجد اختيار</value>
+  </data>
+  <data name="Seçin" xml:space="preserve">
+    <value>اختر</value>
+  </data>
+  <data name="Sil" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Sistem" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="Site" xml:space="preserve">
+    <value>المجمع</value>
+  </data>
+  <data name="Site adı" xml:space="preserve">
+    <value>اسم المجمع</value>
+  </data>
+  <data name="Site adını, 1–10 MB sınırını ve kuruş hassasiyetindeki günlük bedeli denetleyin." xml:space="preserve">
+    <value>تحقق من اسم المجمع وحد الرفع من 1 إلى 10 ميغابايت والرسوم اليومية بمنزلتين عشريتين.</value>
+  </data>
+  <data name="Site ayarları" xml:space="preserve">
+    <value>إعدادات المجمع</value>
+  </data>
+  <data name="Site ayarları kaydedildi." xml:space="preserve">
+    <value>تم حفظ إعدادات المجمع.</value>
+  </data>
+  <data name="Site geneli" xml:space="preserve">
+    <value>المجمع بالكامل</value>
+  </data>
+  <data name="Site görünümü" xml:space="preserve">
+    <value>نظرة عامة على المجمع</value>
+  </data>
+  <data name="Site işlem kayıtları" xml:space="preserve">
+    <value>سجلات عمليات المجمع</value>
+  </data>
+  <data name="Site kimliği" xml:space="preserve">
+    <value>معرّف المجمع</value>
+  </data>
+  <data name="Site kodu" xml:space="preserve">
+    <value>رمز المجمع</value>
+  </data>
+  <data name="Site sakin hesapları" xml:space="preserve">
+    <value>حسابات سكان المجمع</value>
+  </data>
+  <data name="Site yöneticisi" xml:space="preserve">
+    <value>مدير المجمع</value>
+  </data>
+  <data name="Site yönetimi" xml:space="preserve">
+    <value>إدارة المجمع</value>
+  </data>
+  <data name="Site yönetimi ve sakin portalı" xml:space="preserve">
+    <value>إدارة المجمع وبوابة السكان</value>
+  </data>
+  <data name="Site yönetimi ödeme kaydıdır. Resmi fatura veya e-Fatura değildir." xml:space="preserve">
+    <value>هذا الإيصال سجل لدفعة لدى إدارة المجمع، وليس فاتورة رسمية أو إلكترونية.</value>
+  </data>
+  <data name="Siteler" xml:space="preserve">
+    <value>المجمعات</value>
+  </data>
+  <data name="Sitenin belge yükleme sınırı aşıldı." xml:space="preserve">
+    <value>تم تجاوز حد رفع الوثائق للمجمع.</value>
+  </data>
+  <data name="Sitenin fotoğraf yükleme sınırı aşıldı." xml:space="preserve">
+    <value>تم تجاوز حد رفع الصور للمجمع.</value>
+  </data>
+  <data name="Son duyurular" xml:space="preserve">
+    <value>آخر الإعلانات</value>
+  </data>
+  <data name="Son ödeme" xml:space="preserve">
+    <value>آخر دفعة</value>
+  </data>
+  <data name="Sona erdi" xml:space="preserve">
+    <value>منتهٍ</value>
+  </data>
+  <data name="Sonraki" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Sözleşme bilgilerini ve tarih aralığını denetleyin." xml:space="preserve">
+    <value>تحقق من بيانات العقد ونطاق التاريخ.</value>
+  </data>
+  <data name="Sözleşme bitişi yaklaşıyor" xml:space="preserve">
+    <value>اقترب انتهاء العقد</value>
+  </data>
+  <data name="Sözleşme değişti. Düzenleme sayfasını yeniden açın." xml:space="preserve">
+    <value>تغيّر العقد. افتح صفحة التعديل مجددًا.</value>
+  </data>
+  <data name="Sözleşme geçmişi" xml:space="preserve">
+    <value>سجل العقد</value>
+  </data>
+  <data name="Sözleşme kaydedildi." xml:space="preserve">
+    <value>تم حفظ العقد.</value>
+  </data>
+  <data name="Sözleşme listesi" xml:space="preserve">
+    <value>قائمة العقود</value>
+  </data>
+  <data name="Sözleşme süresi doldu" xml:space="preserve">
+    <value>انتهت مدة العقد</value>
+  </data>
+  <data name="Sözleşme türü" xml:space="preserve">
+    <value>نوع العقد</value>
+  </data>
+  <data name="Sözleşmeler" xml:space="preserve">
+    <value>العقود</value>
+  </data>
+  <data name="Sözleşmeyi düzenle" xml:space="preserve">
+    <value>تعديل العقد</value>
+  </data>
+  <data name="Süresi doldu" xml:space="preserve">
+    <value>منتهي الصلاحية</value>
+  </data>
+  <data name="Tahakkuk" xml:space="preserve">
+    <value>الاستحقاق</value>
+  </data>
+  <data name="Tahakkuk ayrıntıları" xml:space="preserve">
+    <value>تفاصيل الاستحقاقات</value>
+  </data>
+  <data name="Tahakkuk dönemine göre tahsilat oranı" xml:space="preserve">
+    <value>نسبة التحصيل حسب فترة الاستحقاق</value>
+  </data>
+  <data name="Tahakkuk geçmişi" xml:space="preserve">
+    <value>سجل الاستحقاقات</value>
+  </data>
+  <data name="Tahakkuk kimliği" xml:space="preserve">
+    <value>معرّف الاستحقاق</value>
+  </data>
+  <data name="Tahakkuk oluştur" xml:space="preserve">
+    <value>إنشاء الاستحقاقات</value>
+  </data>
+  <data name="Tahsilat" xml:space="preserve">
+    <value>التحصيل</value>
+  </data>
+  <data name="Tahsilat oranı" xml:space="preserve">
+    <value>نسبة التحصيل</value>
+  </data>
+  <data name="Talep" xml:space="preserve">
+    <value>الطلب</value>
+  </data>
+  <data name="Talep geçmişi" xml:space="preserve">
+    <value>سجل الطلبات</value>
+  </data>
+  <data name="Talep kimliği" xml:space="preserve">
+    <value>معرّف الطلب</value>
+  </data>
+  <data name="Talep oluştur" xml:space="preserve">
+    <value>إنشاء طلب</value>
+  </data>
+  <data name="Talep seçin" xml:space="preserve">
+    <value>اختر طلبًا</value>
+  </data>
+  <data name="Talep {0} fotoğrafları" xml:space="preserve">
+    <value>صور الطلب {0}</value>
+  </data>
+  <data name="Tamamlanan" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Tanım türü" xml:space="preserve">
+    <value>نوع التعريف</value>
+  </data>
+  <data name="Taraf" xml:space="preserve">
+    <value>الطرف</value>
+  </data>
+  <data name="Taraf ve bağımsız bölüm" xml:space="preserve">
+    <value>الطرف والوحدة</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Tarih (UTC+3)" xml:space="preserve">
+    <value>التاريخ (UTC+3)</value>
+  </data>
+  <data name="Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır." xml:space="preserve">
+    <value>للنطاق الزمني أولوية على الشهر والسنة. تعرض الأرصدة والإشغال والطلبات وضعها الحالي. تشمل المصروفات المجمع بأكمله.</value>
+  </data>
+  <data name="Taslak" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="Tema" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="Tema seçimi" xml:space="preserve">
+    <value>اختيار المظهر</value>
+  </data>
+  <data name="Toplam anapara" xml:space="preserve">
+    <value>إجمالي أصل المبلغ</value>
+  </data>
+  <data name="Toplam gecikme bedeli" xml:space="preserve">
+    <value>إجمالي رسوم التأخير</value>
+  </data>
+  <data name="Toplam site" xml:space="preserve">
+    <value>إجمالي المجمعات</value>
+  </data>
+  <data name="Toplam tutar" xml:space="preserve">
+    <value>إجمالي المبلغ</value>
+  </data>
+  <data name="Tutar" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="Tutar (TRY)" xml:space="preserve">
+    <value>المبلغ (TRY)</value>
+  </data>
+  <data name="Tutarı en çok iki ondalık basamakla girin." xml:space="preserve">
+    <value>أدخل المبلغ بمنزلتين عشريتين على الأكثر.</value>
+  </data>
+  <data name="Tüm bloklar" xml:space="preserve">
+    <value>جميع المباني</value>
+  </data>
+  <data name="Tüm talepler" xml:space="preserve">
+    <value>جميع الطلبات</value>
+  </data>
+  <data name="Tüm tarihler" xml:space="preserve">
+    <value>جميع التواريخ</value>
+  </data>
+  <data name="Tümü" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Tür" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Tür kimliği" xml:space="preserve">
+    <value>معرّف النوع</value>
+  </data>
+  <data name="Türkçe" xml:space="preserve">
+    <value>التركية</value>
+  </data>
+  <data name="Uyarı" xml:space="preserve">
+    <value>تنبيه</value>
+  </data>
+  <data name="Uyarılar" xml:space="preserve">
+    <value>التنبيهات</value>
+  </data>
+  <data name="Uyarıları yenile" xml:space="preserve">
+    <value>تحديث التنبيهات</value>
+  </data>
+  <data name="Uygula" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Uzmanlık" xml:space="preserve">
+    <value>التخصص</value>
+  </data>
+  <data name="Uzmanlık alanı" xml:space="preserve">
+    <value>التخصص</value>
+  </data>
+  <data name="Vade" xml:space="preserve">
+    <value>تاريخ الاستحقاق</value>
+  </data>
+  <data name="Vazgeç" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Veri tablosu" xml:space="preserve">
+    <value>جدول البيانات</value>
+  </data>
+  <data name="Veritabanı işlemi tamamlanamadı. Yeniden deneyin." xml:space="preserve">
+    <value>تعذّرت عملية قاعدة البيانات. حاول مجددًا.</value>
+  </data>
+  <data name="Yalnızca geçerli JPG veya PNG dosyaları yüklenebilir." xml:space="preserve">
+    <value>يُسمح برفع ملفات JPG أو PNG الصالحة فقط.</value>
+  </data>
+  <data name="Yalnızca okunmamış" xml:space="preserve">
+    <value>غير المقروء فقط</value>
+  </data>
+  <data name="Yan menüyü daralt veya genişlet" xml:space="preserve">
+    <value>طي القائمة الجانبية أو توسيعها</value>
+  </data>
+  <data name="Yapan" xml:space="preserve">
+    <value>المنفذ</value>
+  </data>
+  <data name="Yeni arıza veya hizmet talebi" xml:space="preserve">
+    <value>طلب صيانة أو خدمة جديد</value>
+  </data>
+  <data name="Yeni bir giriş formu açıp tekrar deneyin." xml:space="preserve">
+    <value>افتح نموذج دخول جديدًا وحاول مجددًا.</value>
+  </data>
+  <data name="Yeni duyuru bulunmuyor." xml:space="preserve">
+    <value>لا توجد إعلانات جديدة.</value>
+  </data>
+  <data name="Yeni hesap" xml:space="preserve">
+    <value>حساب جديد</value>
+  </data>
+  <data name="Yeni kayıt" xml:space="preserve">
+    <value>سجل جديد</value>
+  </data>
+  <data name="Yeni parola" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="Yeni personel" xml:space="preserve">
+    <value>موظف جديد</value>
+  </data>
+  <data name="Yeni sakin hesabı" xml:space="preserve">
+    <value>حساب ساكن جديد</value>
+  </data>
+  <data name="Yeni sözleşme" xml:space="preserve">
+    <value>عقد جديد</value>
+  </data>
+  <data name="Yeni talep oluştur" xml:space="preserve">
+    <value>إنشاء طلب جديد</value>
+  </data>
+  <data name="Yönetim belgesi" xml:space="preserve">
+    <value>وثيقة إدارية</value>
+  </data>
+  <data name="Yöntem" xml:space="preserve">
+    <value>الطريقة</value>
+  </data>
+  <data name="Yükle" xml:space="preserve">
+    <value>رفع</value>
+  </data>
+  <data name="Yükleme" xml:space="preserve">
+    <value>رفع</value>
+  </data>
+  <data name="Yükleme sınırı (MB)" xml:space="preserve">
+    <value>حد الرفع (ميغابايت)</value>
+  </data>
+  <data name="Yüklendi" xml:space="preserve">
+    <value>تاريخ الرفع</value>
+  </data>
+  <data name="Yüklenen belgeler" xml:space="preserve">
+    <value>الوثائق المرفوعة</value>
+  </data>
+  <data name="Yüksek" xml:space="preserve">
+    <value>مرتفعة</value>
+  </data>
+  <data name="Yıl" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="{0} gösteriliyor" xml:space="preserve">
+    <value>المعروض {0}</value>
+  </data>
+  <data name="{0} toplam · {1} gösteriliyor" xml:space="preserve">
+    <value>الإجمالي {0} · المعروض {1}</value>
+  </data>
+  <data name="Çözüm" xml:space="preserve">
+    <value>الحل</value>
+  </data>
+  <data name="Çözüm süresi, mevcut ataması bulunan kapanmış taleplerin ölçülebilen kayıtlarından hesaplanır." xml:space="preserve">
+    <value>تُحسب مدة الحل من سجلات الطلبات المغلقة ذات الإسناد الحالي والقابلة للقياس.</value>
+  </data>
+  <data name="Ödeme dağıtımı" xml:space="preserve">
+    <value>توزيع الدفعات</value>
+  </data>
+  <data name="Ödeme geçmişi" xml:space="preserve">
+    <value>سجل المدفوعات</value>
+  </data>
+  <data name="Ödeme kaydet" xml:space="preserve">
+    <value>تسجيل دفعة</value>
+  </data>
+  <data name="Ödeme kaydetmeden önce bağımsız bölümü seçip güncel borcu görüntüleyin." xml:space="preserve">
+    <value>اختر الوحدة واعرض رصيدها قبل تسجيل الدفعة.</value>
+  </data>
+  <data name="Ödeme makbuzu" xml:space="preserve">
+    <value>إيصال الدفع</value>
+  </data>
+  <data name="Ödeme tarihi" xml:space="preserve">
+    <value>تاريخ الدفع</value>
+  </data>
+  <data name="Ödeme ve borç" xml:space="preserve">
+    <value>المدفوعات والأرصدة</value>
+  </data>
+  <data name="Ödeme öncesi güncel borç" xml:space="preserve">
+    <value>الرصيد المستحق قبل الدفع</value>
+  </data>
+  <data name="Ödemelerim" xml:space="preserve">
+    <value>مدفوعاتي</value>
+  </data>
+  <data name="Ödendi" xml:space="preserve">
+    <value>مدفوع</value>
+  </data>
+  <data name="Ödenmedi" xml:space="preserve">
+    <value>غير مدفوع</value>
+  </data>
+  <data name="Önceki" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Öncelik" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="Özet" xml:space="preserve">
+    <value>الملخص</value>
+  </data>
+  <data name="İkamet bitiş tarihini güncelle" xml:space="preserve">
+    <value>تحديث تاريخ نهاية الإقامة</value>
+  </data>
+  <data name="İkamet geçmişi" xml:space="preserve">
+    <value>سجل الإقامة</value>
+  </data>
+  <data name="İlgili tahakkuklar" xml:space="preserve">
+    <value>الاستحقاقات المرتبطة</value>
+  </data>
+  <data name="İlişki" xml:space="preserve">
+    <value>العلاقة</value>
+  </data>
+  <data name="İlişkiyi ekle" xml:space="preserve">
+    <value>إضافة العلاقة</value>
+  </data>
+  <data name="İnceleme farkı" xml:space="preserve">
+    <value>فرق قيد المراجعة</value>
+  </data>
+  <data name="İndir" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="İndirme isteği" xml:space="preserve">
+    <value>طلب تنزيل</value>
+  </data>
+  <data name="İngilizce" xml:space="preserve">
+    <value>الإنجليزية</value>
+  </data>
+  <data name="İptal" xml:space="preserve">
+    <value>ملغى</value>
+  </data>
+  <data name="İçerik yolu" xml:space="preserve">
+    <value>مسار التنقل</value>
+  </data>
+  <data name="İçeriğe geç" xml:space="preserve">
+    <value>انتقل إلى المحتوى</value>
+  </data>
+  <data name="İşlem" xml:space="preserve">
+    <value>الإجراء</value>
+  </data>
+  <data name="İşlem geçmişi" xml:space="preserve">
+    <value>سجل العمليات</value>
+  </data>
+  <data name="İşlem geçmişi sayfaları" xml:space="preserve">
+    <value>صفحات سجل العمليات</value>
+  </data>
+  <data name="İşlem kaydedildi." xml:space="preserve">
+    <value>تم حفظ التغييرات.</value>
+  </data>
+  <data name="İşlem tamamlanamadı" xml:space="preserve">
+    <value>تعذّر إكمال العملية</value>
+  </data>
+  <data name="İşlemde" xml:space="preserve">
+    <value>قيد التنفيذ</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="İşleniyor…" xml:space="preserve">
+    <value>جارٍ التنفيذ…</value>
+  </data>
+</root>

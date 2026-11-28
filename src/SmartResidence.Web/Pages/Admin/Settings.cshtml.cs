@@ -31,8 +31,8 @@ public sealed class SettingsModel(SqlGateway database) : PageModel
     public async Task<IActionResult> OnPostAsync(CancellationToken token)
     {
         if (SiteId < 1) return BadRequest();
-        SiteName = SiteName.Trim();
-        var parsed = decimal.TryParse(DailyFee.Trim(), NumberStyles.AllowDecimalPoint, Turkish, out var fee);
+        SiteName = SiteName?.Trim() ?? "";
+        var parsed = decimal.TryParse(DailyFee?.Trim(), NumberStyles.AllowDecimalPoint, Turkish, out var fee);
         if (!parsed || fee != decimal.Round(fee, 2) || fee > 99_999_999_999_999_999.99m
             || SiteName.Length is < 1 or > 160 || UploadMb is < 1 or > 10)
             ModelState.AddModelError("", "Site adını, 1–10 MB sınırını ve kuruş hassasiyetindeki günlük bedeli denetleyin.");

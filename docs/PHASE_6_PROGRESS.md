@@ -65,3 +65,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## İşlem geçmişi
 
 Önceki doğrulanan push 454cf87. Mevcut AuditLogs üzerinde salt okunur sayfalı ekran ve güvenli özet filtresi eklendi. Gider yazımı akademik SQL prosedürüne bağlı kaldı ve aynı transaction içinde denetim kaydı üretti. SQL geçişi ayrı kopyada, rolün doğrudan yazım reddi katalogda ve filtreler Edge'de doğrulandı. Sıradaki modül Türkçe, İngilizce ve Arapça yerelleştirmedir.
+
+## Yerelleştirme
+
+Önceki doğrulanan push 64189bf. ASP.NET Core kültür çerezi, üç resource dosyası, ana görünüm ve ticari sayfa metinleri ile mantıksal RTL yerleşimi eklendi. SQL migration yok. Edge üç dil, giriş ve pano başlıkları, grafik, ticari ekranlar, koyu tema, sağ menü, 390 piksel ve Türkçeye dönüşü doğruladı. Eski SQL metinleri ve kullanıcı içeriği korunur. Sıradaki modül yerel belge ve SQL yedekleri.

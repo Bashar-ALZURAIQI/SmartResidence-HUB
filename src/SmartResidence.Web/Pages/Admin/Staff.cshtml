@@ -2,38 +2,38 @@
 @model SmartResidence.Web.Pages.Admin.StaffModel
 @using SmartResidence.Web.Models
 @{
-    ViewData["Title"] = "Personel";
+    ViewData["Title"] = L["Personel"].Value;
     ViewData["ActiveSiteId"] = Model.SiteId;
     ViewData["AuthorizedSites"] = Model.Sites;
 }
-<div class="page-heading"><h1>Personel</h1></div>
-@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<div class="page-heading"><h1>@L["Personel"]</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@L[Model.Notice]</div> }
 @if (!ViewData.ModelState.IsValid)
 {
-    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <partial name="_Validation" />
 }
 <form method="get" class="panel filters">
-    <div><label for="staff-site">Site</label>
+    <div><label for="staff-site">@L["Site"]</label>
     <select id="staff-site" name="siteId">
         @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
         {
             <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
         }
     </select></div>
-    <button class="quiet" type="submit">Göster</button>
+    <button class="quiet" type="submit">@L["Göster"]</button>
 </form>
 <section class="panel entry">
-    <h2>@(Model.Id is null ? "Yeni personel" : "Personeli düzenle")</h2>
+    <h2>@L[Model.Id is null ? "Yeni personel" : "Personeli düzenle"]</h2>
     <form method="post" asp-route-siteId="@Model.SiteId" asp-route-id="@Model.Id">
         <div class="field-grid">
-            <div><label asp-for="FullName">Adı soyadı</label><input asp-for="FullName" maxlength="160" required /></div>
-            <div><label asp-for="Specialization">Uzmanlık alanı</label><input asp-for="Specialization" maxlength="120" /></div>
-            <div><label asp-for="Active">Durum</label>
-                <select asp-for="Active"><option value="true">Etkin</option><option value="false">Pasif</option></select>
+            <div><label asp-for="FullName">@L["Adı soyadı"]</label><input asp-for="FullName" maxlength="160" required /></div>
+            <div><label asp-for="Specialization">@L["Uzmanlık alanı"]</label><input asp-for="Specialization" maxlength="120" /></div>
+            <div><label asp-for="Active">@L["Durum"]</label>
+                <select asp-for="Active"><option value="true">@L["Etkin"]</option><option value="false">@L["Pasif"]</option></select>
             </div>
         </div>
-        <button type="submit" class="primary">Kaydet</button>
-        @if (Model.Id is not null) { <a class="quiet" asp-route-siteId="@Model.SiteId">Yeni personel</a> }
+        <button type="submit" class="primary">@L["Kaydet"]</button>
+        @if (Model.Id is not null) { <a class="quiet" asp-route-siteId="@Model.SiteId">@L["Yeni personel"]</a> }
     </form>
 </section>
 @if (Model.Id is not null)
@@ -41,23 +41,23 @@
     <partial name="_DataTable" model='new TableView(Model.Tasks,"Atanmış bakım talepleri")' />
 }
 <section class="panel table-panel">
-    <h2>Personel ve iş yükü</h2>
-    @if (Model.People.Rows.Count == 0) { <div class="empty">Gösterilecek personel yok.</div> }
+    <h2>@L["Personel ve iş yükü"]</h2>
+    @if (Model.People.Rows.Count == 0) { <div class="empty">@L["Gösterilecek personel yok."]</div> }
     else
     {
-        <p>Çözüm süresi, mevcut ataması bulunan kapanmış taleplerin ölçülebilen kayıtlarından hesaplanır.</p>
+        <p>@L["Çözüm süresi, mevcut ataması bulunan kapanmış taleplerin ölçülebilen kayıtlarından hesaplanır."]</p>
         <div class="table-scroll" tabindex="0">
         <table>
-            <thead><tr><th scope="col">Personel</th><th scope="col">Uzmanlık</th><th scope="col">Durum</th>
-                <th scope="col">Açık</th><th scope="col">Geciken</th><th scope="col">Tamamlanan</th>
-                <th scope="col">Ortalama süre (dk.)</th><th scope="col">İşlem</th></tr></thead>
+            <thead><tr><th scope="col">@L["Personel"]</th><th scope="col">@L["Uzmanlık"]</th><th scope="col">@L["Durum"]</th>
+                <th scope="col">@L["Açık"]</th><th scope="col">@L["Geciken"]</th><th scope="col">@L["Tamamlanan"]</th>
+                <th scope="col">@L["Ortalama süre (dk.)"]</th><th scope="col">@L["İşlem"]</th></tr></thead>
             <tbody>
             @foreach (var row in Model.People.Rows)
             {
-                <tr><td>@row[1]</td><td>@TableView.Display(row[2])</td><td>@(row[3] is true ? "Etkin" : "Pasif")</td>
+                <tr><td>@row[1]</td><td>@TableView.Display(row[2])</td><td>@L[row[3] is true ? "Etkin" : "Pasif"]</td>
                     <td>@row[4]</td><td>@row[5]</td><td>@row[6]</td>
-                    <td>@(row[8] is decimal average ? $"{average:N1} ({row[7]} ölçüm)" : "Kayıt yok")</td>
-                    <td><a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">Düzenle ve görevleri göster</a></td>
+                    <td>@(row[8] is decimal average ? $"{average:N1} ({row[7]} ölçüm)" : L["Kayıt yok"].Value)</td>
+                    <td><a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">@L["Düzenle ve görevleri göster"]</a></td>
                 </tr>
             }
             </tbody>

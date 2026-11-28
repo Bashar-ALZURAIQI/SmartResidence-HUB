@@ -1,7 +1,7 @@
 "use strict";
 
 // Sıralama yalnızca sunucunun gönderdiği mevcut sayfada çalışır.
-const collator = new Intl.Collator("tr-TR", { numeric: true, sensitivity: "base" });
+const collator = new Intl.Collator(document.documentElement.lang || "tr-TR", { numeric: true, sensitivity: "base" });
 for (const table of document.querySelectorAll("table[data-sortable]")) {
     const body = table.tBodies[0];
     for (const button of table.querySelectorAll("[data-sort-column]")) {

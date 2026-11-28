@@ -1,7 +1,7 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
 param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
     [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications,
-    [switch]$ManageUsers,[switch]$Settings,[switch]$Audit)
+    [switch]$ManageUsers,[switch]$Settings,[switch]$Audit,[switch]$Localization)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -316,6 +316,7 @@ ELSE SELECT 0;
             $env:SR_TEST_DOCUMENTS=if($Documents){'1'}else{'0'}
             $env:SR_TEST_CONTRACTS=if($Contracts){'1'}else{'0'}
             $env:SR_TEST_SETTINGS=if($Settings){'1'}else{'0'}
+            $env:SR_TEST_LOCALIZATION=if($Localization){'1'}else{'0'}
             if($Audit){
                 $env:SR_TEST_AUDIT_MARKER='Phase6Audit-'+[guid]::NewGuid().ToString('N')
                 $null=SqlValue "WITH n AS(SELECT TOP(25) ROW_NUMBER() OVER(ORDER BY UnitId) AS RowNo FROM dbo.Units) INSERT dbo.AuditLogs(SiteId,EntityType,EntityId,ActionCode,Description) SELECT $env:SR_TEST_SITE,'Expense',950000+RowNo,'Insert',N'$env:SR_TEST_AUDIT_MARKER' FROM n;"
@@ -363,7 +364,7 @@ finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}
     foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword',
         'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST','SR_TEST_STAFF_REQUEST',
-        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN','SR_TEST_SETTINGS','SR_TEST_AUDIT_MARKER')){
+        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN','SR_TEST_SETTINGS','SR_TEST_AUDIT_MARKER','SR_TEST_LOCALIZATION')){
         [Environment]::SetEnvironmentVariable($key,$null,'Process')
     }
     if(Test-Path ($log+'.err')){Get-Content ($log+'.err') -Tail 18}

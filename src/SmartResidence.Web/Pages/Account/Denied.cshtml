@@ -1,5 +1,5 @@
 @page
-@{ ViewData["Title"] = "Erişim reddedildi"; Response.StatusCode = 403; }
-<h1>Erişim reddedildi</h1>
-<p>Bu sayfayı görüntülemek için gerekli yetkiniz yok.</p>
-<a asp-page="/Index">Ana sayfaya dön</a>
+@{ ViewData["Title"] = L["Erişim reddedildi"].Value; Response.StatusCode = 403; }
+<h1>@L["Erişim reddedildi"]</h1>
+<p>@L["Bu sayfayı görüntülemek için gerekli yetkiniz yok."]</p>
+<a asp-page="/Index">@L["Ana sayfaya dön"]</a>

@@ -70,19 +70,19 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
              or nameof(PeriodMonth) or nameof(PeriodYear) or nameof(RecordId) or nameof(PageNo) or nameof(Search) or nameof(FromDate) or nameof(ToDate) or nameof(Report))))
         {
             logger.LogWarning("Filtre doğrulama alanları: {Fields}", string.Join(", ", ModelState.Where(entry => entry.Value?.Errors.Count > 0).Select(entry => entry.Key)));
-            return BadRequest("Filtre bilgileri geçersiz.");
+            return BadRequest(UiText.Message(HttpContext, "Filtre bilgileri geçersiz."));
         }
         try
         {
             if (Section == "reports" && !ReportTitles.ContainsKey(Report))
-                return BadRequest("Rapor türü geçersiz.");
+                return BadRequest(UiText.Message(HttpContext, "Rapor türü geçersiz."));
             await LoadAsync(token);
             if (download is not null)
             {
                 if (!ActiveSite) return Forbid();
                 var rowLimit = download == "pdf" ? 10_000 : 1_048_570;
                 if (Tables[0].Rows.Count > rowLimit)
-                    return BadRequest("Dışa aktarma satır sınırı aşıldı. Rapor kapsamını daraltın.");
+                    return BadRequest(UiText.Message(HttpContext, "Dışa aktarma satır sınırı aşıldı. Rapor kapsamını daraltın."));
                 var site = (string)Sites.Rows.Single(row => (int)row[0]! == SiteId)[1]!;
                 var filters = new List<string>();
                 if (!Report.Equals("Expenses", StringComparison.OrdinalIgnoreCase))
@@ -125,7 +125,7 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
         if (!WorkspaceFields.Sections.ContainsKey(Section)) return NotFound();
         try
         {
-            if (!ModelState.IsValid) return BadRequest("Form bilgileri geçersiz.");
+            if (!ModelState.IsValid) return BadRequest(UiText.Message(HttpContext, "Form bilgileri geçersiz."));
             await LoadAsync(token);
             if (!ActiveSite && Section != "sites") return Forbid();
 

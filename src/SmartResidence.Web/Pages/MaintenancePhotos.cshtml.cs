@@ -41,7 +41,7 @@ public sealed class MaintenancePhotosModel(SqlGateway database, ProtectedDocumen
 
     public async Task<IActionResult> OnPostAsync(int id, CancellationToken token)
     {
-        if (!ModelState.IsValid || id < 1 || ImageUpload is null) return BadRequest("Fotoğraf seçilmelidir.");
+        if (!ModelState.IsValid || id < 1 || ImageUpload is null) return BadRequest(UiText.Message(HttpContext, "Fotoğraf seçilmelidir."));
         StoredDocument? stored = null;
         try
         {

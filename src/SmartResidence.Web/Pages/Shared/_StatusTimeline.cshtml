@@ -1,10 +1,10 @@
 @model SmartResidence.Web.Data.SqlResult
 @using SmartResidence.Web.Models
 <section class="panel">
-    <h2>Durum geçmişi</h2>
+    <h2>@L["Durum geçmişi"]</h2>
     @if (Model.Rows.Count == 0)
     {
-        <p class="empty">Bu talepte henüz durum değişikliği bulunmuyor.</p>
+        <p class="empty">@L["Bu talepte henüz durum değişikliği bulunmuyor."]</p>
     }
     else
     {

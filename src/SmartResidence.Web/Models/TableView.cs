@@ -8,6 +8,11 @@ public sealed record TableView(SqlResult Data, string? Title = null, string? Sec
     int SiteId = 0, int? UnitId = null, int PageNo = 1, bool Edit = false, bool Delete = false, bool Details = false,
     IReadOnlySet<int>? ReceiptIds = null)
 {
+    public static string Present(object? value, string column = "") =>
+        value is DateTime date && CultureInfo.CurrentCulture.Name != "tr-TR"
+            ? date.ToString(date.TimeOfDay == TimeSpan.Zero ? "d" : "g", CultureInfo.CurrentCulture)
+            : Display(value, column);
+
     public static string Display(object? value, string column = "") => value switch
     {
         null => "—",

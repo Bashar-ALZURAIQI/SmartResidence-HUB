@@ -51,10 +51,10 @@ public sealed class DocumentsModel(SqlGateway database, ProtectedDocuments files
     public async Task<IActionResult> OnPostAsync(CancellationToken token)
     {
         if (!ModelState.IsValid || SiteId < 1 || UnitId is <= 0 || !Types.ContainsKey(Type) || FileUpload is null)
-            return BadRequest("Belge bilgileri geçersiz.");
+            return BadRequest(UiText.Message(HttpContext, "Belge bilgileri geçersiz."));
         var name = Path.GetFileName(FileUpload.FileName);
         if (name.Length is < 5 or > 160 || name.Any(char.IsControl) || name != FileUpload.FileName)
-            return BadRequest("Geçersiz dosya adı.");
+            return BadRequest(UiText.Message(HttpContext, "Geçersiz dosya adı."));
 
         StoredDocument? stored = null;
         try

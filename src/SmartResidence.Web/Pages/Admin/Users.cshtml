@@ -1,59 +1,59 @@
 @page
 @model SmartResidence.Web.Pages.Admin.UsersModel
 @{
-    ViewData["Title"] = "Sakin hesapları";
+    ViewData["Title"] = L["Sakin hesapları"].Value;
     ViewData["ActiveSiteId"] = Model.SiteId;
     ViewData["AuthorizedSites"] = Model.Sites;
 }
-<div class="page-heading"><h1>Sakin hesapları</h1></div>
-@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<div class="page-heading"><h1>@L["Sakin hesapları"]</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@L[Model.Notice]</div> }
 @if (!ViewData.ModelState.IsValid)
 {
-    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <partial name="_Validation" />
 }
 <form method="get" class="panel filters">
-    <div><label for="user-site">Site</label>
+    <div><label for="user-site">@L["Site"]</label>
     <select id="user-site" name="siteId">
         @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
         {
             <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
         }
     </select></div>
-    <button class="quiet" type="submit">Göster</button>
+    <button class="quiet" type="submit">@L["Göster"]</button>
 </form>
 <section class="panel entry">
-    <h2>@(Model.Id is null ? "Yeni sakin hesabı" : "Sakin hesabını düzenle")</h2>
+    <h2>@L[Model.Id is null ? "Yeni sakin hesabı" : "Sakin hesabını düzenle"]</h2>
     <form method="post" asp-route-siteId="@Model.SiteId" asp-route-id="@Model.Id">
         <div class="field-grid">
-            <div><label asp-for="Username">Kullanıcı adı</label><input asp-for="Username" maxlength="100" autocomplete="off" required /></div>
-            <div><label asp-for="ResidentId">Sakin</label>
+            <div><label asp-for="Username">@L["Kullanıcı adı"]</label><input asp-for="Username" maxlength="100" autocomplete="off" required /></div>
+            <div><label asp-for="ResidentId">@L["Sakin"]</label>
                 <select asp-for="ResidentId" required>
-                    <option value="">Seçin</option>
+                    <option value="">@L["Seçin"]</option>
                     @foreach (var resident in Model.Residents.Rows) { <option value="@resident[0]">@resident[1]</option> }
                 </select></div>
-            <div><label asp-for="Active">Durum</label>
-                <select asp-for="Active"><option value="true">Etkin</option><option value="false">Pasif</option></select></div>
-            <div><label for="NewPassword">Yeni parola</label><input id="NewPassword" name="NewPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" required="@(Model.Id is null)" /></div>
-            <div><label for="RepeatPassword">Parola tekrarı</label><input id="RepeatPassword" name="RepeatPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" required="@(Model.Id is null)" /></div>
+            <div><label asp-for="Active">@L["Durum"]</label>
+                <select asp-for="Active"><option value="true">@L["Etkin"]</option><option value="false">@L["Pasif"]</option></select></div>
+            <div><label for="NewPassword">@L["Yeni parola"]</label><input id="NewPassword" name="NewPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" required="@(Model.Id is null)" /></div>
+            <div><label for="RepeatPassword">@L["Parola tekrarı"]</label><input id="RepeatPassword" name="RepeatPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" required="@(Model.Id is null)" /></div>
         </div>
-        <p>Bu ekran yalnızca seçilen siteye bağlı sakin rolü tanımlar. Güncellemede parolayı korumak için parola alanlarını boş bırakın.</p>
-        <button class="primary" type="submit">Kaydet</button>
-        @if (Model.Id is not null) { <a class="quiet" asp-route-siteId="@Model.SiteId">Yeni hesap</a> }
+        <p>@L["Bu ekran yalnızca seçilen siteye bağlı sakin rolü tanımlar. Güncellemede parolayı korumak için parola alanlarını boş bırakın."]</p>
+        <button class="primary" type="submit">@L["Kaydet"]</button>
+        @if (Model.Id is not null) { <a class="quiet" asp-route-siteId="@Model.SiteId">@L["Yeni hesap"]</a> }
     </form>
 </section>
 <section class="panel table-panel">
-    <h2>Site sakin hesapları</h2>
-    @if (Model.Accounts.Rows.Count == 0) { <div class="empty">Gösterilecek hesap yok.</div> }
+    <h2>@L["Site sakin hesapları"]</h2>
+    @if (Model.Accounts.Rows.Count == 0) { <div class="empty">@L["Gösterilecek hesap yok."]</div> }
     else
     {
         <div class="table-scroll" tabindex="0">
         <table>
-            <thead><tr><th scope="col">Kullanıcı adı</th><th scope="col">Sakin</th><th scope="col">Durum</th><th scope="col">İşlem</th></tr></thead>
+            <thead><tr><th scope="col">@L["Kullanıcı adı"]</th><th scope="col">@L["Sakin"]</th><th scope="col">@L["Durum"]</th><th scope="col">@L["İşlem"]</th></tr></thead>
             <tbody>
                 @foreach (var row in Model.Accounts.Rows)
                 {
-                    <tr><td>@row[1]</td><td>@row[3]</td><td>@(row[4] is true ? "Etkin" : "Pasif")</td>
-                        <td><a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">Düzenle</a></td></tr>
+                    <tr><td>@row[1]</td><td>@row[3]</td><td>@L[row[4] is true ? "Etkin" : "Pasif"]</td>
+                        <td><a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">@L["Düzenle"]</a></td></tr>
                 }
             </tbody>
         </table>

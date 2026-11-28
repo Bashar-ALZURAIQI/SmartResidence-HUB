@@ -15,36 +15,36 @@
     var reportOptions = SmartResidence.Web.Pages.Admin.WorkspaceModel.ReportTitles;
 }
 <div class="page-heading">
-    <div><h1>@Model.Title</h1>
-    @if (Model.Section == "dashboard") { <p>Seçili sitenin finansal ve operasyonel durumu</p> }</div>
+    <div><h1>@L[Model.Title]</h1>
+    @if (Model.Section == "dashboard") { <p>@L["Seçili sitenin finansal ve operasyonel durumu"]</p> }</div>
     @if (Model.Section == "dashboard" && Model.ActiveSite)
     {
-        <form method="post" asp-route-siteId="@Model.SiteId"><input type="hidden" name="Operation" value="refresh" /><button type="submit" class="quiet">Uyarıları yenile</button></form>
+        <form method="post" asp-route-siteId="@Model.SiteId"><input type="hidden" name="Operation" value="refresh" /><button type="submit" class="quiet">@L["Uyarıları yenile"]</button></form>
     }
 </div>
-@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+@if (Model.Notice is not null) { <div class="notice" role="status">@L[Model.Notice]</div> }
 @if (!ViewData.ModelState.IsValid)
 {
-    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <partial name="_Validation" />
 }
 @if (definitions)
 {
-    <nav class="tabs" aria-label="Tanım türü">
+    <nav class="tabs" aria-label="@L["Tanım türü"]">
     @foreach (var item in WorkspaceFields.Sections.Where(item => item.Value.Action == "definition"))
     {
-        <a asp-route-section="@item.Key" asp-route-siteId="@Model.SiteId" aria-current="@(item.Key == Model.Section ? "page" : null)">@item.Value.Title</a>
+        <a asp-route-section="@item.Key" asp-route-siteId="@Model.SiteId" aria-current="@(item.Key == Model.Section ? "page" : null)">@L[item.Value.Title]</a>
     }
     </nav>
 }
 @if (Model.Section is "dues" or "expenses")
 {
-    <nav class="tabs" aria-label="Finans işlemleri">
-        <a asp-route-section="dues" asp-route-siteId="@Model.SiteId" aria-current="@(Model.Section == "dues" ? "page" : null)">Aidat tahakkuku</a>
-        <a asp-route-section="expenses" asp-route-siteId="@Model.SiteId" aria-current="@(Model.Section == "expenses" ? "page" : null)">Gider yönetimi</a>
+    <nav class="tabs" aria-label="@L["Finans işlemleri"]">
+        <a asp-route-section="dues" asp-route-siteId="@Model.SiteId" aria-current="@(Model.Section == "dues" ? "page" : null)">@L["Aidat tahakkuku"]</a>
+        <a asp-route-section="expenses" asp-route-siteId="@Model.SiteId" aria-current="@(Model.Section == "expenses" ? "page" : null)">@L["Gider yönetimi"]</a>
     </nav>
 }
 <form class="panel filters" method="get">
-    <div><label for="site">Site</label>
+    <div><label for="site">@L["Site"]</label>
     <select id="site" name="siteId">
         @foreach (var site in Model.Sites.Rows)
         {
@@ -53,61 +53,61 @@
     </select></div>
     @if (pageable && Model.Section is not ("expenses" or "dues" or "payments"))
     {
-        <div><label for="search">Ara</label><input id="search" name="search" value="@Model.Search" maxlength="100" /></div>
+        <div><label for="search">@L["Ara"]</label><input id="search" name="search" value="@Model.Search" maxlength="100" /></div>
     }
     @if (Model.Section == "reports")
     {
-        <div><label for="report">Rapor</label><select id="report" name="report">
-        @foreach (var item in reportOptions) { <option value="@item.Key" selected="@(item.Key.Equals(Model.Report, StringComparison.OrdinalIgnoreCase))">@item.Value</option> }
+        <div><label for="report">@L["Rapor"]</label><select id="report" name="report">
+        @foreach (var item in reportOptions) { <option value="@item.Key" selected="@(item.Key.Equals(Model.Report, StringComparison.OrdinalIgnoreCase))">@L[item.Value]</option> }
         </select></div>
         @if (Model.Report != "Expenses" && Model.Options.TryGetValue("blocks", out var blockOptions))
         {
-            <div><label for="block">Blok</label><select id="block" name="blockId"><option value="">Tümü</option>
+            <div><label for="block">@L["Blok"]</label><select id="block" name="blockId"><option value="">@L["Tümü"]</option>
             @foreach (var row in blockOptions.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.BlockId))">@row[1]</option> }
             </select></div>
         }
     }
     @if (unitFilter && !(Model.Section == "reports" && Model.Report == "Expenses") && Model.Options.TryGetValue("units", out var units))
     {
-        <div><label for="unit">Bağımsız bölüm</label><select id="unit" name="unitId"><option value="">Tümü</option>
+        <div><label for="unit">@L["Bağımsız bölüm"]</label><select id="unit" name="unitId"><option value="">@L["Tümü"]</option>
         @foreach (var row in units.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.UnitId))">@row[1]</option> }
         </select></div>
     }
     @if (typeFilter && Model.Options.TryGetValue(Model.Section == "expenses" ? "expenseTypes" : "unitTypes", out var types))
     {
-        <div><label for="type">Tür</label><select id="type" name="typeId"><option value="">Tümü</option>
+        <div><label for="type">@L["Tür"]</label><select id="type" name="typeId"><option value="">@L["Tümü"]</option>
         @foreach (var row in types.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.TypeId))">@row[1]</option> }
         </select></div>
     }
     @if (Model.Section == "dashboard" && Model.Options.TryGetValue("blocks", out var dashboardBlocks))
     {
-        <div><label for="dash-block">Blok</label><select id="dash-block" name="blockId">
-            <option value="">Tüm bloklar</option>
+        <div><label for="dash-block">@L["Blok"]</label><select id="dash-block" name="blockId">
+            <option value="">@L["Tüm bloklar"]</option>
             @foreach (var row in dashboardBlocks.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.BlockId))">@row[1]</option> }
         </select></div>
-        <div><label for="dash-month">Ay</label><input id="dash-month" name="periodMonth" type="month" value="@Model.PeriodMonth" /></div>
-        <div><label for="dash-year">Yıl</label><input id="dash-year" name="periodYear" type="number" min="1900" max="9999" value="@Model.PeriodYear" /></div>
+        <div><label for="dash-month">@L["Ay"]</label><input id="dash-month" name="periodMonth" type="month" value="@Model.PeriodMonth" /></div>
+        <div><label for="dash-year">@L["Yıl"]</label><input id="dash-year" name="periodYear" type="number" min="1900" max="9999" value="@Model.PeriodYear" /></div>
     }
     @if (filterDates && !(Model.Section == "reports" && Model.Report == "Debt"))
     {
-        <div><label for="from">Başlangıç</label><input id="from" name="fromDate" type="date" value="@Model.FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
-        <div><label for="to">Bitiş</label><input id="to" name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
+        <div><label for="from">@L["Başlangıç"]</label><input id="from" name="fromDate" type="date" value="@Model.FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
+        <div><label for="to">@L["Bitiş"]</label><input id="to" name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
     }
-    <button type="submit" class="quiet">Uygula</button>
+    <button type="submit" class="quiet">@L["Uygula"]</button>
     @if (Model.Section == "reports" && Model.ActiveSite)
     {
-        <button type="submit" class="quiet" name="download" value="xlsx">Excel indir</button>
-        <button type="submit" class="quiet" name="download" value="pdf">PDF indir</button>
+        <button type="submit" class="quiet" name="download" value="xlsx">@L["Excel indir"]</button>
+        <button type="submit" class="quiet" name="download" value="pdf">@L["PDF indir"]</button>
     }
     @if (Model.Section == "dashboard")
     {
-        <small class="filter-help">Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır.</small>
+        <small class="filter-help">@L["Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır."]</small>
     }
 </form>
 
 @if (!Model.ActiveSite && Model.Section != "sites")
 {
-    <section class="panel empty">Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz.</section>
+    <section class="panel empty">@L["Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz."]</section>
 }
 else if (Model.Section == "dashboard" && Model.Tables.Count >= 10)
 {
@@ -117,7 +117,7 @@ else
 {
     @if (Model.Section == "payments" && Model.UnitId is null)
     {
-        <p class="panel">Ödeme kaydetmeden önce bağımsız bölümü seçip güncel borcu görüntüleyin.</p>
+        <p class="panel">@L["Ödeme kaydetmeden önce bağımsız bölümü seçip güncel borcu görüntüleyin."]</p>
     }
     @if (Model.Section == "payments" && Model.UnitId is not null && Model.Tables.Count > 4)
     {
@@ -136,10 +136,10 @@ else
                 }
                 @if (Model.Section == "payments") { <input type="hidden" name="Input[unit]" value="@Model.UnitId" /> }
                 <partial name="_Fields" model='new FormView(Model.Fields.Where(field => Model.Section != "payments" || field.Key != "unit").ToArray(), Model.Options, Model.DefaultValue, "main")' />
-                <button class="primary" type="submit">@(Model.Section == "dues" ? "Tahakkuk oluştur" : "Kaydet")</button>
+                <button class="primary" type="submit">@L[Model.Section == "dues" ? "Tahakkuk oluştur" : "Kaydet"]</button>
                 @if (Model.Editing is not null)
                 {
-                    <a class="quiet" asp-route-section="@Model.Section" asp-route-siteId="@Model.SiteId">Vazgeç</a>
+                    <a class="quiet" asp-route-section="@Model.Section" asp-route-siteId="@Model.SiteId">@L["Vazgeç"]</a>
                 }
             </form>
         </section>
@@ -147,11 +147,11 @@ else
     @if (Model.Section == "residents")
     {
         <details class="panel entry">
-            <summary>Mevcut sakini bir bölüme bağla</summary>
+            <summary>@L["Mevcut sakini bir bölüme bağla"]</summary>
             <form method="post" asp-route-siteId="@Model.SiteId">
                 <input type="hidden" name="Operation" value="relation" />
                 <partial name="_Fields" model='new FormView(WorkspaceFields.Relation(), Model.Options, Model.DefaultValue, "relation")' />
-                <button class="primary" type="submit">İlişkiyi ekle</button>
+                <button class="primary" type="submit">@L["İlişkiyi ekle"]</button>
             </form>
         </details>
     }
@@ -171,7 +171,7 @@ else
         if (Model.Section == "maintenance" && index > 0 && Model.RecordId is null) { continue; }
         if (Model.Section == "maintenance" && index == 1)
         {
-            <a class="quiet" asp-page="/MaintenancePhotos" asp-route-id="@Model.RecordId">Fotoğraflar</a>
+            <a class="quiet" asp-page="/MaintenancePhotos" asp-route-id="@Model.RecordId">@L["Fotoğraflar"]</a>
             <partial name="_StatusTimeline" model="Model.Tables[index]" />
             continue;
         }
@@ -180,33 +180,33 @@ else
         <partial name="_DataTable" model='new TableView(Model.Tables[index], headings.ElementAtOrDefault(index), Model.Section, Model.SiteId, Model.UnitId, Model.PageNo, edit, definitions && index == 0, details)' />
         @if (Model.Section == "residents" && index == 1 && Model.Tables[index].Rows.Count > 0)
         {
-            <details class="panel entry"><summary>İkamet bitiş tarihini güncelle</summary>
+            <details class="panel entry"><summary>@L["İkamet bitiş tarihini güncelle"]</summary>
             <form method="post" asp-route-siteId="@Model.SiteId">
                 <input type="hidden" name="Operation" value="relation" />
                 <div class="field-grid">
-                    <div><label for="relation-id">İlişki</label><select id="relation-id" name="ItemId" required>
-                        <option value="">Seçin</option>
+                    <div><label for="relation-id">@L["İlişki"]</label><select id="relation-id" name="ItemId" required>
+                        <option value="">@L["Seçin"]</option>
                         @foreach (var row in Model.Tables[index].Rows) { <option value="@row[0]">@row[1] · @row[2] · @TableView.Display(row[4])</option> }
                     </select></div>
-                    <div><label for="relation-end">Bitiş tarihi</label><input id="relation-end" type="date" name="Input[end]" /></div>
+                    <div><label for="relation-end">@L["Bitiş tarihi"]</label><input id="relation-end" type="date" name="Input[end]" /></div>
                 </div>
-                <button class="primary" type="submit">Güncelle</button>
+                <button class="primary" type="submit">@L["Güncelle"]</button>
             </form></details>
         }
     }
     @if (pageable && (Model.PageNo > 1 || Model.HasNext))
     {
-        <nav class="pagination" aria-label="Sayfalama">
+        <nav class="pagination" aria-label="@L["Sayfalama"]">
             @if (Model.PageNo > 1)
             {
                 <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-unitId="@Model.UnitId"
-                   asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a>
+                   asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo - 1)">@L["Önceki"]</a>
             }
-            <span>Sayfa @Model.PageNo</span>
+            <span>@L["Sayfa {0}", Model.PageNo]</span>
             @if (Model.HasNext)
             {
                 <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-unitId="@Model.UnitId"
-                   asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a>
+                   asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo + 1)">@L["Sonraki"]</a>
             }
         </nav>
     }

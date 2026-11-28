@@ -1,0 +1,1260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="14–128 karakterlik eşleşen parolalar girin." xml:space="preserve">
+    <value>14–128 karakterlik eşleşen parolalar girin.</value>
+  </data>
+  <data name="Acil" xml:space="preserve">
+    <value>Acil</value>
+  </data>
+  <data name="Ad" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Adı soyadı" xml:space="preserve">
+    <value>Adı soyadı</value>
+  </data>
+  <data name="Aidat tahakkuku" xml:space="preserve">
+    <value>Aidat tahakkuku</value>
+  </data>
+  <data name="Aidat tarifeleri" xml:space="preserve">
+    <value>Aidat tarifeleri</value>
+  </data>
+  <data name="Aidat yönetimi" xml:space="preserve">
+    <value>Aidat yönetimi</value>
+  </data>
+  <data name="Aidatlarım" xml:space="preserve">
+    <value>Aidatlarım</value>
+  </data>
+  <data name="Aktif uyarı" xml:space="preserve">
+    <value>Aktif uyarı</value>
+  </data>
+  <data name="Ana menü" xml:space="preserve">
+    <value>Ana menü</value>
+  </data>
+  <data name="Ana sayfa" xml:space="preserve">
+    <value>Ana sayfa</value>
+  </data>
+  <data name="Ana sayfaya dön" xml:space="preserve">
+    <value>Ana sayfaya dön</value>
+  </data>
+  <data name="Analiz" xml:space="preserve">
+    <value>Analiz</value>
+  </data>
+  <data name="Anapara" xml:space="preserve">
+    <value>Anapara</value>
+  </data>
+  <data name="Ara" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Arapça" xml:space="preserve">
+    <value>Arapça</value>
+  </data>
+  <data name="Arıza durumları" xml:space="preserve">
+    <value>Arıza durumları</value>
+  </data>
+  <data name="Arıza fotoğrafları" xml:space="preserve">
+    <value>Arıza fotoğrafları</value>
+  </data>
+  <data name="Arıza talepleri" xml:space="preserve">
+    <value>Arıza talepleri</value>
+  </data>
+  <data name="Arıza taleplerim" xml:space="preserve">
+    <value>Arıza taleplerim</value>
+  </data>
+  <data name="Arıza ve hizmet talepleri" xml:space="preserve">
+    <value>Arıza ve hizmet talepleri</value>
+  </data>
+  <data name="Arıza veya hizmet talebiniz kaydedildi." xml:space="preserve">
+    <value>Arıza veya hizmet talebiniz kaydedildi.</value>
+  </data>
+  <data name="Arıza öncelikleri" xml:space="preserve">
+    <value>Arıza öncelikleri</value>
+  </data>
+  <data name="Arşivle" xml:space="preserve">
+    <value>Arşivle</value>
+  </data>
+  <data name="Arşivleme" xml:space="preserve">
+    <value>Arşivleme</value>
+  </data>
+  <data name="Atanmış bakım talepleri" xml:space="preserve">
+    <value>Atanmış bakım talepleri</value>
+  </data>
+  <data name="Ay" xml:space="preserve">
+    <value>Ay</value>
+  </data>
+  <data name="Aylık tahakkuk ve tahsilat" xml:space="preserve">
+    <value>Aylık tahakkuk ve tahsilat</value>
+  </data>
+  <data name="Ayrıntılı analizler" xml:space="preserve">
+    <value>Ayrıntılı analizler</value>
+  </data>
+  <data name="Açık" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Açık borçlarda yeni oran kullanılır. Kapanmış ödemeler ve dağıtımlar korunur. K7 uyarı eşiği {0} gecikmiş aidattır." xml:space="preserve">
+    <value>Açık borçlarda yeni oran kullanılır. Kapanmış ödemeler ve dağıtımlar korunur. K7 uyarı eşiği {0} gecikmiş aidattır.</value>
+  </data>
+  <data name="Açık durum" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Açık talep" xml:space="preserve">
+    <value>Açık talep</value>
+  </data>
+  <data name="Açık ve geciken hizmet talepleri" xml:space="preserve">
+    <value>Açık ve geciken hizmet talepleri</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Açıklama en çok 2000 karakter olabilir." xml:space="preserve">
+    <value>Açıklama en çok 2000 karakter olabilir.</value>
+  </data>
+  <data name="Açıklama gerekli." xml:space="preserve">
+    <value>Açıklama gerekli.</value>
+  </data>
+  <data name="Açılış" xml:space="preserve">
+    <value>Açılış</value>
+  </data>
+  <data name="Açılış tarihi" xml:space="preserve">
+    <value>Açılış tarihi</value>
+  </data>
+  <data name="Bakım belgesi" xml:space="preserve">
+    <value>Bakım belgesi</value>
+  </data>
+  <data name="Bayt" xml:space="preserve">
+    <value>Bayt</value>
+  </data>
+  <data name="Bağlantıyı kontrol edin ve yeniden deneyin." xml:space="preserve">
+    <value>Bağlantıyı kontrol edin ve yeniden deneyin.</value>
+  </data>
+  <data name="Bağımsız bölüm" xml:space="preserve">
+    <value>Bağımsız bölüm</value>
+  </data>
+  <data name="Bağımsız bölüm numarası" xml:space="preserve">
+    <value>Bağımsız bölüm numarası</value>
+  </data>
+  <data name="Bağımsız bölüm seçin." xml:space="preserve">
+    <value>Bağımsız bölüm seçin.</value>
+  </data>
+  <data name="Bağımsız bölümler" xml:space="preserve">
+    <value>Bağımsız bölümler</value>
+  </data>
+  <data name="Bağımsız bölümüm" xml:space="preserve">
+    <value>Bağımsız bölümüm</value>
+  </data>
+  <data name="Bağımsız bölümünüz, ödemeleriniz ve hizmet talepleriniz" xml:space="preserve">
+    <value>Bağımsız bölümünüz, ödemeleriniz ve hizmet talepleriniz</value>
+  </data>
+  <data name="Başlangıç" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="Başlangıç tarihi" xml:space="preserve">
+    <value>Başlangıç tarihi</value>
+  </data>
+  <data name="Başlangıç tarihi bitiş tarihini aşamaz." xml:space="preserve">
+    <value>Başlangıç tarihi bitiş tarihini aşamaz.</value>
+  </data>
+  <data name="Belge arşivlendi." xml:space="preserve">
+    <value>Belge arşivlendi.</value>
+  </data>
+  <data name="Belge bilgileri geçersiz." xml:space="preserve">
+    <value>Belge bilgileri geçersiz.</value>
+  </data>
+  <data name="Belge eki" xml:space="preserve">
+    <value>Belge eki</value>
+  </data>
+  <data name="Belge numarası" xml:space="preserve">
+    <value>Belge numarası</value>
+  </data>
+  <data name="Belge sayfaları" xml:space="preserve">
+    <value>Belge sayfaları</value>
+  </data>
+  <data name="Belge türü" xml:space="preserve">
+    <value>Belge türü</value>
+  </data>
+  <data name="Belge yok" xml:space="preserve">
+    <value>Belge yok</value>
+  </data>
+  <data name="Belge yükle" xml:space="preserve">
+    <value>Belge yükle</value>
+  </data>
+  <data name="Belge yüklendi." xml:space="preserve">
+    <value>Belge yüklendi.</value>
+  </data>
+  <data name="Belgeler" xml:space="preserve">
+    <value>Belgeler</value>
+  </data>
+  <data name="Belgeler yüklendi." xml:space="preserve">
+    <value>Belgeler yüklendi.</value>
+  </data>
+  <data name="Bildirim" xml:space="preserve">
+    <value>Bildirim</value>
+  </data>
+  <data name="Bildirim merkezi" xml:space="preserve">
+    <value>Bildirim merkezi</value>
+  </data>
+  <data name="Bildirim merkezinde bakım durumu ve gecikmeler" xml:space="preserve">
+    <value>Bildirim merkezinde bakım durumu ve gecikmeler</value>
+  </data>
+  <data name="Bildirim sayfaları" xml:space="preserve">
+    <value>Bildirim sayfaları</value>
+  </data>
+  <data name="Bildirimler" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="Bildirimlere dön" xml:space="preserve">
+    <value>Bildirimlere dön</value>
+  </data>
+  <data name="Bileşen" xml:space="preserve">
+    <value>Bileşen</value>
+  </data>
+  <data name="Bir talebe en fazla 12 fotoğraf eklenebilir." xml:space="preserve">
+    <value>Bir talebe en fazla 12 fotoğraf eklenebilir.</value>
+  </data>
+  <data name="Bitiş" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="Bitiş tarihi" xml:space="preserve">
+    <value>Bitiş tarihi</value>
+  </data>
+  <data name="Bitiş yaklaşıyor" xml:space="preserve">
+    <value>Bitiş yaklaşıyor</value>
+  </data>
+  <data name="Blok" xml:space="preserve">
+    <value>Blok</value>
+  </data>
+  <data name="Blok kimliği" xml:space="preserve">
+    <value>Blok kimliği</value>
+  </data>
+  <data name="Bloklar" xml:space="preserve">
+    <value>Bloklar</value>
+  </data>
+  <data name="Borçlu bağımsız bölümler" xml:space="preserve">
+    <value>Borçlu bağımsız bölümler</value>
+  </data>
+  <data name="Boş" xml:space="preserve">
+    <value>Boş</value>
+  </data>
+  <data name="Boş bölüm" xml:space="preserve">
+    <value>Boş bölüm</value>
+  </data>
+  <data name="Brüt alan" xml:space="preserve">
+    <value>Brüt alan</value>
+  </data>
+  <data name="Bu ekran yalnızca seçilen siteye bağlı sakin rolü tanımlar. Güncellemede parolayı korumak için parola alanlarını boş bırakın." xml:space="preserve">
+    <value>Bu ekran yalnızca seçilen siteye bağlı sakin rolü tanımlar. Güncellemede parolayı korumak için parola alanlarını boş bırakın.</value>
+  </data>
+  <data name="Bu kayıt silinsin mi?" xml:space="preserve">
+    <value>Bu kayıt silinsin mi?</value>
+  </data>
+  <data name="Bu sayfayı görüntülemek için gerekli yetkiniz yok." xml:space="preserve">
+    <value>Bu sayfayı görüntülemek için gerekli yetkiniz yok.</value>
+  </data>
+  <data name="Bu sayfayı sırala" xml:space="preserve">
+    <value>Bu sayfayı sırala</value>
+  </data>
+  <data name="Bu seçim için kayıt bulunamadı." xml:space="preserve">
+    <value>Bu seçim için kayıt bulunamadı.</value>
+  </data>
+  <data name="Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz." xml:space="preserve">
+    <value>Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz.</value>
+  </data>
+  <data name="Bu talebe fotoğraf eklenmedi." xml:space="preserve">
+    <value>Bu talebe fotoğraf eklenmedi.</value>
+  </data>
+  <data name="Bu talepte henüz durum değişikliği bulunmuyor." xml:space="preserve">
+    <value>Bu talepte henüz durum değişikliği bulunmuyor.</value>
+  </data>
+  <data name="Bugüne dek" xml:space="preserve">
+    <value>Bugüne dek</value>
+  </data>
+  <data name="Bugünkü durum" xml:space="preserve">
+    <value>Bugünkü durum</value>
+  </data>
+  <data name="Bölüm" xml:space="preserve">
+    <value>Bölüm</value>
+  </data>
+  <data name="Bölüm belgesi" xml:space="preserve">
+    <value>Bölüm belgesi</value>
+  </data>
+  <data name="Bölüm kimliği" xml:space="preserve">
+    <value>Bölüm kimliği</value>
+  </data>
+  <data name="Bölüm türleri" xml:space="preserve">
+    <value>Bölüm türleri</value>
+  </data>
+  <data name="Denetim filtresi geçersiz." xml:space="preserve">
+    <value>Denetim filtresi geçersiz.</value>
+  </data>
+  <data name="Detay" xml:space="preserve">
+    <value>Detay</value>
+  </data>
+  <data name="Dil" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Dil seçimi geçersiz." xml:space="preserve">
+    <value>Dil seçimi geçersiz.</value>
+  </data>
+  <data name="Diğer" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Dolu" xml:space="preserve">
+    <value>Dolu</value>
+  </data>
+  <data name="Dolu bölüm" xml:space="preserve">
+    <value>Dolu bölüm</value>
+  </data>
+  <data name="Doluluk" xml:space="preserve">
+    <value>Doluluk</value>
+  </data>
+  <data name="Doluluk ve boşluk" xml:space="preserve">
+    <value>Doluluk ve boşluk</value>
+  </data>
+  <data name="Dosya" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="Durum" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Durum geçmişi" xml:space="preserve">
+    <value>Durum geçmişi</value>
+  </data>
+  <data name="Duyurular" xml:space="preserve">
+    <value>Duyurular</value>
+  </data>
+  <data name="Dönem" xml:space="preserve">
+    <value>Dönem</value>
+  </data>
+  <data name="Dönem tahakkuku oluştur" xml:space="preserve">
+    <value>Dönem tahakkuku oluştur</value>
+  </data>
+  <data name="Düzenle" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Düzenle ve görevleri göster" xml:space="preserve">
+    <value>Düzenle ve görevleri göster</value>
+  </data>
+  <data name="Düşük" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="Ekle" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Eklenen fotoğraflar" xml:space="preserve">
+    <value>Eklenen fotoğraflar</value>
+  </data>
+  <data name="En fazla {0} MB ve 12 fotoğraf." xml:space="preserve">
+    <value>En fazla {0} MB ve 12 fotoğraf.</value>
+  </data>
+  <data name="En fazla {0} MB." xml:space="preserve">
+    <value>En fazla {0} MB.</value>
+  </data>
+  <data name="Erişim reddedildi" xml:space="preserve">
+    <value>Erişim reddedildi</value>
+  </data>
+  <data name="Etkin" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Etkin bölüm" xml:space="preserve">
+    <value>Etkin bölüm</value>
+  </data>
+  <data name="Etkin uyarılar" xml:space="preserve">
+    <value>Etkin uyarılar</value>
+  </data>
+  <data name="Evet" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="Excel indir" xml:space="preserve">
+    <value>Excel indir</value>
+  </data>
+  <data name="Fatura" xml:space="preserve">
+    <value>Fatura</value>
+  </data>
+  <data name="Filtre bilgileri geçersiz." xml:space="preserve">
+    <value>Filtre bilgileri geçersiz.</value>
+  </data>
+  <data name="Finans" xml:space="preserve">
+    <value>Finans</value>
+  </data>
+  <data name="Finans işlemi sürüyor. Ayarları yeniden gönderin." xml:space="preserve">
+    <value>Finans işlemi sürüyor. Ayarları yeniden gönderin.</value>
+  </data>
+  <data name="Finans işlemleri" xml:space="preserve">
+    <value>Finans işlemleri</value>
+  </data>
+  <data name="Finans ve operasyon" xml:space="preserve">
+    <value>Finans ve operasyon</value>
+  </data>
+  <data name="Form bilgileri geçersiz." xml:space="preserve">
+    <value>Form bilgileri geçersiz.</value>
+  </data>
+  <data name="Fotoğraf ekle" xml:space="preserve">
+    <value>Fotoğraf ekle</value>
+  </data>
+  <data name="Fotoğraf eklendi." xml:space="preserve">
+    <value>Fotoğraf eklendi.</value>
+  </data>
+  <data name="Fotoğraf seçilmelidir." xml:space="preserve">
+    <value>Fotoğraf seçilmelidir.</value>
+  </data>
+  <data name="Fotoğraflar" xml:space="preserve">
+    <value>Fotoğraflar</value>
+  </data>
+  <data name="Geciken" xml:space="preserve">
+    <value>Geciken</value>
+  </data>
+  <data name="Geciken aidat · K7" xml:space="preserve">
+    <value>Geciken aidat · K7</value>
+  </data>
+  <data name="Geciken talep" xml:space="preserve">
+    <value>Geciken talep</value>
+  </data>
+  <data name="Gecikme" xml:space="preserve">
+    <value>Gecikme</value>
+  </data>
+  <data name="Gecikme bedeli" xml:space="preserve">
+    <value>Gecikme bedeli</value>
+  </data>
+  <data name="Gecikmiş" xml:space="preserve">
+    <value>Gecikmiş</value>
+  </data>
+  <data name="Gecikmiş aidat" xml:space="preserve">
+    <value>Gecikmiş aidat</value>
+  </data>
+  <data name="Gelir" xml:space="preserve">
+    <value>Gelir</value>
+  </data>
+  <data name="Gelir ve gider" xml:space="preserve">
+    <value>Gelir ve gider</value>
+  </data>
+  <data name="Genel" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Genel bakış" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="Genel, finans ve yükleme" xml:space="preserve">
+    <value>Genel, finans ve yükleme</value>
+  </data>
+  <data name="Gezinme paneli" xml:space="preserve">
+    <value>Gezinme paneli</value>
+  </data>
+  <data name="Geç" xml:space="preserve">
+    <value>Geç</value>
+  </data>
+  <data name="Geçerli tarifeler" xml:space="preserve">
+    <value>Geçerli tarifeler</value>
+  </data>
+  <data name="Geçersiz dosya adı." xml:space="preserve">
+    <value>Geçersiz dosya adı.</value>
+  </data>
+  <data name="Geçmişi göster" xml:space="preserve">
+    <value>Geçmişi göster</value>
+  </data>
+  <data name="Gider" xml:space="preserve">
+    <value>Gider</value>
+  </data>
+  <data name="Gider belgesi" xml:space="preserve">
+    <value>Gider belgesi</value>
+  </data>
+  <data name="Gider dağılımı" xml:space="preserve">
+    <value>Gider dağılımı</value>
+  </data>
+  <data name="Gider tarihi" xml:space="preserve">
+    <value>Gider tarihi</value>
+  </data>
+  <data name="Gider türleri" xml:space="preserve">
+    <value>Gider türleri</value>
+  </data>
+  <data name="Gider türü" xml:space="preserve">
+    <value>Gider türü</value>
+  </data>
+  <data name="Gider türüne göre toplamlar" xml:space="preserve">
+    <value>Gider türüne göre toplamlar</value>
+  </data>
+  <data name="Gider yönetimi" xml:space="preserve">
+    <value>Gider yönetimi</value>
+  </data>
+  <data name="Giderler" xml:space="preserve">
+    <value>Giderler</value>
+  </data>
+  <data name="Giriş" xml:space="preserve">
+    <value>Giriş</value>
+  </data>
+  <data name="Giriş formu doğrulanamadı" xml:space="preserve">
+    <value>Giriş formu doğrulanamadı</value>
+  </data>
+  <data name="Giriş sayfasını aç" xml:space="preserve">
+    <value>Giriş sayfasını aç</value>
+  </data>
+  <data name="Giriş yap" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Gizle" xml:space="preserve">
+    <value>Gizle</value>
+  </data>
+  <data name="Grafik için veri bulunamadı." xml:space="preserve">
+    <value>Grafik için veri bulunamadı.</value>
+  </data>
+  <data name="Grafikler" xml:space="preserve">
+    <value>Grafikler</value>
+  </data>
+  <data name="Görevli" xml:space="preserve">
+    <value>Görevli</value>
+  </data>
+  <data name="Görevli kimliği" xml:space="preserve">
+    <value>Görevli kimliği</value>
+  </data>
+  <data name="Göster" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="Gösterilecek belge yok." xml:space="preserve">
+    <value>Gösterilecek belge yok.</value>
+  </data>
+  <data name="Gösterilecek bildirim yok." xml:space="preserve">
+    <value>Gösterilecek bildirim yok.</value>
+  </data>
+  <data name="Gösterilecek hesap yok." xml:space="preserve">
+    <value>Gösterilecek hesap yok.</value>
+  </data>
+  <data name="Gösterilecek işlem yok." xml:space="preserve">
+    <value>Gösterilecek işlem yok.</value>
+  </data>
+  <data name="Gösterilecek personel yok." xml:space="preserve">
+    <value>Gösterilecek personel yok.</value>
+  </data>
+  <data name="Gösterilecek sözleşme yok." xml:space="preserve">
+    <value>Gösterilecek sözleşme yok.</value>
+  </data>
+  <data name="Güncel borç" xml:space="preserve">
+    <value>Güncel borç</value>
+  </data>
+  <data name="Güncel borç dağılımı" xml:space="preserve">
+    <value>Güncel borç dağılımı</value>
+  </data>
+  <data name="Güncel gecikme" xml:space="preserve">
+    <value>Güncel gecikme</value>
+  </data>
+  <data name="Güncelle" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Güncelleme" xml:space="preserve">
+    <value>Güncelleme</value>
+  </data>
+  <data name="Günlük gecikme bedeli (TRY)" xml:space="preserve">
+    <value>Günlük gecikme bedeli (TRY)</value>
+  </data>
+  <data name="Havale" xml:space="preserve">
+    <value>Havale</value>
+  </data>
+  <data name="Hayır" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="Hedef" xml:space="preserve">
+    <value>Hedef</value>
+  </data>
+  <data name="Hedef bitiş tarihi" xml:space="preserve">
+    <value>Hedef bitiş tarihi</value>
+  </data>
+  <data name="Hesabınıza bağlı etkin bir bağımsız bölüm bulunamadı." xml:space="preserve">
+    <value>Hesabınıza bağlı etkin bir bağımsız bölüm bulunamadı.</value>
+  </data>
+  <data name="Hesabınıza giriş yapın" xml:space="preserve">
+    <value>Hesabınıza giriş yapın</value>
+  </data>
+  <data name="Hesap" xml:space="preserve">
+    <value>Hesap</value>
+  </data>
+  <data name="Hesap değişti. Tekrar giriş yapın." xml:space="preserve">
+    <value>Hesap değişti. Tekrar giriş yapın.</value>
+  </data>
+  <data name="Hizmet talebi gecikti" xml:space="preserve">
+    <value>Hizmet talebi gecikti</value>
+  </data>
+  <data name="Hizmet talebi güncellendi" xml:space="preserve">
+    <value>Hizmet talebi güncellendi</value>
+  </data>
+  <data name="Hizmet taleplerim" xml:space="preserve">
+    <value>Hizmet taleplerim</value>
+  </data>
+  <data name="Hoş geldiniz" xml:space="preserve">
+    <value>Hoş geldiniz</value>
+  </data>
+  <data name="JPG veya PNG fotoğrafı" xml:space="preserve">
+    <value>JPG veya PNG fotoğrafı</value>
+  </data>
+  <data name="Kalan anapara" xml:space="preserve">
+    <value>Kalan anapara</value>
+  </data>
+  <data name="Kalan borç" xml:space="preserve">
+    <value>Kalan borç</value>
+  </data>
+  <data name="Kalan gecikme" xml:space="preserve">
+    <value>Kalan gecikme</value>
+  </data>
+  <data name="Kapalı" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Kart" xml:space="preserve">
+    <value>Kart</value>
+  </data>
+  <data name="Kat" xml:space="preserve">
+    <value>Kat</value>
+  </data>
+  <data name="Kategori" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Kategori kimliği" xml:space="preserve">
+    <value>Kategori kimliği</value>
+  </data>
+  <data name="Kategori seçin." xml:space="preserve">
+    <value>Kategori seçin.</value>
+  </data>
+  <data name="Kaydeden kullanıcı kimliği" xml:space="preserve">
+    <value>Kaydeden kullanıcı kimliği</value>
+  </data>
+  <data name="Kaydet" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Kaydı düzenle" xml:space="preserve">
+    <value>Kaydı düzenle</value>
+  </data>
+  <data name="Kayıt kimliği" xml:space="preserve">
+    <value>Kayıt kimliği</value>
+  </data>
+  <data name="Kayıt türü" xml:space="preserve">
+    <value>Kayıt türü</value>
+  </data>
+  <data name="Kayıt yok" xml:space="preserve">
+    <value>Kayıt yok</value>
+  </data>
+  <data name="Kayıtlar" xml:space="preserve">
+    <value>Kayıtlar</value>
+  </data>
+  <data name="Kira" xml:space="preserve">
+    <value>Kira</value>
+  </data>
+  <data name="Kiracı" xml:space="preserve">
+    <value>Kiracı</value>
+  </data>
+  <data name="Koyu" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Kullanıcı adı" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="Kullanıcı adı en çok 100 karakter olabilir." xml:space="preserve">
+    <value>Kullanıcı adı en çok 100 karakter olabilir.</value>
+  </data>
+  <data name="Kullanıcı adı gerekli." xml:space="preserve">
+    <value>Kullanıcı adı gerekli.</value>
+  </data>
+  <data name="Kullanıcı adı kullanımda." xml:space="preserve">
+    <value>Kullanıcı adı kullanımda.</value>
+  </data>
+  <data name="Kullanıcı adı ve sakin seçimi geçersiz." xml:space="preserve">
+    <value>Kullanıcı adı ve sakin seçimi geçersiz.</value>
+  </data>
+  <data name="Kullanıcı adı veya parola geçersiz." xml:space="preserve">
+    <value>Kullanıcı adı veya parola geçersiz.</value>
+  </data>
+  <data name="Kullanıcı, işlem kodu veya kayıt kimliği" xml:space="preserve">
+    <value>Kullanıcı, işlem kodu veya kayıt kimliği</value>
+  </data>
+  <data name="Kullanım" xml:space="preserve">
+    <value>Kullanım</value>
+  </data>
+  <data name="Makbuz" xml:space="preserve">
+    <value>Makbuz</value>
+  </data>
+  <data name="Makbuz numarası" xml:space="preserve">
+    <value>Makbuz numarası</value>
+  </data>
+  <data name="Malik" xml:space="preserve">
+    <value>Malik</value>
+  </data>
+  <data name="Menü" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Menüyü kapat" xml:space="preserve">
+    <value>Menüyü kapat</value>
+  </data>
+  <data name="Mevcut parola" xml:space="preserve">
+    <value>Mevcut parola</value>
+  </data>
+  <data name="Mevcut parola doğrulanamadı." xml:space="preserve">
+    <value>Mevcut parola doğrulanamadı.</value>
+  </data>
+  <data name="Mevcut paroladan farklı, 14–128 karakterlik eşleşen parola girin." xml:space="preserve">
+    <value>Mevcut paroladan farklı, 14–128 karakterlik eşleşen parola girin.</value>
+  </data>
+  <data name="Mevcut sakini bir bölüme bağla" xml:space="preserve">
+    <value>Mevcut sakini bir bölüme bağla</value>
+  </data>
+  <data name="Nakit" xml:space="preserve">
+    <value>Nakit</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Okundu" xml:space="preserve">
+    <value>Okundu</value>
+  </data>
+  <data name="Okundu olarak işaretle" xml:space="preserve">
+    <value>Okundu olarak işaretle</value>
+  </data>
+  <data name="Okunmadı" xml:space="preserve">
+    <value>Okunmadı</value>
+  </data>
+  <data name="Oluşturma" xml:space="preserve">
+    <value>Oluşturma</value>
+  </data>
+  <data name="Operasyon" xml:space="preserve">
+    <value>Operasyon</value>
+  </data>
+  <data name="Oran" xml:space="preserve">
+    <value>Oran</value>
+  </data>
+  <data name="Ortalama süre (dk.)" xml:space="preserve">
+    <value>Ortalama süre (dk.)</value>
+  </data>
+  <data name="Oturumu kapat" xml:space="preserve">
+    <value>Oturumu kapat</value>
+  </data>
+  <data name="PDF dosyası" xml:space="preserve">
+    <value>PDF dosyası</value>
+  </data>
+  <data name="PDF indir" xml:space="preserve">
+    <value>PDF indir</value>
+  </data>
+  <data name="Parola" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Parola değiştir" xml:space="preserve">
+    <value>Parola değiştir</value>
+  </data>
+  <data name="Parola değiştirme" xml:space="preserve">
+    <value>Parola değiştirme</value>
+  </data>
+  <data name="Parola en çok 128 karakter olabilir." xml:space="preserve">
+    <value>Parola en çok 128 karakter olabilir.</value>
+  </data>
+  <data name="Parola gerekli." xml:space="preserve">
+    <value>Parola gerekli.</value>
+  </data>
+  <data name="Parola sıfırlama" xml:space="preserve">
+    <value>Parola sıfırlama</value>
+  </data>
+  <data name="Parola tekrarı" xml:space="preserve">
+    <value>Parola tekrarı</value>
+  </data>
+  <data name="Parolayı değiştir" xml:space="preserve">
+    <value>Parolayı değiştir</value>
+  </data>
+  <data name="Pasif" xml:space="preserve">
+    <value>Pasif</value>
+  </data>
+  <data name="Personel" xml:space="preserve">
+    <value>Personel</value>
+  </data>
+  <data name="Personel adı ile uzmanlık alanını denetleyin." xml:space="preserve">
+    <value>Personel adı ile uzmanlık alanını denetleyin.</value>
+  </data>
+  <data name="Personel kaydedildi." xml:space="preserve">
+    <value>Personel kaydedildi.</value>
+  </data>
+  <data name="Personel ve iş yükü" xml:space="preserve">
+    <value>Personel ve iş yükü</value>
+  </data>
+  <data name="Personeli düzenle" xml:space="preserve">
+    <value>Personeli düzenle</value>
+  </data>
+  <data name="Rapor" xml:space="preserve">
+    <value>Rapor</value>
+  </data>
+  <data name="Raporlar" xml:space="preserve">
+    <value>Raporlar</value>
+  </data>
+  <data name="Sakin" xml:space="preserve">
+    <value>Sakin</value>
+  </data>
+  <data name="Sakin bölümleri" xml:space="preserve">
+    <value>Sakin bölümleri</value>
+  </data>
+  <data name="Sakin hesabı kaydedildi." xml:space="preserve">
+    <value>Sakin hesabı kaydedildi.</value>
+  </data>
+  <data name="Sakin hesabını düzenle" xml:space="preserve">
+    <value>Sakin hesabını düzenle</value>
+  </data>
+  <data name="Sakin hesapları" xml:space="preserve">
+    <value>Sakin hesapları</value>
+  </data>
+  <data name="Sakin portalı" xml:space="preserve">
+    <value>Sakin portalı</value>
+  </data>
+  <data name="Sakinler" xml:space="preserve">
+    <value>Sakinler</value>
+  </data>
+  <data name="Sakinler ve ikamet" xml:space="preserve">
+    <value>Sakinler ve ikamet</value>
+  </data>
+  <data name="Sayfa {0}" xml:space="preserve">
+    <value>Sayfa {0}</value>
+  </data>
+  <data name="Sayfalama" xml:space="preserve">
+    <value>Sayfalama</value>
+  </data>
+  <data name="Seçili sitenin finansal ve operasyonel durumu" xml:space="preserve">
+    <value>Seçili sitenin finansal ve operasyonel durumu</value>
+  </data>
+  <data name="Seçim yok" xml:space="preserve">
+    <value>Seçim yok</value>
+  </data>
+  <data name="Seçin" xml:space="preserve">
+    <value>Seçin</value>
+  </data>
+  <data name="Sil" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Sistem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Site" xml:space="preserve">
+    <value>Site</value>
+  </data>
+  <data name="Site adı" xml:space="preserve">
+    <value>Site adı</value>
+  </data>
+  <data name="Site adını, 1–10 MB sınırını ve kuruş hassasiyetindeki günlük bedeli denetleyin." xml:space="preserve">
+    <value>Site adını, 1–10 MB sınırını ve kuruş hassasiyetindeki günlük bedeli denetleyin.</value>
+  </data>
+  <data name="Site ayarları" xml:space="preserve">
+    <value>Site ayarları</value>
+  </data>
+  <data name="Site ayarları kaydedildi." xml:space="preserve">
+    <value>Site ayarları kaydedildi.</value>
+  </data>
+  <data name="Site geneli" xml:space="preserve">
+    <value>Site geneli</value>
+  </data>
+  <data name="Site görünümü" xml:space="preserve">
+    <value>Site görünümü</value>
+  </data>
+  <data name="Site işlem kayıtları" xml:space="preserve">
+    <value>Site işlem kayıtları</value>
+  </data>
+  <data name="Site kimliği" xml:space="preserve">
+    <value>Site kimliği</value>
+  </data>
+  <data name="Site kodu" xml:space="preserve">
+    <value>Site kodu</value>
+  </data>
+  <data name="Site sakin hesapları" xml:space="preserve">
+    <value>Site sakin hesapları</value>
+  </data>
+  <data name="Site yöneticisi" xml:space="preserve">
+    <value>Site yöneticisi</value>
+  </data>
+  <data name="Site yönetimi" xml:space="preserve">
+    <value>Site yönetimi</value>
+  </data>
+  <data name="Site yönetimi ve sakin portalı" xml:space="preserve">
+    <value>Site yönetimi ve sakin portalı</value>
+  </data>
+  <data name="Site yönetimi ödeme kaydıdır. Resmi fatura veya e-Fatura değildir." xml:space="preserve">
+    <value>Site yönetimi ödeme kaydıdır. Resmi fatura veya e-Fatura değildir.</value>
+  </data>
+  <data name="Siteler" xml:space="preserve">
+    <value>Siteler</value>
+  </data>
+  <data name="Sitenin belge yükleme sınırı aşıldı." xml:space="preserve">
+    <value>Sitenin belge yükleme sınırı aşıldı.</value>
+  </data>
+  <data name="Sitenin fotoğraf yükleme sınırı aşıldı." xml:space="preserve">
+    <value>Sitenin fotoğraf yükleme sınırı aşıldı.</value>
+  </data>
+  <data name="Son duyurular" xml:space="preserve">
+    <value>Son duyurular</value>
+  </data>
+  <data name="Son ödeme" xml:space="preserve">
+    <value>Son ödeme</value>
+  </data>
+  <data name="Sona erdi" xml:space="preserve">
+    <value>Sona erdi</value>
+  </data>
+  <data name="Sonraki" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="Sözleşme bilgilerini ve tarih aralığını denetleyin." xml:space="preserve">
+    <value>Sözleşme bilgilerini ve tarih aralığını denetleyin.</value>
+  </data>
+  <data name="Sözleşme bitişi yaklaşıyor" xml:space="preserve">
+    <value>Sözleşme bitişi yaklaşıyor</value>
+  </data>
+  <data name="Sözleşme değişti. Düzenleme sayfasını yeniden açın." xml:space="preserve">
+    <value>Sözleşme değişti. Düzenleme sayfasını yeniden açın.</value>
+  </data>
+  <data name="Sözleşme geçmişi" xml:space="preserve">
+    <value>Sözleşme geçmişi</value>
+  </data>
+  <data name="Sözleşme kaydedildi." xml:space="preserve">
+    <value>Sözleşme kaydedildi.</value>
+  </data>
+  <data name="Sözleşme listesi" xml:space="preserve">
+    <value>Sözleşme listesi</value>
+  </data>
+  <data name="Sözleşme süresi doldu" xml:space="preserve">
+    <value>Sözleşme süresi doldu</value>
+  </data>
+  <data name="Sözleşme türü" xml:space="preserve">
+    <value>Sözleşme türü</value>
+  </data>
+  <data name="Sözleşmeler" xml:space="preserve">
+    <value>Sözleşmeler</value>
+  </data>
+  <data name="Sözleşmeyi düzenle" xml:space="preserve">
+    <value>Sözleşmeyi düzenle</value>
+  </data>
+  <data name="Süresi doldu" xml:space="preserve">
+    <value>Süresi doldu</value>
+  </data>
+  <data name="Tahakkuk" xml:space="preserve">
+    <value>Tahakkuk</value>
+  </data>
+  <data name="Tahakkuk ayrıntıları" xml:space="preserve">
+    <value>Tahakkuk ayrıntıları</value>
+  </data>
+  <data name="Tahakkuk dönemine göre tahsilat oranı" xml:space="preserve">
+    <value>Tahakkuk dönemine göre tahsilat oranı</value>
+  </data>
+  <data name="Tahakkuk geçmişi" xml:space="preserve">
+    <value>Tahakkuk geçmişi</value>
+  </data>
+  <data name="Tahakkuk kimliği" xml:space="preserve">
+    <value>Tahakkuk kimliği</value>
+  </data>
+  <data name="Tahakkuk oluştur" xml:space="preserve">
+    <value>Tahakkuk oluştur</value>
+  </data>
+  <data name="Tahsilat" xml:space="preserve">
+    <value>Tahsilat</value>
+  </data>
+  <data name="Tahsilat oranı" xml:space="preserve">
+    <value>Tahsilat oranı</value>
+  </data>
+  <data name="Talep" xml:space="preserve">
+    <value>Talep</value>
+  </data>
+  <data name="Talep geçmişi" xml:space="preserve">
+    <value>Talep geçmişi</value>
+  </data>
+  <data name="Talep kimliği" xml:space="preserve">
+    <value>Talep kimliği</value>
+  </data>
+  <data name="Talep oluştur" xml:space="preserve">
+    <value>Talep oluştur</value>
+  </data>
+  <data name="Talep seçin" xml:space="preserve">
+    <value>Talep seçin</value>
+  </data>
+  <data name="Talep {0} fotoğrafları" xml:space="preserve">
+    <value>Talep {0} fotoğrafları</value>
+  </data>
+  <data name="Tamamlanan" xml:space="preserve">
+    <value>Tamamlanan</value>
+  </data>
+  <data name="Tanım türü" xml:space="preserve">
+    <value>Tanım türü</value>
+  </data>
+  <data name="Taraf" xml:space="preserve">
+    <value>Taraf</value>
+  </data>
+  <data name="Taraf ve bağımsız bölüm" xml:space="preserve">
+    <value>Taraf ve bağımsız bölüm</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Tarih (UTC+3)" xml:space="preserve">
+    <value>Tarih (UTC+3)</value>
+  </data>
+  <data name="Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır." xml:space="preserve">
+    <value>Tarih aralığı ay ve yıldan önceliklidir. Borç, doluluk ve talepler güncel durumu gösterir. Giderler site kapsamındadır.</value>
+  </data>
+  <data name="Taslak" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="Tema" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Tema seçimi" xml:space="preserve">
+    <value>Tema seçimi</value>
+  </data>
+  <data name="Toplam anapara" xml:space="preserve">
+    <value>Toplam anapara</value>
+  </data>
+  <data name="Toplam gecikme bedeli" xml:space="preserve">
+    <value>Toplam gecikme bedeli</value>
+  </data>
+  <data name="Toplam site" xml:space="preserve">
+    <value>Toplam site</value>
+  </data>
+  <data name="Toplam tutar" xml:space="preserve">
+    <value>Toplam tutar</value>
+  </data>
+  <data name="Tutar" xml:space="preserve">
+    <value>Tutar</value>
+  </data>
+  <data name="Tutar (TRY)" xml:space="preserve">
+    <value>Tutar (TRY)</value>
+  </data>
+  <data name="Tutarı en çok iki ondalık basamakla girin." xml:space="preserve">
+    <value>Tutarı en çok iki ondalık basamakla girin.</value>
+  </data>
+  <data name="Tüm bloklar" xml:space="preserve">
+    <value>Tüm bloklar</value>
+  </data>
+  <data name="Tüm talepler" xml:space="preserve">
+    <value>Tüm talepler</value>
+  </data>
+  <data name="Tüm tarihler" xml:space="preserve">
+    <value>Tüm tarihler</value>
+  </data>
+  <data name="Tümü" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Tür" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Tür kimliği" xml:space="preserve">
+    <value>Tür kimliği</value>
+  </data>
+  <data name="Türkçe" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="Uyarı" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="Uyarılar" xml:space="preserve">
+    <value>Uyarılar</value>
+  </data>
+  <data name="Uyarıları yenile" xml:space="preserve">
+    <value>Uyarıları yenile</value>
+  </data>
+  <data name="Uygula" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="Uzmanlık" xml:space="preserve">
+    <value>Uzmanlık</value>
+  </data>
+  <data name="Uzmanlık alanı" xml:space="preserve">
+    <value>Uzmanlık alanı</value>
+  </data>
+  <data name="Vade" xml:space="preserve">
+    <value>Vade</value>
+  </data>
+  <data name="Vazgeç" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="Veri tablosu" xml:space="preserve">
+    <value>Veri tablosu</value>
+  </data>
+  <data name="Veritabanı işlemi tamamlanamadı. Yeniden deneyin." xml:space="preserve">
+    <value>Veritabanı işlemi tamamlanamadı. Yeniden deneyin.</value>
+  </data>
+  <data name="Yalnızca geçerli JPG veya PNG dosyaları yüklenebilir." xml:space="preserve">
+    <value>Yalnızca geçerli JPG veya PNG dosyaları yüklenebilir.</value>
+  </data>
+  <data name="Yalnızca okunmamış" xml:space="preserve">
+    <value>Yalnızca okunmamış</value>
+  </data>
+  <data name="Yan menüyü daralt veya genişlet" xml:space="preserve">
+    <value>Yan menüyü daralt veya genişlet</value>
+  </data>
+  <data name="Yapan" xml:space="preserve">
+    <value>Yapan</value>
+  </data>
+  <data name="Yeni arıza veya hizmet talebi" xml:space="preserve">
+    <value>Yeni arıza veya hizmet talebi</value>
+  </data>
+  <data name="Yeni bir giriş formu açıp tekrar deneyin." xml:space="preserve">
+    <value>Yeni bir giriş formu açıp tekrar deneyin.</value>
+  </data>
+  <data name="Yeni duyuru bulunmuyor." xml:space="preserve">
+    <value>Yeni duyuru bulunmuyor.</value>
+  </data>
+  <data name="Yeni hesap" xml:space="preserve">
+    <value>Yeni hesap</value>
+  </data>
+  <data name="Yeni kayıt" xml:space="preserve">
+    <value>Yeni kayıt</value>
+  </data>
+  <data name="Yeni parola" xml:space="preserve">
+    <value>Yeni parola</value>
+  </data>
+  <data name="Yeni personel" xml:space="preserve">
+    <value>Yeni personel</value>
+  </data>
+  <data name="Yeni sakin hesabı" xml:space="preserve">
+    <value>Yeni sakin hesabı</value>
+  </data>
+  <data name="Yeni sözleşme" xml:space="preserve">
+    <value>Yeni sözleşme</value>
+  </data>
+  <data name="Yeni talep oluştur" xml:space="preserve">
+    <value>Yeni talep oluştur</value>
+  </data>
+  <data name="Yönetim belgesi" xml:space="preserve">
+    <value>Yönetim belgesi</value>
+  </data>
+  <data name="Yöntem" xml:space="preserve">
+    <value>Yöntem</value>
+  </data>
+  <data name="Yükle" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="Yükleme" xml:space="preserve">
+    <value>Yükleme</value>
+  </data>
+  <data name="Yükleme sınırı (MB)" xml:space="preserve">
+    <value>Yükleme sınırı (MB)</value>
+  </data>
+  <data name="Yüklendi" xml:space="preserve">
+    <value>Yüklendi</value>
+  </data>
+  <data name="Yüklenen belgeler" xml:space="preserve">
+    <value>Yüklenen belgeler</value>
+  </data>
+  <data name="Yüksek" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="Yıl" xml:space="preserve">
+    <value>Yıl</value>
+  </data>
+  <data name="{0} gösteriliyor" xml:space="preserve">
+    <value>{0} gösteriliyor</value>
+  </data>
+  <data name="{0} toplam · {1} gösteriliyor" xml:space="preserve">
+    <value>{0} toplam · {1} gösteriliyor</value>
+  </data>
+  <data name="Çözüm" xml:space="preserve">
+    <value>Çözüm</value>
+  </data>
+  <data name="Çözüm süresi, mevcut ataması bulunan kapanmış taleplerin ölçülebilen kayıtlarından hesaplanır." xml:space="preserve">
+    <value>Çözüm süresi, mevcut ataması bulunan kapanmış taleplerin ölçülebilen kayıtlarından hesaplanır.</value>
+  </data>
+  <data name="Ödeme dağıtımı" xml:space="preserve">
+    <value>Ödeme dağıtımı</value>
+  </data>
+  <data name="Ödeme geçmişi" xml:space="preserve">
+    <value>Ödeme geçmişi</value>
+  </data>
+  <data name="Ödeme kaydet" xml:space="preserve">
+    <value>Ödeme kaydet</value>
+  </data>
+  <data name="Ödeme kaydetmeden önce bağımsız bölümü seçip güncel borcu görüntüleyin." xml:space="preserve">
+    <value>Ödeme kaydetmeden önce bağımsız bölümü seçip güncel borcu görüntüleyin.</value>
+  </data>
+  <data name="Ödeme makbuzu" xml:space="preserve">
+    <value>Ödeme makbuzu</value>
+  </data>
+  <data name="Ödeme tarihi" xml:space="preserve">
+    <value>Ödeme tarihi</value>
+  </data>
+  <data name="Ödeme ve borç" xml:space="preserve">
+    <value>Ödeme ve borç</value>
+  </data>
+  <data name="Ödeme öncesi güncel borç" xml:space="preserve">
+    <value>Ödeme öncesi güncel borç</value>
+  </data>
+  <data name="Ödemelerim" xml:space="preserve">
+    <value>Ödemelerim</value>
+  </data>
+  <data name="Ödendi" xml:space="preserve">
+    <value>Ödendi</value>
+  </data>
+  <data name="Ödenmedi" xml:space="preserve">
+    <value>Ödenmedi</value>
+  </data>
+  <data name="Önceki" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Öncelik" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="Özet" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="İkamet bitiş tarihini güncelle" xml:space="preserve">
+    <value>İkamet bitiş tarihini güncelle</value>
+  </data>
+  <data name="İkamet geçmişi" xml:space="preserve">
+    <value>İkamet geçmişi</value>
+  </data>
+  <data name="İlgili tahakkuklar" xml:space="preserve">
+    <value>İlgili tahakkuklar</value>
+  </data>
+  <data name="İlişki" xml:space="preserve">
+    <value>İlişki</value>
+  </data>
+  <data name="İlişkiyi ekle" xml:space="preserve">
+    <value>İlişkiyi ekle</value>
+  </data>
+  <data name="İnceleme farkı" xml:space="preserve">
+    <value>İnceleme farkı</value>
+  </data>
+  <data name="İndir" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="İndirme isteği" xml:space="preserve">
+    <value>İndirme isteği</value>
+  </data>
+  <data name="İngilizce" xml:space="preserve">
+    <value>İngilizce</value>
+  </data>
+  <data name="İptal" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="İçerik yolu" xml:space="preserve">
+    <value>İçerik yolu</value>
+  </data>
+  <data name="İçeriğe geç" xml:space="preserve">
+    <value>İçeriğe geç</value>
+  </data>
+  <data name="İşlem" xml:space="preserve">
+    <value>İşlem</value>
+  </data>
+  <data name="İşlem geçmişi" xml:space="preserve">
+    <value>İşlem geçmişi</value>
+  </data>
+  <data name="İşlem geçmişi sayfaları" xml:space="preserve">
+    <value>İşlem geçmişi sayfaları</value>
+  </data>
+  <data name="İşlem kaydedildi." xml:space="preserve">
+    <value>İşlem kaydedildi.</value>
+  </data>
+  <data name="İşlem tamamlanamadı" xml:space="preserve">
+    <value>İşlem tamamlanamadı</value>
+  </data>
+  <data name="İşlemde" xml:space="preserve">
+    <value>İşlemde</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="İşleniyor…" xml:space="preserve">
+    <value>İşleniyor…</value>
+  </data>
+</root>

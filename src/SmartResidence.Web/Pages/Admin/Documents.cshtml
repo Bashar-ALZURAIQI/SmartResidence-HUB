@@ -2,73 +2,73 @@
 @model SmartResidence.Web.Pages.Admin.DocumentsModel
 @using SmartResidence.Web.Models
 @{
-    ViewData["Title"] = "Belgeler";
+    ViewData["Title"] = L["Belgeler"].Value;
     ViewData["ActiveSiteId"] = Model.SiteId;
     ViewData["AuthorizedSites"] = Model.Sites;
 }
-<div class="page-heading"><h1>Belgeler</h1></div>
-@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<div class="page-heading"><h1>@L["Belgeler"]</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@L[Model.Notice]</div> }
 @if (!ViewData.ModelState.IsValid)
 {
-    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <partial name="_Validation" />
 }
 <form method="get" class="panel filters">
-    <div><label for="document-site">Site</label>
+    <div><label for="document-site">@L["Site"]</label>
     <select id="document-site" name="siteId">
         @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
         {
             <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
         }
     </select></div>
-    <button class="quiet" type="submit">Göster</button>
+    <button class="quiet" type="submit">@L["Göster"]</button>
 </form>
 <section class="panel entry">
-    <h2>Belge yükle</h2>
+    <h2>@L["Belge yükle"]</h2>
     <form method="post" enctype="multipart/form-data" asp-route-siteId="@Model.SiteId">
         <div class="field-grid">
-            <div><label asp-for="Type">Belge türü</label>
+            <div><label asp-for="Type">@L["Belge türü"]</label>
             <select asp-for="Type">
                 @foreach (var type in SmartResidence.Web.Pages.Admin.DocumentsModel.Types)
                 {
-                    <option value="@type.Key">@type.Value</option>
+                    <option value="@type.Key">@L[type.Value]</option>
                 }
             </select></div>
-            <div><label asp-for="UnitId">Bağımsız bölüm</label>
+            <div><label asp-for="UnitId">@L["Bağımsız bölüm"]</label>
             <select asp-for="UnitId">
-                <option value="">Site geneli</option>
+                <option value="">@L["Site geneli"]</option>
                 @foreach (var unit in Model.Units.Rows)
                 {
                     <option value="@unit[0]">@unit[1]</option>
                 }
             </select></div>
-            <div><label asp-for="FileUpload">PDF dosyası</label>
+            <div><label asp-for="FileUpload">@L["PDF dosyası"]</label>
             <input asp-for="FileUpload" type="file" accept="application/pdf,.pdf" aria-describedby="upload-limit" required />
-            <small id="upload-limit">En fazla @Model.LimitMb MB.</small></div>
+            <small id="upload-limit">@L["En fazla {0} MB.", Model.LimitMb]</small></div>
         </div>
-        <button type="submit" class="primary">Yükle</button>
+        <button type="submit" class="primary">@L["Yükle"]</button>
     </form>
 </section>
 <section class="panel table-panel">
-    <h2>Yüklenen belgeler</h2>
+    <h2>@L["Yüklenen belgeler"]</h2>
     @if (Model.Documents.Rows.Count == 0)
     {
-        <div class="empty">Gösterilecek belge yok.</div>
+        <div class="empty">@L["Gösterilecek belge yok."]</div>
     }
     else
     {
         <div class="table-scroll" tabindex="0">
         <table>
-            <thead><tr><th scope="col">Dosya</th><th scope="col">Tür</th>
-                <th scope="col">Bölüm kimliği</th><th scope="col">Yüklendi</th><th scope="col">Bayt</th><th scope="col">İşlemler</th></tr></thead>
+            <thead><tr><th scope="col">@L["Dosya"]</th><th scope="col">@L["Tür"]</th>
+                <th scope="col">@L["Bölüm kimliği"]</th><th scope="col">@L["Yüklendi"]</th><th scope="col">@L["Bayt"]</th><th scope="col">@L["İşlemler"]</th></tr></thead>
             <tbody>
             @foreach (var row in Model.Documents.Rows)
             {
-                <tr><td>@row[1]</td><td>@SmartResidence.Web.Pages.Admin.DocumentsModel.Types[(string)row[2]!]</td>
+                <tr><td>@row[1]</td><td>@L[SmartResidence.Web.Pages.Admin.DocumentsModel.Types[(string)row[2]!]]</td>
                     <td>@TableView.Display(row[3])</td><td>@TableView.Display(row[4])</td><td>@row[5]</td>
                     <td><div class="actions">
-                        <a asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]" class="quiet">İndir</a>
+                        <a asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]" class="quiet">@L["İndir"]</a>
                         <form method="post" asp-page-handler="Archive" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">
-                            <button type="submit" class="quiet">Arşivle</button>
+                            <button type="submit" class="quiet">@L["Arşivle"]</button>
                         </form>
                     </div></td></tr>
             }
@@ -79,9 +79,9 @@
 </section>
 @if (Model.PageNo > 1 || Model.Documents.Total > Model.PageNo * 20)
 {
-    <nav class="pagination" aria-label="Belge sayfaları">
-        @if (Model.PageNo > 1) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a> }
-        <span>Sayfa @Model.PageNo</span>
-        @if (Model.Documents.Total > Model.PageNo * 20) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a> }
+    <nav class="pagination" aria-label="@L["Belge sayfaları"]">
+        @if (Model.PageNo > 1) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-pageNo="@(Model.PageNo - 1)">@L["Önceki"]</a> }
+        <span>@L["Sayfa {0}", Model.PageNo]</span>
+        @if (Model.Documents.Total > Model.PageNo * 20) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-pageNo="@(Model.PageNo + 1)">@L["Sonraki"]</a> }
     </nav>
 }

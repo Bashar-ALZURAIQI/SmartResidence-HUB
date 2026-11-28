@@ -5,24 +5,24 @@
 }
 <section class="panel table-panel">
     <div class="table-heading">
-        @if (Model.Title is not null) { <h2>@Model.Title</h2> }
-        <span class="table-count">@(Model.Data.Total is int total ? $"{total} toplam · {Model.Data.Rows.Count} gösteriliyor" : $"{Model.Data.Rows.Count} gösteriliyor")</span>
+        @if (Model.Title is not null) { <h2>@L[Model.Title]</h2> }
+        <span class="table-count">@(Model.Data.Total is int total ? L["{0} toplam · {1} gösteriliyor", total, Model.Data.Rows.Count] : L["{0} gösteriliyor", Model.Data.Rows.Count])</span>
     </div>
     @if (Model.Data.Rows.Count == 0)
     {
-        <div class="empty">Bu seçim için kayıt bulunamadı.</div>
+        <div class="empty">@L["Bu seçim için kayıt bulunamadı."]</div>
     }
     else
     {
         <div class="table-scroll" tabindex="0">
-        <table data-sortable><caption class="visually-hidden">@(Model.Title ?? "Kayıtlar")</caption>
+        <table data-sortable><caption class="visually-hidden">@L[Model.Title ?? "Kayıtlar"]</caption>
             <thead><tr>
                 @for (var column = 0; column < Model.Data.Columns.Length; column++)
                 {
                     <th scope="col"><button type="button" class="table-sort" data-sort-column="@column"
-                        title="Bu sayfayı sırala">@TableView.Column(Model.Data.Columns[column]) <span aria-hidden="true">⇅</span></button></th>
+                        title="@L["Bu sayfayı sırala"]">@L[TableView.Column(Model.Data.Columns[column])] <span aria-hidden="true">⇅</span></button></th>
                 }
-                @if (Model.Edit || Model.Delete || Model.Details || showReceipt) { <th scope="col">İşlemler</th> }
+                @if (Model.Edit || Model.Delete || Model.Details || showReceipt) { <th scope="col">@L["İşlemler"]</th> }
             </tr></thead>
             <tbody>
             @foreach (var row in Model.Data.Rows)
@@ -36,30 +36,31 @@
                         @if (Model.Data.Columns[i] is "Durum" or "Status" or "Öncelik" or "Priority" or "Gecikmiş" or "IsOverdue")
                         {
                             var tone = cell is true || cell is "Urgent" or "High" or "Ödenmedi" ? "warning" : cell is "Closed" or "Ödendi" or "Etkin" ? "success" : "neutral";
-                            <span class="status-pill @tone">@TableView.Display(cell, Model.Data.Columns[i])</span>
+                            <span class="status-pill @tone">@L[cell is "Open" ? "Açık durum" : TableView.Display(cell, Model.Data.Columns[i])]</span>
                         }
-                        else { @TableView.Display(cell, Model.Data.Columns[i]) }
+                        else if (Model.Data.Columns[i] == "Yöntem") { @L[TableView.Display(cell)] }
+                        else { @TableView.Present(cell, Model.Data.Columns[i]) }
                     </td>
                 }
                 @if (Model.Edit || Model.Delete || Model.Details || showReceipt)
                 {
-                    <td><details class="table-actions"><summary>İşlemler</summary><div class="actions">
+                    <td><details class="table-actions"><summary>@L["İşlemler"]</summary><div class="actions">
                     @if (Model.Edit || Model.Details)
                     {
                         var selectSite = Model.Section == "sites" ? row[0] : Model.SiteId;
-                        <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" asp-route-unitId="@Model.UnitId" asp-route-recordId="@row[0]" asp-route-pageNo="@Model.PageNo">@(Model.Edit ? "Düzenle" : "Detay")</a>
+                        <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" asp-route-unitId="@Model.UnitId" asp-route-recordId="@row[0]" asp-route-pageNo="@Model.PageNo">@L[Model.Edit ? "Düzenle" : "Detay"]</a>
                     }
                     @if (showReceipt && row[0] is int paymentId && (Model.ReceiptIds is null || Model.ReceiptIds.Contains(paymentId)))
                     {
-                        <a class="quiet" asp-page="/Receipt" asp-route-id="@paymentId">Makbuz</a>
+                        <a class="quiet" asp-page="/Receipt" asp-route-id="@paymentId">@L["Makbuz"]</a>
                     }
                     @if (Model.Delete)
                     {
                         var selectSite = Model.Section == "sites" ? row[0] : Model.SiteId;
-                        <form method="post" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" data-confirm="Bu kayıt silinsin mi?">
+                        <form method="post" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" data-confirm="@L["Bu kayıt silinsin mi?"]">
                             <input type="hidden" name="Operation" value="delete" />
                             <input type="hidden" name="ItemId" value="@row[0]" />
-                            <button class="quiet danger" type="submit">Sil</button>
+                            <button class="quiet danger" type="submit">@L["Sil"]</button>
                         </form>
                     }
                     </div></details></td>

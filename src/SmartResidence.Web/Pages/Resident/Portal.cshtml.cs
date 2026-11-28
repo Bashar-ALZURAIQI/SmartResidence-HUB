@@ -27,7 +27,7 @@ public sealed class PortalModel(SqlGateway database) : PageModel
     public async Task<IActionResult> OnGetAsync(CancellationToken token)
     {
         if (ModelState.Any(entry => entry.Value?.Errors.Count > 0 && entry.Key is (nameof(UnitId) or nameof(RequestId))))
-            return BadRequest("Bağımsız bölüm veya talep bilgisi geçersiz.");
+            return BadRequest(UiText.Message(HttpContext, "Bağımsız bölüm veya talep bilgisi geçersiz."));
         ModelState.Remove(nameof(CategoryId));
         ModelState.Remove(nameof(Description));
         ModelState.Remove(nameof(TargetDate));
