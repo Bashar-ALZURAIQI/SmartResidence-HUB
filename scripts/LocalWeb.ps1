@@ -102,6 +102,7 @@ $env:ASPNETCORE_URLS=$url
 $env:ASPNETCORE_ENVIRONMENT='Production'
 $env:ConnectionStrings__SmartResidence="Server=$server;Database=$database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True"
 $env:Database__ApplicationRolePassword=$stored.Role.GetNetworkCredential().Password
+if(!$env:Documents__Root){$env:Documents__Root=Join-Path $local 'documents'}
 $packageFingerprint=(Get-FileHash -LiteralPath (Join-Path $project 'SmartResidence.Web.csproj')).Hash
 if(!(Test-Path -LiteralPath (Join-Path $project 'obj/project.assets.json')) -or
     !(Test-Path -LiteralPath $packageRevision) -or

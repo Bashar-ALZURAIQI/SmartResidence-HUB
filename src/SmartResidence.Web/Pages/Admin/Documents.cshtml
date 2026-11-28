@@ -1,0 +1,87 @@
+@page
+@model SmartResidence.Web.Pages.Admin.DocumentsModel
+@using SmartResidence.Web.Models
+@{
+    ViewData["Title"] = "Belgeler";
+    ViewData["ActiveSiteId"] = Model.SiteId;
+    ViewData["AuthorizedSites"] = Model.Sites;
+}
+<div class="page-heading"><h1>Belgeler</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+}
+<form method="get" class="panel filters">
+    <div><label for="document-site">Site</label>
+    <select id="document-site" name="siteId">
+        @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
+        {
+            <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
+        }
+    </select></div>
+    <button class="quiet" type="submit">Göster</button>
+</form>
+<section class="panel entry">
+    <h2>Belge yükle</h2>
+    <form method="post" enctype="multipart/form-data" asp-route-siteId="@Model.SiteId">
+        <div class="field-grid">
+            <div><label asp-for="Type">Belge türü</label>
+            <select asp-for="Type">
+                @foreach (var type in SmartResidence.Web.Pages.Admin.DocumentsModel.Types)
+                {
+                    <option value="@type.Key">@type.Value</option>
+                }
+            </select></div>
+            <div><label asp-for="UnitId">Bağımsız bölüm</label>
+            <select asp-for="UnitId">
+                <option value="">Site geneli</option>
+                @foreach (var unit in Model.Units.Rows)
+                {
+                    <option value="@unit[0]">@unit[1]</option>
+                }
+            </select></div>
+            <div><label asp-for="FileUpload">PDF dosyası</label>
+            <input asp-for="FileUpload" type="file" accept="application/pdf,.pdf" aria-describedby="upload-limit" required />
+            <small id="upload-limit">En fazla 10 MB.</small></div>
+        </div>
+        <button type="submit" class="primary">Yükle</button>
+    </form>
+</section>
+<section class="panel table-panel">
+    <h2>Yüklenen belgeler</h2>
+    @if (Model.Documents.Rows.Count == 0)
+    {
+        <div class="empty">Gösterilecek belge yok.</div>
+    }
+    else
+    {
+        <div class="table-scroll" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Dosya</th><th scope="col">Tür</th>
+                <th scope="col">Bölüm kimliği</th><th scope="col">Yüklendi</th><th scope="col">Bayt</th><th scope="col">İşlemler</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Documents.Rows)
+            {
+                <tr><td>@row[1]</td><td>@SmartResidence.Web.Pages.Admin.DocumentsModel.Types[(string)row[2]!]</td>
+                    <td>@TableView.Display(row[3])</td><td>@TableView.Display(row[4])</td><td>@row[5]</td>
+                    <td><div class="actions">
+                        <a asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]" class="quiet">İndir</a>
+                        <form method="post" asp-page-handler="Archive" asp-route-siteId="@Model.SiteId" asp-route-id="@row[0]">
+                            <button type="submit" class="quiet">Arşivle</button>
+                        </form>
+                    </div></td></tr>
+            }
+            </tbody>
+        </table>
+        </div>
+    }
+</section>
+@if (Model.PageNo > 1 || Model.Documents.Total > Model.PageNo * 20)
+{
+    <nav class="pagination" aria-label="Belge sayfaları">
+        @if (Model.PageNo > 1) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a> }
+        <span>Sayfa @Model.PageNo</span>
+        @if (Model.Documents.Total > Model.PageNo * 20) { <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a> }
+    </nav>
+}

@@ -1,5 +1,6 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
-param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,[switch]$PaymentReceipts)
+param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
+    [switch]$PaymentReceipts,[switch]$Documents)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -14,9 +15,12 @@ $env:Demo__ResidentPassword=[Convert]::ToHexString([Security.Cryptography.Random
 if($LASTEXITCODE){throw 'Test SQL kurulumu başarısız.'}
 & dotnet run --no-build --no-launch-profile --project src/SmartResidence.Web -- --hazirla
 if($LASTEXITCODE){throw 'Sentetik test hesabı kurulumu başarısız.'}
-if($PaymentReceipts){
+if($PaymentReceipts -or $Documents){
     & sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -f 65001 -d $db -i database/apply-phase-6.sql
     if($LASTEXITCODE){throw 'Phase 6 test SQL kurulumu başarısız.'}
+}
+if($Documents){
+    $env:Documents__Root=Join-Path $root ('submission-local/phase6-document-test/'+[guid]::NewGuid().ToString('N'))
 }
 $prepareAlert=@"
 SET NOCOUNT ON;
@@ -309,6 +313,7 @@ ELSE SELECT 0;
         $null=SqlValue "WITH n AS(SELECT TOP(21) ROW_NUMBER() OVER(ORDER BY UnitId) AS RowNo FROM dbo.Units) INSERT dbo.Blocks(SiteId,Name) SELECT $env:SR_TEST_SITE,N'$blockPrefix'+CONVERT(nvarchar(5),RowNo) FROM n;"
         try {
             $env:SR_TEST_REPORT_EXPORTS=if($ReportExports){'1'}else{'0'}
+            $env:SR_TEST_DOCUMENTS=if($Documents){'1'}else{'0'}
             if($PaymentReceipts){
                 $env:SR_TEST_RECEIPT=SqlValue "SELECT TOP(1) p.PaymentId FROM dbo.Payments p JOIN dbo.Units u ON u.UnitId=p.UnitId WHERE u.SiteId=$env:SR_TEST_SITE AND u.UnitNumber='1' ORDER BY p.PaymentId DESC;"
             }
@@ -328,7 +333,7 @@ ELSE SELECT 0;
 }
 finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}
-    foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword')){
+    foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword','Documents__Root','SR_TEST_DOCUMENTS')){
         [Environment]::SetEnvironmentVariable($key,$null,'Process')
     }
     if(Test-Path ($log+'.err')){Get-Content ($log+'.err') -Tail 18}

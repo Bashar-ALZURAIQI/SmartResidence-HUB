@@ -25,3 +25,9 @@ Devam oturumunda Edge üzerinden sekiz dosya indirildi ve harici istek görülme
 Önceki doğrulanan push 5aa62f3. Phase 6 betiğinde salt okunur usp_WebPaymentReceipt eklendi. Mevcut Payments ve PaymentAllocations kullanılıyor. Yeni tablo yok. SQL betiği yedekten dönen kopyada iki kez ve START.cmd tarafından ana yerel veritabanında doğrulanmış yedek sonrasında bir kez geçti. SQL_OBJECT_CATALOG.md, DATA_DICTIONARY.md ve USER_GUIDE.md güncellendi.
 
 Yönetici ve sakin HTML erişimi, bölüm ve site reddi, içerik tutarlılığı, PDF önbellek koruması ve yeni ödeme oluşturulmaması doğrulandı. İlk HTTP denemesinde PowerShell sorgu dizesindeki değişken sınırı eksikti. Test adresi düzeltildi ve gerçek ödeme kimlikleriyle geçti. Sentetik PDF görsel olarak incelendi. Sıradaki geliştirme korumalı belge yükleme ve indirme.
+
+## Korumalı belge yükleme ve indirme
+
+Önceki doğrulanan push 8911b57. Documents tablosu, site/bölüm/kullanıcı ilişkileri, yükleme ve arşivleme prosedürü, yetkili liste ve indirme prosedürü eklendi. Phase 6 SQL geçişi geri yüklenen test kopyasında iki kez çalıştı. START.cmd yerel ana veritabanını yedekleyip doğruladı ve geçişi uyguladı. Yeni nesneler ve saklama kararları DOCUMENT_STORAGE.md ile veri sözlüğünde yer alır.
+
+Edge'de PDF yükleme, yanlış biçim ve dosya adı reddi, 10 MB sınırı, aynı byte dizisinin indirilmesi, site kapsamı, sakin reddi ve arşivleme geçti. SQL'de yükleme, indirme isteği ve arşiv kaydı ile EXECUTE izinleri doğrulandı. PDF içeriğinde antivirüs taraması yoktur. Sıradaki geliştirme sözleşme kaydı ve bitiş uyarısıdır. Bakım fotoğrafı, personel, bildirim merkezi, kullanıcı, ayarlar, denetim arayüzü, yerelleştirme, yedekleme aracı ve büyük veri sınaması bekliyor.

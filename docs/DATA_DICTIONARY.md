@@ -432,3 +432,7 @@ Fiziksel sütun ve anahtarlar değişmedi. ClosedOn ve FinalLateFee ödeme trans
 ## Phase 6 makbuzları
 
 Makbuz ayrı satır olarak tutulmaz. SRH öneki ve Payments.PaymentId ile türetilir. Tutar ve dağıtım Payments ve PaymentAllocations kayıtlarından gelir. Başlıkta site ve bölümün güncel etiketleri yer alır. Makbuz okuması finansal kayıt oluşturmaz veya güncellemez.
+
+## Phase 6 belge metadata kaydı
+
+Documents, SiteId, isteğe bağlı UnitId ve UploadedByUserId yabancı anahtarlarını taşır. DocumentType izin verilen altı türden biridir. OriginalName kullanıcıya gösterilen dosya adıdır. StorageKey benzersiz rastgele anahtardır. ByteLength ve Sha256 indirme bütünlüğünü doğrular. UploadedAt UTC zamanıdır. ArchivedAt dolu olduğunda dosya web üzerinden indirilmez.

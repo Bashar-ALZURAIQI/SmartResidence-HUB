@@ -48,6 +48,11 @@
                         }
                         @if (group.Title == "Operasyon")
                         {
+                            var documentsCurrent = Equals(ViewContext.RouteData.Values["page"], "/Admin/Documents");
+                            <a class="nav-link @(documentsCurrent ? "current" : "")" asp-page="/Admin/Documents" asp-route-siteId="@site"
+                               aria-current="@(documentsCurrent ? "page" : null)" title="Belgeler">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Belgeler</span>
+                            </a>
                             <a class="nav-link" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts" title="Bildirimler">
                                 <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span>
                             </a>

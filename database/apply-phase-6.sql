@@ -10,7 +10,12 @@ SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 GO
 :r database/procedures/06-receipts.sql
+:r database/procedures/07-documents.sql
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebDocuments TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebWriteDocument TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebDocuments TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebWriteDocument TO SmartResidenceApp;
 COMMIT TRANSACTION;
 GO

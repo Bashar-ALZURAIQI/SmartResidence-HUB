@@ -13,3 +13,9 @@
 | CMD | Paket değişikliğinde derleme ve sonrasında doğrulanmış yedek ile salt okunur makbuz geçişi ve SQL sağlık kontrolü geçti |
 
 Gerçek müşteri verisi kullanılmadı. PDF, XLSX, ekran görüntüleri ve yedekler yereldir. Kapsamın ilerleyen bölümleri [ilerleme kaydında](PHASE_6_PROGRESS.md) izlenir.
+
+## Belgeler ve son tarayıcı kontrolleri
+
+Edge gerçek PDF dosyasını yükledi ve yetkili indirmede byte eşitliğini doğruladı. Yanlış tür, bozuk başlık, dizin bileşeni taşıyan dosya adı ve 10 MB üzeri dosya reddedildi. Başka site kapsamı ve sakin rolü belgeye erişemedi. Arşivlenen belge indirilmedi. SQL işlemlerin üçünü AuditLogs içinde kaydetti. Belgeler için Phase 6 migration betiğinin iki kez uygulanması ve CMD SQL sağlık kontrolü geçti.
+
+Phase 5 tarayıcı regresyonu yeniden geçti. Ölçülen örnek Edge süreleri birer yerel çalışmadır. Yük altında ölçüm ve ekran okuyucu sınaması tamamlanmadı.

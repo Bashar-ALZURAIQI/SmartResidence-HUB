@@ -18,6 +18,7 @@ if (args.Contains("--hazirla"))
 
 builder.Services.AddSingleton<SqlGateway>();
 builder.Services.AddSingleton<AccountService>();
+builder.Services.AddSingleton<ProtectedDocuments>();
 builder.Services.AddSingleton<PasswordHasher<string>>();
 builder.Services.AddHostedService<AlertWorker>();
 builder.Services.AddRazorPages(options =>

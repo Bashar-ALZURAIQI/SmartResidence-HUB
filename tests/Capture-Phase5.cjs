@@ -53,6 +53,46 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        let uploadedDocument;
+        if (process.env.SR_TEST_DOCUMENTS === "1") {
+            const reportResponse = await admin.request.get(origin + "/Admin/Workspace/reports?siteId=" + site + "&report=Expenses&download=pdf");
+            assert.equal(reportResponse.status(), 200);
+            const pdfBytes = await reportResponse.body();
+            const documents = "/Admin/Documents?siteId=" + site;
+            await visit(admin, documents);
+            const upload = admin.locator("form[enctype='multipart/form-data']");
+            const csrf = await upload.locator("input[name=__RequestVerificationToken]").inputValue();
+            const sent = async (name, bytes) => admin.request.post(origin + documents, {
+                maxRedirects: 0,
+                multipart: {
+                    __RequestVerificationToken: csrf,
+                    Type: "Management",
+                    FileUpload: { name, mimeType: "application/pdf", buffer: bytes }
+                }
+            });
+            assert.equal((await sent("yaklasik.pdf", Buffer.from("Geçersiz sentetik dosya içeriği"))).status(), 200);
+            assert.match(await (await sent("metin.txt", pdfBytes)).text(), /PDF dosyalar/);
+            assert.equal((await sent("alt-dizin/dosya.pdf", pdfBytes)).status(), 400);
+            assert.match(await (await sent("sinir.pdf", Buffer.alloc(10 * 1024 * 1024 + 1))).text(), /10 MB/);
+            const name = "ornek-" + Date.now() + ".pdf";
+            await upload.getByLabel("PDF dosyası").setInputFiles({ name, mimeType: "application/pdf", buffer: pdfBytes });
+            await upload.getByRole("button", { name: "Yükle" }).click();
+            const row = admin.getByRole("row").filter({ hasText: name });
+            await row.waitFor();
+            uploadedDocument = await row.getByRole("link", { name: "İndir" }).getAttribute("href");
+            const response = await admin.request.get(new URL(uploadedDocument, origin).href);
+            assert.equal(response.status(), 200);
+            assert.match(response.headers()["content-disposition"], /^attachment/);
+            assert.deepEqual(await response.body(), pdfBytes);
+            const otherSite = new URL(uploadedDocument, origin);
+            otherSite.searchParams.set("siteId", alternate);
+            assert.equal((await admin.request.get(otherSite.href)).status(), 404);
+            await photo(admin, "belgeler-masaustu");
+            await row.getByRole("button", { name: "Arşivle" }).click();
+            await row.waitFor({ state: "detached" });
+            assert.equal((await admin.request.get(new URL(uploadedDocument, origin).href)).status(), 404);
+            console.log("PASS: Belge yükleme, imza ve boyut sınırı, ad sınırı, yetkili indirme, site kapsamı ve arşiv.");
+        }
         if (process.env.SR_TEST_RECEIPT) {
             const number = process.env.SR_TEST_RECEIPT;
             await visit(admin, "/Receipt/" + number);
@@ -175,7 +215,14 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (uploadedDocument) {
+            const rejected = await resident.request.get(new URL(uploadedDocument, origin).href, { maxRedirects: 0 });
+            assert.equal(rejected.status(), 302);
+            assert.match(rejected.headers().location, /Denied/);
+            console.log("PASS: Sakin belge indirme uç noktasına erişemedi.");
+        }
         if (process.env.SR_TEST_RECEIPT) {
+            await resident.setViewportSize({ width: 390, height: 900 });
             await visit(resident, "/Receipt/" + process.env.SR_TEST_RECEIPT);
             assert.match(await resident.locator("h1").textContent(), /SRH-/);
             await photo(resident, "makbuz-mobil");

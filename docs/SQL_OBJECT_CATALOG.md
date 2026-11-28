@@ -46,3 +46,7 @@ usp_WebDashboardAnalytics yetkili site ve isteğe bağlı blok, başlangıç ve 
 ## Phase 6 makbuz okuması
 
 usp_WebPaymentReceipt ödeme kimliğini ve sunucudan gelen aktör kimliğini alır. Başlık ve tahakkuk dağıtımı olmak üzere iki sonuç döndürür. Site yöneticisi kendi sitesine erişir. Sakin için etkin bölüm, geçerli ikamet, ödeme tarihi ve ilişkili tüm tahakkuk dönemleri denetlenir. Erişim yoksa sonuçlar boştur. SQL nesnesi database/apply-phase-6.sql ile uygulanır ve çalışma zamanı rolüne yalnızca EXECUTE verilir.
+
+## Phase 6 belge nesneleri
+
+usp_WebDocuments yönetici ve site kapsamını, bir belge seçildiyse aktif kaydı doğrular. Liste 20 satırlık güvenli sayfalama ile gelir. usp_WebWriteDocument yükleme metadata kaydını veya arşivlemeyi denetim kaydıyla aynı transaction içinde tamamlar. Yeni tablo ve erişim izinleri Phase 6 betiğinin içinde uygulanır.

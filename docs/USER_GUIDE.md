@@ -23,3 +23,7 @@ Pano filtrelerinde tarih aralığı ay ve yıl seçiminden önceliklidir. Borç 
 ## Rapor ve makbuz indirme
 
 Raporlar bölümünde siteyi, rapor türünü ve varsa filtreleri seçin. PDF indir veya Excel indir düğmesine basın. Ödeme geçmişindeki İşlemler menüsünden Makbuz bağlantısını açın. Makbuz ekranında ödeme, kaydeden kullanıcı kimliği ve tahakkuk dağıtımı görünür. Sakin portalında bağlantı, ilgili bütün dağıtım kalemleri görmeye yetkili olduğunuz ödemelerde çıkar. Makbuz site yönetimi ödeme kaydıdır ve fatura yerine kullanılmaz.
+
+## Belgeler
+
+Operasyon menüsünde Belgeler sayfasını açın. Site ve belge türünü seçin ve en çok 10 MB PDF yükleyin. Bölüm belgesi yüklemek için ayrıca bağımsız bölüm seçin. İndir düğmesi dosyayı ek olarak verir. Arşivle düğmesi dosyayı etkin listeden ve indirme erişiminden çıkarır. Yerel saklama ve yedekleme için [belge kılavuzuna](DOCUMENT_STORAGE.md) bakın.
