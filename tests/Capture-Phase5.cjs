@@ -278,6 +278,59 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (process.env.SR_TEST_PHOTO_REQUEST) {
+            const path = "/MaintenancePhotos/" + process.env.SR_TEST_PHOTO_REQUEST;
+            await resident.setViewportSize({ width: 390, height: 900 });
+            await visit(resident, path);
+            const originals = await resident.evaluate(() => {
+                const canvas = document.createElement("canvas");
+                canvas.width = 96;
+                canvas.height = 48;
+                const paint = canvas.getContext("2d");
+                paint.fillStyle = "#203e63";
+                paint.fillRect(0, 0, 96, 48);
+                paint.fillStyle = "#66c4bc";
+                paint.fillRect(0, 0, 34, 48);
+                return ["image/jpeg", "image/png"].map(type => canvas.toDataURL(type).split(",")[1]);
+            });
+            const jpeg = Buffer.from(originals[0], "base64");
+            const orientation = Buffer.from("ffe1002245786966000049492a0008000000010012010300010000000600000000000000", "hex");
+            const rotated = Buffer.concat([jpeg.subarray(0, 2), orientation, jpeg.subarray(2)]);
+            const png = Buffer.from(originals[1], "base64");
+            async function addPhoto(page, name, media, buffer) {
+                await page.getByLabel("JPG veya PNG fotoğrafı").setInputFiles({ name, mimeType: media, buffer });
+                await page.getByRole("button", { name: "Ekle", exact: true }).click();
+            }
+            await addPhoto(resident, "gecersiz.jpg", "image/jpeg", Buffer.alloc(40));
+            await resident.getByRole("status").filter({ hasText: "Yalnızca geçerli JPG" }).waitFor();
+            await addPhoto(resident, "ornek-yon.jpg", "image/jpeg", rotated);
+            const thumbnail = resident.locator("figure img").first();
+            await thumbnail.waitFor();
+            const url = new URL(await thumbnail.getAttribute("src"), origin);
+            const response = await resident.request.get(url.href);
+            assert.equal(response.status(), 200);
+            assert.equal(response.headers()["content-type"], "image/png");
+            const normalized = await response.body();
+            assert.equal(normalized.readUInt32BE(16), 48);
+            assert.equal(normalized.readUInt32BE(20), 96);
+            assert.equal(normalized.includes(Buffer.from("eXIf")), false);
+            const [file] = await Promise.all([
+                resident.waitForEvent("download"),
+                resident.getByRole("link", { name: "İndir", exact: true }).click()
+            ]);
+            assert.match(file.suggestedFilename(), /^talep-\d+-fotograf-\d+\.png$/);
+            assert.equal(await file.failure(), null);
+            const otherRequest = new URL(url.href);
+            otherRequest.pathname = "/MaintenancePhotos/" + process.env.SR_TEST_OTHER_PHOTO_REQUEST;
+            assert.equal((await resident.request.get(otherRequest.href)).status(), 404);
+            await visit(admin, path);
+            await addPhoto(admin, "ornek.png", "image/png", png);
+            await admin.locator("figure img").nth(1).waitFor();
+            await resident.reload();
+            assert.equal(await resident.locator("figure img").count(), 2);
+            await photo(resident, "ariza-fotograflari-mobil");
+            console.log("PASS: İki rolde fotoğraf yükleme, iki dosya, mobil görünüm, EXIF yönü ve talep izolasyonu.");
+        }
         if (contractUrl) {
             const rejected = await resident.request.get(contractUrl, { maxRedirects: 0 });
             assert.equal(rejected.status(), 302);

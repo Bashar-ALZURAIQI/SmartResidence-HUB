@@ -8,6 +8,7 @@ public sealed record StoredDocument(Guid Key, int Length, string Hash);
 public sealed class ProtectedDocuments(IConfiguration config, IWebHostEnvironment environment)
 {
     public const int MaxBytes = 10 * 1024 * 1024;
+    private static readonly SemaphoreSlim ImageDecoders = new(2);
 
     public async Task<StoredDocument> SavePdfAsync(IFormFile source, CancellationToken token)
     {
@@ -21,15 +22,38 @@ public sealed class ProtectedDocuments(IConfiguration config, IWebHostEnvironmen
         await input.CopyToAsync(data, token);
         if (data.Length != source.Length || !HasPdfMarkers(data.GetBuffer().AsSpan(0, (int)data.Length)))
             throw new FormatException("Dosyanın PDF başlığı veya kapanış işareti geçersiz.");
+        return await SaveAsync(data.GetBuffer().AsMemory(0, (int)data.Length), ".pdf", token);
+    }
 
+    public async Task<StoredDocument> SavePhotoAsync(IFormFile source, CancellationToken token)
+    {
+        if (source.Length is < 32 or > 5 * 1024 * 1024)
+            throw new FormatException("Fotoğraf boyutu geçersiz. En fazla 5 MB yüklenebilir.");
+        using var data = new MemoryStream((int)source.Length);
+        await using var input = source.OpenReadStream();
+        await input.CopyToAsync(data, token);
+        if (data.Length != source.Length)
+            throw new FormatException("Fotoğraf verisi eksik.");
+        await ImageDecoders.WaitAsync(token);
+        try
+        {
+            return await SaveAsync(MaintenancePhotoEncoding.ConvertToPng(data.ToArray()), ".png", token);
+        }
+        finally
+        {
+            ImageDecoders.Release();
+        }
+    }
+
+    private async Task<StoredDocument> SaveAsync(ReadOnlyMemory<byte> data, string extension, CancellationToken token)
+    {
         var key = Guid.NewGuid();
-        var filename = Resolve(key);
+        var filename = Resolve(key, extension);
         await using var output = new FileStream(filename, FileMode.CreateNew, FileAccess.Write, FileShare.None,
             bufferSize: 81920, FileOptions.Asynchronous);
         try
         {
-            data.Position = 0;
-            await data.CopyToAsync(output, token);
+            await output.WriteAsync(data, token);
             await output.FlushAsync(token);
         }
         catch
@@ -39,12 +63,18 @@ public sealed class ProtectedDocuments(IConfiguration config, IWebHostEnvironmen
             throw;
         }
 
-        return new StoredDocument(key, (int)data.Length, Convert.ToHexString(SHA256.HashData(data.GetBuffer().AsSpan(0, (int)data.Length))));
+        return new StoredDocument(key, data.Length, Convert.ToHexString(SHA256.HashData(data.Span)));
     }
 
-    public async Task<byte[]?> ReadAsync(Guid key, int length, string hash, CancellationToken token)
+    public Task<byte[]?> ReadAsync(Guid key, int length, string hash, CancellationToken token) =>
+        ReadAsync(key, length, hash, ".pdf", token);
+
+    public Task<byte[]?> ReadPhotoAsync(Guid key, int length, string hash, CancellationToken token) =>
+        ReadAsync(key, length, hash, ".png", token);
+
+    private async Task<byte[]?> ReadAsync(Guid key, int length, string hash, string extension, CancellationToken token)
     {
-        var path = Resolve(key);
+        var path = Resolve(key, extension);
         if (!File.Exists(path)) return null;
         if (File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint)) return null;
         await using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read,
@@ -56,9 +86,10 @@ public sealed class ProtectedDocuments(IConfiguration config, IWebHostEnvironmen
             ? bytes : null;
     }
 
-    public void DeleteUnregistered(Guid key) => File.Delete(Resolve(key));
+    public void DeleteUnregistered(Guid key) => File.Delete(Resolve(key, ".pdf"));
+    public void DeleteUnregisteredPhoto(Guid key) => File.Delete(Resolve(key, ".png"));
 
-    private string Resolve(Guid key)
+    private string Resolve(Guid key, string extension)
     {
         var configured = config["Documents:Root"] ?? throw new InvalidOperationException("Korumalı belge dizini yapılandırılmadı.");
         if (!Path.IsPathFullyQualified(configured) || configured.StartsWith(@"\\", StringComparison.Ordinal))
@@ -76,7 +107,7 @@ public sealed class ProtectedDocuments(IConfiguration config, IWebHostEnvironmen
         }
 
         Directory.CreateDirectory(root);
-        return Path.Combine(root, key.ToString("N") + ".pdf");
+        return Path.Combine(root, key.ToString("N") + extension);
     }
 
     private static bool HasPdfMarkers(ReadOnlySpan<byte> contents)

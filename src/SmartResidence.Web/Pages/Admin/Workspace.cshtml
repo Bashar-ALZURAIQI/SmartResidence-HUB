@@ -171,6 +171,7 @@ else
         if (Model.Section == "maintenance" && index > 0 && Model.RecordId is null) { continue; }
         if (Model.Section == "maintenance" && index == 1)
         {
+            <a class="quiet" asp-page="/MaintenancePhotos" asp-route-id="@Model.RecordId">Fotoğraflar</a>
             <partial name="_StatusTimeline" model="Model.Tables[index]" />
             continue;
         }

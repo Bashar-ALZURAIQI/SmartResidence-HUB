@@ -75,6 +75,7 @@ else
     @if (Model.RequestId is not null)
     {
         <a class="quiet" asp-route-unitId="@Model.UnitId">Tüm talepler</a>
+        <a class="quiet" asp-page="/MaintenancePhotos" asp-route-id="@Model.RequestId">Fotoğraflar</a>
         <partial name="_StatusTimeline" model="Model.Tables[6]" />
     }
     <partial name="_DataTable" model='new TableView(Model.Tables[5],"Hizmet taleplerim")' />

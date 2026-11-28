@@ -1,0 +1,37 @@
+@page "{id:int}"
+@model SmartResidence.Web.Pages.MaintenancePhotosModel
+@{
+    ViewData["Title"] = "Arıza fotoğrafları";
+}
+<div class="page-heading"><h1>Talep @Model.RequestId fotoğrafları</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<section class="panel entry">
+    <h2>Fotoğraf ekle</h2>
+    <form method="post" enctype="multipart/form-data" asp-route-id="@Model.RequestId">
+        <div><label asp-for="ImageUpload">JPG veya PNG fotoğrafı</label>
+            <input asp-for="ImageUpload" type="file" accept="image/jpeg,image/png" aria-describedby="photo-limit" required />
+            <small id="photo-limit">En fazla 5 MB ve 12 fotoğraf.</small>
+        </div>
+        <button type="submit" class="primary">Ekle</button>
+    </form>
+</section>
+<section class="panel">
+    <h2>Eklenen fotoğraflar</h2>
+    @if (Model.Photos.Rows.Count == 0) { <div class="empty">Bu talebe fotoğraf eklenmedi.</div> }
+    else
+    {
+        <div class="field-grid">
+            @foreach (var row in Model.Photos.Rows)
+            {
+                var url = Url.Page("/MaintenancePhotos", new { id = Model.RequestId, photo = row[0] });
+                <figure>
+                    <a href="@url"><img class="img-fluid" loading="lazy" alt="Talep fotoğrafı @row[0]" src="@url" /></a>
+                    <figcaption>
+                        @SmartResidence.Web.Models.TableView.Display(row[1]) (UTC)
+                        <a class="quiet" asp-route-id="@Model.RequestId" asp-route-photo="@row[0]" asp-route-download="true">İndir</a>
+                    </figcaption>
+                </figure>
+            }
+        </div>
+    }
+</section>

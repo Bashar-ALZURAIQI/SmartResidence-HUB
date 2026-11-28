@@ -440,3 +440,7 @@ Documents, SiteId, isteğe bağlı UnitId ve UploadedByUserId yabancı anahtarla
 ## Phase 6 sözleşmeleri
 
 Contracts, site ve UnitResidents üzerinden bağımsız bölüm ile tarafı tanımlar. İsteğe bağlı DocumentId sözleşme PDF kaydına bağlanır. Başlangıç ve bitiş tarihleri sıralıdır. Tür ve durum kısıtlı değerlerdir. Revision eşzamanlı güncellemeleri ayıran rowversion alanıdır. Yetki ve ilişkili site doğrulaması SQL prosedüründedir. Akademik ikamet ilişkisi değişmez.
+
+## Phase 6 arıza fotoğrafları
+
+MaintenanceAttachments, RequestId üzerinden MaintenanceRequests ve UploadedByUserId üzerinden Users ile ilişkilidir. AttachmentId birincil anahtar ve StorageKey dosyanın benzersiz adıdır. ByteLength, Sha256 ve UploadedAt bütünlük ve tarih bilgisidir. Site kapsamı talep kaydından gelir. Dosya biçimi yeniden kodlanmış PNG'dir.

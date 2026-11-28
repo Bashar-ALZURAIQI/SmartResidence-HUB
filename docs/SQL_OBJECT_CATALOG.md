@@ -54,3 +54,7 @@ usp_WebDocuments yönetici ve site kapsamını, bir belge seçildiyse aktif kayd
 ## Phase 6 sözleşme nesneleri
 
 usp_WebContracts site sınırında listeyi, ilişkileri, uygun ek belgeleri, seçili sözleşmeyi ve denetim geçmişini döndürür. usp_WebWriteContract, yetki, belge ve ikamet ilişkisini denetler. Yazım ile AuditLogs kaydı aynı transaction içindedir. Düzenleme için rowversion eşleşmelidir.
+
+## Phase 6 arıza fotoğrafı nesneleri
+
+fn_WebCanReadMaintenancePhotos geçerli yönetici site rolü veya isteği oluşturan sakinin etkin ikametini denetler. usp_WebMaintenancePhotos liste veya korumalı dosya anahtarını, usp_WebAddMaintenancePhoto ise site ve oluşturucu denetimli ek kaydını döndürür. Yazım aynı talep üzerinde eşzamanlı işlemde 12 sınırını transaction kilidiyle korur.

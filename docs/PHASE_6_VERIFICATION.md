@@ -25,3 +25,7 @@ Phase 5 tarayıcı regresyonu yeniden geçti. Ölçülen örnek Edge süreleri b
 Edge'de sözleşme oluşturuldu, yaklaşan bitiş uyarısı gösterildi, sözleşme durumu değiştirildi ve geçmişten okundu. Eski rowversion gönderimi HTTP 409 döndürdü. Başka site kapsamında kayda erişilemedi. Sözleşme yazımı ikamet ve aidat tablolarını değiştirmez.
 
 Sözleşmeye sentetik PDF eklendi ve tekrar açılışta bağ doğrulandı. Eşzamanlı iki aynı revision yazımı HTTP 302 ve 409 ile sonuçlandı.
+
+## Arıza fotoğrafları
+
+Edge ile JPG ve PNG yükleme, iki fotoğrafın önizlemesi, 390 pikselde indirme ve başka talebe erişim reddi geçti. EXIF yönü çıktıya doğru uygulandı ve PNG içinde EXIF alanı bulunmadı. Geçersiz içerik ve 5 MB üzeri dosya reddedildi. SQL'de iki rolün site sınırı, yeniden migration ve K8 grubundaki 9 kontrol geçti.

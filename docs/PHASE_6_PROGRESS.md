@@ -39,3 +39,9 @@ Edge'de PDF yükleme, yanlış biçim ve dosya adı reddi, 10 MB sınırı, ayn�
 Sıradaki adım talebe bağlı, yeniden kodlanan arıza fotoğraflarıdır. Personel, bildirim merkezi, hesap yönetimi, ayarlar, denetim ekranı, yerelleştirme ve yedek araçları bekliyor.
 
 Sözleşme ek doğrulaması cb1e1fa üzerindeki modülü yeniden yazmadan tamamlandı. Edge'de sentetik PDF sözleşmeye bağlandı ve tekrar açıldığında ilişki korundu. Aynı güncel revision ile eşzamanlı iki istekten biri kaydedildi, diğeri HTTP 409 döndürdü. SQL migration daha önce izole kopyada ve CMD ile doğrulandı. Fotoğraf iş ağacındaki bağımsız değişiklikler korundu.
+
+## Arıza fotoğrafları
+
+Önceki doğrulanan push 6aad81a. MaintenanceAttachments, talep yetki fonksiyonu, iki SQL prosedürü ve özel depolama üzerinde JPG/PNG yeniden kodlama eklendi. Phase 6 SQL betiği ayrı SQL kopyasında iki kez çalıştı. Derleme uyarısız ve NuGet denetimi temizdi.
+
+Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi. Mobil önizleme ve gerçek indirme, geçersiz görüntü reddi, EXIF yönü ve metadata temizleme ile farklı talep reddi geçti. Ayrı testte 5 MB üst sınırı, SQL'de iki rol için site izolasyonu ve 9 K8 kontrolü doğrulandı. PDF belge regresyonu ve Phase 5 tarayıcı paketi geçti. Fotoğraflar DOCUMENT_STORAGE.md dosyasında belgelenmiştir. Sıradaki modül personel yönetimi.

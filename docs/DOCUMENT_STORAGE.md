@@ -15,3 +15,11 @@ Yedek için STOP.cmd ile yeni yazımları durdurun. SQL yedeği ve belge kökün
 ## İlişkiler
 
 Documents.SiteId Sites tablosuna, (SiteId,UnitId) Units tablosuna ve UploadedByUserId Users tablosuna bağlanır. Birincil anahtar DocumentId, fiziksel depolama anahtarı StorageKey alanıdır. Site ve arşiv durumu liste indeksindedir. Sözleşme ve bakım fotoğrafı ilişkileri ayrı özelliklerdir.
+
+## Arıza fotoğrafları
+
+Talep ayrıntısındaki Fotoğraflar sayfasından JPG ve PNG yüklenebilir. Girdi sınırı 5 MB, yeniden kodlanan çıktı sınırı 10 MB ve talep başına sınır 12 fotoğraftır. En fazla 20 megapiksel ve tek kare doğrulanır. Dosya imzası ve kod çözücü biçimi denetlenir. Görüntü kısıtlı piksel tamponuna açılır ve yön bilgisi piksellere uygulanarak yeni PNG oluşturulur. Özgün dosya, konum bilgisi ve EXIF alanları saklanmaz. Antivirüs taraması yapılmaz.
+
+[SkiaSharp 4.151.0](https://www.nuget.org/packages/SkiaSharp/4.151.0) yerel görüntü kodlamasında kullanılır. Paket ve yerel Windows bağımlılığı MIT lisanslıdır. NuGet denetiminde bilinen açık bildirilmedi. Çalışma zamanı dış ağdan görüntü veya kitaplık çekmez.
+
+Yönetici yalnızca yetkili sitesinin, sakin yalnızca etkin ilişkisi içindeki kendi oluşturduğu talebin fotoğraflarını görür. SQL, istek kimliğini ve fotoğrafın o isteğe ait olduğunu her okumada doğrular. Site dışı, başka sakin ve başka talep bağlantıları 404 döndürür. K8 talep oluşturma prosedürü değişmez.
