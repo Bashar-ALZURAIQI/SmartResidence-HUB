@@ -11,3 +11,11 @@
 ## Excel raporları
 
 Önceki doğrulanan push 6ccff7e. Workspace, ReportSpreadsheet ve web entegrasyon paketi dört raporun XLSX çıktısını destekliyor. SQL migration uygulanmadı. Dört dosya, gider toplamı ve rol/site reddi geçti. REPORT_EXPORTS.md belgeyi ve MIT bağımlılığını açıklar. Sıradaki adım PDF çıktısı.
+
+## PDF ve temel regresyon
+
+Önceki doğrulanan push bb1519d. ReportPdf, rapor ekranı, yerel logo ve test paketi dört PDF çıktısını ekledi. CMD paket değişikliğini algılayıp varlık dosyasını yeniler. Dört PDF indirildi ve görüntüsü incelendi. Gider toplamı PDF, XLSX ve SQL ile eşleşti. Site ve sakin reddi geçti. Phase 5 tarayıcı grupları yeniden geçti.
+
+Akademik yedek ayrı SmartResidenceDB_Phase6Regression kopyasına CHECKSUM ile geri yüklendi. Bu kopyada 52 kural, 7 web SQL sözleşmesi ve 3 eşzamanlılık kontrolü geçti. SQL testlerinin veritabanı adı yerel kopyalarda değiştirildi. Depodaki akademik testler ve canlı şema korunuyor. Makbuz bir sonraki geliştirmedir.
+
+Devam oturumunda Edge üzerinden sekiz dosya indirildi ve harici istek görülmedi. =, +, - ve @ ile başlayan sentetik XLSX değerleri metin olarak korundu. 125 satırlık PDF beş sayfada başlık, sayfa numarası ve toplam doğrulamasını geçti. START.cmd ile paket yenileme ve SQL sağlık denetimi geçti.

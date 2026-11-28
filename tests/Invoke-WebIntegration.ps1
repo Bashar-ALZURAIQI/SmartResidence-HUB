@@ -128,6 +128,9 @@ try {
         $export = "/Admin/Workspace/reports?report=Expenses&download=xlsx"
         Verify ((Send $admin "$export&siteId=$otherSite").Location -like '*Denied*') 'Excel başka siteye kapalı'
         Verify ((Send $resident "$export&siteId=$site").Location -like '*Denied*') 'Excel sakin rolüne kapalı'
+        $pdfUrl = $export.Replace('download=xlsx','download=pdf')
+        Verify ((Send $admin "$pdfUrl&siteId=$otherSite").Location -like '*Denied*') 'PDF başka siteye kapalı'
+        Verify ((Send $resident "$pdfUrl&siteId=$site").Location -like '*Denied*') 'PDF sakin rolüne kapalı'
         Verify ((Send $admin "/Admin/Workspace/reports?siteId=$site&report=Unknown&download=xlsx").Status -eq 400) 'Excel geçersiz raporu reddeder'
         foreach ($report in @('Debt','Monthly','Expenses','Maintenance')) {
             $response = $admin.GetAsync("/Admin/Workspace/reports?siteId=$site&report=$report&download=xlsx").GetAwaiter().GetResult()
@@ -151,6 +154,15 @@ try {
                     [IO.File]::WriteAllBytes((Join-Path (Resolve-Path $CaptureDirectory) "$report.xlsx"), $bytes)
                 }
             } finally { $response.Dispose() }
+            $pdf = $admin.GetAsync("/Admin/Workspace/reports?siteId=$site&report=$report&download=pdf").GetAwaiter().GetResult()
+            try {
+                Verify ($pdf.IsSuccessStatusCode -and $pdf.Content.Headers.ContentType.MediaType -eq 'application/pdf') "PDF indirme $report"
+                $bytes = $pdf.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+                Verify ($bytes.Length -gt 5 -and [Text.Encoding]::ASCII.GetString($bytes, 0, 5) -eq '%PDF-') "PDF başlığı $report"
+                if ($CaptureDirectory) {
+                    [IO.File]::WriteAllBytes((Join-Path (Resolve-Path $CaptureDirectory) "$report.pdf"), $bytes)
+                }
+            } finally { $pdf.Dispose() }
         }
     }
     $mine=Send $resident "/Resident/Portal?unitId=$unit"
@@ -268,6 +280,7 @@ ELSE SELECT 0;
         $blockPrefix='Phase5-'+[guid]::NewGuid().ToString('N')+'-'
         $null=SqlValue "WITH n AS(SELECT TOP(21) ROW_NUMBER() OVER(ORDER BY UnitId) AS RowNo FROM dbo.Units) INSERT dbo.Blocks(SiteId,Name) SELECT $env:SR_TEST_SITE,N'$blockPrefix'+CONVERT(nvarchar(5),RowNo) FROM n;"
         try {
+            $env:SR_TEST_REPORT_EXPORTS=if($ReportExports){'1'}else{'0'}
             & node tests/Capture-Phase5.cjs $CaptureDirectory
             if($LASTEXITCODE){throw 'Phase 5 tarayıcı doğrulaması başarısız.'}
         } finally {

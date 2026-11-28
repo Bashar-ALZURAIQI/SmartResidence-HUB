@@ -53,6 +53,33 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        if (process.env.SR_TEST_REPORT_EXPORTS === "1") {
+            const reports = "/Admin/Workspace/reports";
+            for (const report of ["Debt", "Monthly", "Expenses", "Maintenance"]) {
+                await visit(admin, reports + "?siteId=" + site + "&report=" + report);
+                for (const [label, suffix] of [["PDF indir", ".pdf"], ["Excel indir", ".xlsx"]]) {
+                    const [file] = await Promise.all([
+                        admin.waitForEvent("download"),
+                        admin.getByRole("button", { name: label, exact: true }).click()
+                    ]);
+                    assert.ok(file.suggestedFilename().endsWith(suffix));
+                    assert.equal(await file.failure(), null);
+                }
+            }
+            await visit(admin, reports + "?siteId=" + alternate + "&report=Expenses");
+            await admin.locator("#from").fill("2001-01-01");
+            await admin.locator("#to").fill("2001-01-31");
+            const [filtered] = await Promise.all([
+                admin.waitForEvent("download"),
+                admin.getByRole("button", { name: "Excel indir" }).click()
+            ]);
+            const url = new URL(filtered.url());
+            assert.equal(url.searchParams.get("siteId"), alternate);
+            assert.equal(url.searchParams.get("fromDate"), "2001-01-01");
+            assert.equal(url.searchParams.get("toDate"), "2001-01-31");
+            assert.equal(await filtered.failure(), null);
+            console.log("PASS: Edge ile sekiz rapor indirmesi ve tarih/site filtreleri.");
+        }
         await visit(admin, adminPath("dashboard"));
         await admin.waitForFunction(() => [...document.querySelectorAll(".chart-grid canvas")].filter(canvas => canvas.getClientRects().length).every(canvas => window.Chart?.getChart(canvas)));
         const source = await admin.locator(".priority-metrics .linked-metric").first().locator("strong").textContent();

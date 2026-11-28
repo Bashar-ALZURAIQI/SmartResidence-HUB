@@ -9,6 +9,9 @@ namespace SmartResidence.Web.Services;
 
 public static class ReportSpreadsheet
 {
+    internal static readonly HashSet<string> MonetaryColumns = new(StringComparer.Ordinal)
+        { "OutstandingDebt", "LateFeeReviewAmount", "AccruedAmount", "CollectedAmount", "TotalAmount" };
+
     public static byte[] Create(SqlResult report, string title, string site, string filters, DateTime created)
     {
         using var output = new MemoryStream();
@@ -44,11 +47,9 @@ public static class ReportSpreadsheet
             foreach (var row in report.Rows)
                 data.AppendChild(new Row(row.Select((value, index) => Value(value, report.Columns[index]))));
 
-            var money = new HashSet<string>(StringComparer.Ordinal)
-                { "OutstandingDebt", "LateFeeReviewAmount", "AccruedAmount", "CollectedAmount", "TotalAmount" };
-            if (report.Columns.Any(money.Contains))
+            if (MonetaryColumns.Overlaps(report.Columns))
             {
-                data.AppendChild(new Row(report.Columns.Select((column, index) => money.Contains(column)
+                data.AppendChild(new Row(report.Columns.Select((column, index) => MonetaryColumns.Contains(column)
                     ? Value(report.Rows.Sum(row => (decimal?)row[index] ?? 0m), column)
                     : Text(index == 0 ? "Toplam" : "" , 1))));
             }

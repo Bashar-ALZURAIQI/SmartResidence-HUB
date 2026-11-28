@@ -12,6 +12,7 @@ $credentials=Join-Path $local 'phase5-credentials.clixml'
 $receipt=Join-Path $local 'web-process.json'
 $revision=Join-Path $local 'web-sql-version.txt'
 $project=Join-Path $root 'src/SmartResidence.Web'
+$packageRevision=Join-Path $local 'web-package-version.txt'
 $exe=Join-Path $project 'bin/Release/net10.0/SmartResidence.Web.exe'
 $url='http://127.0.0.1:5094'
 $server='.\SQLEXPRESS'
@@ -101,9 +102,13 @@ $env:ASPNETCORE_URLS=$url
 $env:ASPNETCORE_ENVIRONMENT='Production'
 $env:ConnectionStrings__SmartResidence="Server=$server;Database=$database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True"
 $env:Database__ApplicationRolePassword=$stored.Role.GetNetworkCredential().Password
-if(!(Test-Path -LiteralPath (Join-Path $project 'obj/project.assets.json'))){
-    & dotnet restore $project
+$packageFingerprint=(Get-FileHash -LiteralPath (Join-Path $project 'SmartResidence.Web.csproj')).Hash
+if(!(Test-Path -LiteralPath (Join-Path $project 'obj/project.assets.json')) -or
+    !(Test-Path -LiteralPath $packageRevision) -or
+    (Get-Content -Raw -LiteralPath $packageRevision).Trim() -ne $packageFingerprint){
+    & dotnet restore $project --ignore-failed-sources
     Confirm-Result 'Paketler hazırlanamadı. İlk kurulumda NuGet erişimini denetleyin.'
+    $packageFingerprint | Set-Content -LiteralPath $packageRevision -Encoding ASCII
 }
 & dotnet build $project --no-restore -c Release
 Confirm-Result 'Web uygulaması derlenemedi.'

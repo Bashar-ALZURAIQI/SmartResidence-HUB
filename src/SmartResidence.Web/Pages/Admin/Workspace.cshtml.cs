@@ -8,7 +8,7 @@ using static SmartResidence.Web.Data.SqlGateway;
 
 namespace SmartResidence.Web.Pages.Admin;
 
-public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> logger) : PageModel
+public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> logger, IWebHostEnvironment environment) : PageModel
 {
     public static IReadOnlyDictionary<string, string> ReportTitles { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
@@ -64,7 +64,7 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
     public async Task<IActionResult> OnGetAsync(string? download, CancellationToken token)
     {
         if (!WorkspaceFields.Sections.ContainsKey(Section)) return NotFound();
-        if (download is not null && (Section != "reports" || download != "xlsx")) return NotFound();
+        if (download is not null && (Section != "reports" || download is not ("xlsx" or "pdf"))) return NotFound();
         if (ModelState.Any(entry => entry.Value?.Errors.Count > 0 && entry.Key is
             (nameof(Section) or nameof(SiteId) or nameof(UnitId) or nameof(TypeId) or nameof(BlockId)
              or nameof(PeriodMonth) or nameof(PeriodYear) or nameof(RecordId) or nameof(PageNo) or nameof(Search) or nameof(FromDate) or nameof(ToDate) or nameof(Report))))
@@ -77,11 +77,12 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
             if (Section == "reports" && !ReportTitles.ContainsKey(Report))
                 return BadRequest("Rapor türü geçersiz.");
             await LoadAsync(token);
-            if (download == "xlsx")
+            if (download is not null)
             {
                 if (!ActiveSite) return Forbid();
-                if (Tables[0].Rows.Count > 1_048_570)
-                    return BadRequest("Excel satır sınırı aşıldı. Rapor kapsamını daraltın.");
+                var rowLimit = download == "pdf" ? 10_000 : 1_048_570;
+                if (Tables[0].Rows.Count > rowLimit)
+                    return BadRequest("Dışa aktarma satır sınırı aşıldı. Rapor kapsamını daraltın.");
                 var site = (string)Sites.Rows.Single(row => (int)row[0]! == SiteId)[1]!;
                 var filters = new List<string>();
                 if (!Report.Equals("Expenses", StringComparison.OrdinalIgnoreCase))
@@ -94,8 +95,13 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
                     if (FromDate is DateOnly from) filters.Add($"Başlangıç: {from:dd.MM.yyyy}");
                     if (ToDate is DateOnly to) filters.Add($"Bitiş: {to:dd.MM.yyyy}");
                 }
-                return File(ReportSpreadsheet.Create(Tables[0], ReportTitles[Report], site,
-                    filters.Count == 0 ? "Filtre: Tümü" : string.Join(" · ", filters), DateTime.UtcNow.AddHours(3)),
+                var filterText = filters.Count == 0 ? "Filtre: Tümü" : string.Join(" · ", filters);
+                var created = DateTime.UtcNow.AddHours(3);
+                Response.Headers.CacheControl = "no-store";
+                if (download == "pdf")
+                    return File(ReportPdf.Create(Tables[0], ReportTitles[Report], site, filterText, created,
+                        Path.Combine(environment.WebRootPath, "brand-print.png")), "application/pdf", "smartresidence-rapor.pdf");
+                return File(ReportSpreadsheet.Create(Tables[0], ReportTitles[Report], site, filterText, created),
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "smartresidence-rapor.xlsx");
             }
             return Page();
