@@ -1,6 +1,6 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
 param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
-    [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos)
+    [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -15,7 +15,7 @@ $env:Demo__ResidentPassword=[Convert]::ToHexString([Security.Cryptography.Random
 if($LASTEXITCODE){throw 'Test SQL kurulumu başarısız.'}
 & dotnet run --no-build --no-launch-profile --project src/SmartResidence.Web -- --hazirla
 if($LASTEXITCODE){throw 'Sentetik test hesabı kurulumu başarısız.'}
-if($PaymentReceipts -or $Documents -or $Contracts -or $Photos){
+if($PaymentReceipts -or $Documents -or $Contracts -or $Photos -or $Staff){
     & sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -f 65001 -d $db -i database/apply-phase-6.sql
     if($LASTEXITCODE){throw 'Phase 6 test SQL kurulumu başarısız.'}
 }
@@ -315,15 +315,19 @@ ELSE SELECT 0;
             $env:SR_TEST_REPORT_EXPORTS=if($ReportExports){'1'}else{'0'}
             $env:SR_TEST_DOCUMENTS=if($Documents){'1'}else{'0'}
             $env:SR_TEST_CONTRACTS=if($Contracts){'1'}else{'0'}
-            if($Photos){
-                $env:SR_TEST_PHOTO_REQUEST=SqlValue @"
+            if($Photos -or $Staff){
+                $request=SqlValue @"
 DECLARE @Actor int=(SELECT UserId FROM dbo.Users WHERE Username='ornek-sakin-01-1');
 DECLARE @Unit int=(SELECT UnitId FROM dbo.Units WHERE SiteId=$env:SR_TEST_SITE AND UnitNumber='1');
 DECLARE @Category int=(SELECT MIN(CategoryId) FROM dbo.MaintenanceCategories);
 DECLARE @Today date=dbo.fn_BusinessDate();
-EXEC dbo.usp_CreateMaintenanceRequest @Actor,@Unit,@Category,N'Sentetik fotoğraf doğrulaması',@Today;
+EXEC dbo.usp_CreateMaintenanceRequest @Actor,@Unit,@Category,N'Sentetik bakım doğrulaması',@Today;
 "@
-                $env:SR_TEST_OTHER_PHOTO_REQUEST=SqlValue "SELECT MIN(m.RequestId) FROM dbo.MaintenanceRequests m JOIN dbo.Units u ON u.UnitId=m.UnitId WHERE u.SiteId=$env:SR_TEST_SITE AND u.UnitNumber='2';"
+                if($Photos){
+                    $env:SR_TEST_PHOTO_REQUEST=$request
+                    $env:SR_TEST_OTHER_PHOTO_REQUEST=SqlValue "SELECT MIN(m.RequestId) FROM dbo.MaintenanceRequests m JOIN dbo.Units u ON u.UnitId=m.UnitId WHERE u.SiteId=$env:SR_TEST_SITE AND u.UnitNumber='2';"
+                }
+                if($Staff){$env:SR_TEST_STAFF_REQUEST=$request}
             }
             if($PaymentReceipts){
                 $env:SR_TEST_RECEIPT=SqlValue "SELECT TOP(1) p.PaymentId FROM dbo.Payments p JOIN dbo.Units u ON u.UnitId=p.UnitId WHERE u.SiteId=$env:SR_TEST_SITE AND u.UnitNumber='1' ORDER BY p.PaymentId DESC;"
@@ -345,7 +349,7 @@ EXEC dbo.usp_CreateMaintenanceRequest @Actor,@Unit,@Category,N'Sentetik fotoğra
 finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}
     foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword',
-        'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST')){
+        'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST','SR_TEST_STAFF_REQUEST')){
         [Environment]::SetEnvironmentVariable($key,$null,'Process')
     }
     if(Test-Path ($log+'.err')){Get-Content ($log+'.err') -Tail 18}

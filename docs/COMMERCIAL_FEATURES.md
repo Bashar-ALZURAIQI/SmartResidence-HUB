@@ -7,3 +7,9 @@ Sözleşme, ikamet yetkisi veya aidat kaydı oluşturmaz, değiştirmez ve iptal
 Etkin sözleşmelerin bitişine 30 gün kaldığında yönetici listesi uyarı gösterir. Bitiş tarihi geçince süresi doldu uyarısı görünür. Uyarı geçerli kayıttan hesaplanır, sayfa yenilemesi bildirim satırı üretmez. Bu uyarılar yönetici listesindedir. Bildirim merkezi ve okundu durumu ayrı aşamadır.
 
 Her değişiklik AuditLogs üzerinde kullanıcı ve durum/tarih özeti bırakır. Açıklama metni denetim kaydına kopyalanmaz. Eşzamanlı değişen sözleşmenin eski sürümü kaydedilemez.
+
+## Personel ve iş yükü
+
+Personel sayfası mevcut Staff kaydına uzmanlık alanı ekler. Personel için ayrı oturum veya rol oluşturulmaz. Pasif personel yeni göreve atanamaz. Mevcut görevler listelenmeye devam eder ve gerektiğinde bakım ekranından yeniden atanır.
+
+Açık, geciken ve kapanmış adetler güncel atamadan gelir. Ortalama süre, güncel atamalı kapanmış kayıtlarda açılış ile son kapanış olayı arasındaki farktır. Kapanış olayı olmayan kayıtlarda süre uydurulmaz. Bu ölçüm, geçmiş atama değişiklikleri bilinmediğinde bireysel performans kanıtı olarak kullanılmaz.

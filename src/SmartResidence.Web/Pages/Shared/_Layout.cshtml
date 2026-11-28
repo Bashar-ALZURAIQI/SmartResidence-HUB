@@ -58,6 +58,11 @@
                                aria-current="@(contractsCurrent ? "page" : null)" title="Sözleşmeler">
                                 <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Sözleşmeler</span>
                             </a>
+                            var staffCurrent = Equals(ViewContext.RouteData.Values["page"], "/Admin/Staff");
+                            <a class="nav-link @(staffCurrent ? "current" : "")" asp-page="/Admin/Staff" asp-route-siteId="@site"
+                               aria-current="@(staffCurrent ? "page" : null)" title="Personel">
+                                <svg aria-hidden="true"><use href="/icons.svg#people"></use></svg><span class="nav-label">Personel</span>
+                            </a>
                             <a class="nav-link" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts" title="Bildirimler">
                                 <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span>
                             </a>

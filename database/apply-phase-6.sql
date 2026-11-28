@@ -13,6 +13,7 @@ GO
 :r database/procedures/07-documents.sql
 :r database/procedures/08-contracts.sql
 :r database/procedures/09-maintenance-photos.sql
+:r database/procedures/10-staff.sql
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebPaymentReceipt TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebDocuments TO SmartResidenceWeb;
@@ -27,5 +28,9 @@ GRANT EXECUTE ON OBJECT::dbo.usp_WebMaintenancePhotos TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebAddMaintenancePhoto TO SmartResidenceWeb;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebMaintenancePhotos TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebAddMaintenancePhoto TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebStaff TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveStaff TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebStaff TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveStaff TO SmartResidenceApp;
 COMMIT TRANSACTION;
 GO

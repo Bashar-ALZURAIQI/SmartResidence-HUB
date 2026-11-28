@@ -45,3 +45,7 @@ Sözleşme ek doğrulaması cb1e1fa üzerindeki modülü yeniden yazmadan tamaml
 Önceki doğrulanan push 6aad81a. MaintenanceAttachments, talep yetki fonksiyonu, iki SQL prosedürü ve özel depolama üzerinde JPG/PNG yeniden kodlama eklendi. Phase 6 SQL betiği ayrı SQL kopyasında iki kez çalıştı. Derleme uyarısız ve NuGet denetimi temizdi.
 
 Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi. Mobil önizleme ve gerçek indirme, geçersiz görüntü reddi, EXIF yönü ve metadata temizleme ile farklı talep reddi geçti. Ayrı testte 5 MB üst sınırı, SQL'de iki rol için site izolasyonu ve 9 K8 kontrolü doğrulandı. PDF belge regresyonu ve Phase 5 tarayıcı paketi geçti. Fotoğraflar DOCUMENT_STORAGE.md dosyasında belgelenmiştir. Sıradaki modül personel yönetimi.
+
+## Personel yönetimi
+
+Önceki doğrulanan push d715f13. Phase 6 migration, Staff.Specialization ve iki site kapsamlı SQL prosedürünü ekledi. Ayrı veritabanında migration ve uyarısız yapı geçti. Edge personel oluşturma, uzmanlık güncellemesi, pasife alma, gerçek arıza ataması ve kapanış olayından SQL çözüm göstergesi ile site izolasyonunu doğruladı. Yeni rol veya kimlik tablosu yoktur. Sıradaki modül bildirim merkezi.

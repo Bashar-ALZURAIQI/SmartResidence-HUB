@@ -29,3 +29,7 @@ Sözleşmeye sentetik PDF eklendi ve tekrar açılışta bağ doğrulandı. Eşz
 ## Arıza fotoğrafları
 
 Edge ile JPG ve PNG yükleme, iki fotoğrafın önizlemesi, 390 pikselde indirme ve başka talebe erişim reddi geçti. EXIF yönü çıktıya doğru uygulandı ve PNG içinde EXIF alanı bulunmadı. Geçersiz içerik ve 5 MB üzeri dosya reddedildi. SQL'de iki rolün site sınırı, yeniden migration ve K8 grubundaki 9 kontrol geçti.
+
+## Personel
+
+Edge'de kayıt, atama, açık iş, kapanış olayı, ölçüm sayısı ve pasife alma doğrulandı. Farklı site kimliği ile personel ayrıntısı bulunamadı. Ortalama yalnızca kapanış kaydı mevcut görevlerden hesaplandı.

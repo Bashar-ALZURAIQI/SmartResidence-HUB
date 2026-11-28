@@ -58,3 +58,5 @@ usp_WebContracts site sınırında listeyi, ilişkileri, uygun ek belgeleri, se�
 ## Phase 6 arıza fotoğrafı nesneleri
 
 fn_WebCanReadMaintenancePhotos geçerli yönetici site rolü veya isteği oluşturan sakinin etkin ikametini denetler. usp_WebMaintenancePhotos liste veya korumalı dosya anahtarını, usp_WebAddMaintenancePhoto ise site ve oluşturucu denetimli ek kaydını döndürür. Yazım aynı talep üzerinde eşzamanlı işlemde 12 sınırını transaction kilidiyle korur.
+
+usp_WebStaff, mevcut Staff ataması ve MaintenanceStatusHistory üzerinden site kapsamlı ölçüm ve kayıt listesini döndürür. usp_WebSaveStaff adı, uzmanlığı ve etkinliğini yalnızca yetkili sitede ekler veya günceller, değişikliği AuditLogs içinde kaydeder.

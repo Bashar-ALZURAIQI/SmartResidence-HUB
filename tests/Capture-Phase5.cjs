@@ -53,6 +53,48 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        let staffUrl;
+        if (process.env.SR_TEST_STAFF_REQUEST) {
+            await visit(admin, "/Admin/Staff?siteId=" + site);
+            const editor = admin.locator("section.entry form");
+            const name = "Sentetik personel " + Date.now();
+            await editor.locator("#FullName").fill(name);
+            await editor.locator("#Specialization").fill("Elektrik");
+            await Promise.all([
+                admin.waitForURL(url => url.searchParams.has("id")),
+                editor.getByRole("button", { name: "Kaydet" }).click()
+            ]);
+            staffUrl = admin.url();
+            const id = new URL(staffUrl).searchParams.get("id");
+            const requestId = process.env.SR_TEST_STAFF_REQUEST;
+            const maintenance = "/Admin/Workspace/maintenance?siteId=" + site + "&recordId=" + requestId;
+            await visit(admin, maintenance);
+            const editRequest = admin.locator("section.entry form[method='post']");
+            const token = await editRequest.locator("input[name=__RequestVerificationToken]").inputValue();
+            for (const status of ["InProgress", "Closed"]) {
+                const response = await admin.request.post(origin + maintenance, { maxRedirects: 0, form: {
+                    __RequestVerificationToken: token, Operation: "maintenance", ItemId: requestId,
+                    "Input[status]": status, "Input[priority]": "Normal", "Input[staff]": id,
+                    "Input[resolution]": "Sentetik bakım doğrulaması"
+                } });
+                assert.equal(response.status(), 302);
+                assert.doesNotMatch(response.headers().location, /Denied/);
+                await visit(admin, new URL(staffUrl).pathname + new URL(staffUrl).search);
+                const cells = admin.getByRole("row").filter({ hasText: name }).getByRole("cell");
+                assert.equal(await cells.nth(status === "Closed" ? 5 : 3).textContent(), "1");
+                if (status === "Closed") assert.match(await cells.nth(6).textContent(), /\(1 ölçüm\)/);
+            }
+            await editor.locator("#Specialization").fill("Mekanik");
+            await editor.locator("#Active").selectOption("false");
+            await editor.getByRole("button", { name: "Kaydet" }).click();
+            const saved = admin.getByRole("row").filter({ hasText: name });
+            assert.match(await saved.textContent(), /Mekanik\s*Pasif/);
+            await photo(admin, "personel-masaustu");
+            const outOfScope = new URL(staffUrl);
+            outOfScope.searchParams.set("siteId", alternate);
+            assert.equal((await admin.request.get(outOfScope.href)).status(), 404);
+            console.log("PASS: Personel kaydı, güncelleme, pasif durum, atama ve SQL performans göstergeleri.");
+        }
         let contractUrl;
         if (process.env.SR_TEST_CONTRACTS === "1") {
             const contracts = "/Admin/Contracts?siteId=" + site;
@@ -278,6 +320,7 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (staffUrl) assert.equal((await resident.request.get(staffUrl, { maxRedirects: 0 })).status(), 302);
         if (process.env.SR_TEST_PHOTO_REQUEST) {
             const path = "/MaintenancePhotos/" + process.env.SR_TEST_PHOTO_REQUEST;
             await resident.setViewportSize({ width: 390, height: 900 });
