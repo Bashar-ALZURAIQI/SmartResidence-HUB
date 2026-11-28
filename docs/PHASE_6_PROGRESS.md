@@ -37,3 +37,5 @@ Edge'de PDF yükleme, yanlış biçim ve dosya adı reddi, 10 MB sınırı, ayn�
 Önceki doğrulanan push 46b118b. Contracts tablosu, yönetici ekranı, AuditLogs geçmişi, isteğe bağlı PDF eki ve veri kaynaklı bitiş uyarısı eklendi. Phase 6 migration betiği ayrı SQL kopyasında çalıştı. İlk Edge denemesi rowversion değerini dönüştürürken boş metin aldı. SQL'de önce binary(8) dönüşümü kullanıldı. Tekrarda oluşturma, uyarı, düzenleme, geçmiş, eski sürüm reddi ve site sınırı geçti.
 
 Sıradaki adım talebe bağlı, yeniden kodlanan arıza fotoğraflarıdır. Personel, bildirim merkezi, hesap yönetimi, ayarlar, denetim ekranı, yerelleştirme ve yedek araçları bekliyor.
+
+Sözleşme ek doğrulaması cb1e1fa üzerindeki modülü yeniden yazmadan tamamlandı. Edge'de sentetik PDF sözleşmeye bağlandı ve tekrar açıldığında ilişki korundu. Aynı güncel revision ile eşzamanlı iki istekten biri kaydedildi, diğeri HTTP 409 döndürdü. SQL migration daha önce izole kopyada ve CMD ile doğrulandı. Fotoğraf iş ağacındaki bağımsız değişiklikler korundu.

@@ -23,3 +23,5 @@ Phase 5 tarayıcı regresyonu yeniden geçti. Ölçülen örnek Edge süreleri b
 ## Sözleşmeler
 
 Edge'de sözleşme oluşturuldu, yaklaşan bitiş uyarısı gösterildi, sözleşme durumu değiştirildi ve geçmişten okundu. Eski rowversion gönderimi HTTP 409 döndürdü. Başka site kapsamında kayda erişilemedi. Sözleşme yazımı ikamet ve aidat tablolarını değiştirmez.
+
+Sözleşmeye sentetik PDF eklendi ve tekrar açılışta bağ doğrulandı. Eşzamanlı iki aynı revision yazımı HTTP 302 ve 409 ile sonuçlandı.

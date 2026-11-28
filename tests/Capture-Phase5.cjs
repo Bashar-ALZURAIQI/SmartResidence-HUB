@@ -56,6 +56,21 @@ async function run() {
         let contractUrl;
         if (process.env.SR_TEST_CONTRACTS === "1") {
             const contracts = "/Admin/Contracts?siteId=" + site;
+            let attachment;
+            if (process.env.SR_TEST_DOCUMENTS === "1") {
+                const exportUrl = origin + "/Admin/Workspace/reports?siteId=" + site + "&report=Expenses&download=pdf";
+                const pdf = await admin.request.get(exportUrl);
+                assert.equal(pdf.status(), 200);
+                await visit(admin, "/Admin/Documents?siteId=" + site);
+                const uploader = admin.locator("form[enctype='multipart/form-data']");
+                await uploader.locator("#Type").selectOption("Contract");
+                const name = "sentetik-sozlesme-" + Date.now() + ".pdf";
+                await uploader.getByLabel("PDF dosyası").setInputFiles({ name, mimeType: "application/pdf", buffer: await pdf.body() });
+                await uploader.getByRole("button", { name: "Yükle" }).click();
+                const link = admin.getByRole("row").filter({ hasText: name }).getByRole("link", { name: "İndir" });
+                attachment = new URL(await link.getAttribute("href"), origin).searchParams.get("id");
+                assert.match(attachment, /^\d+$/);
+            }
             await visit(admin, contracts);
             const editor = admin.locator("section.entry form");
             const relation = await editor.locator("#RelationId option").nth(1).getAttribute("value");
@@ -64,6 +79,7 @@ async function run() {
             await editor.locator("#Start").fill(date(-1));
             await editor.locator("#End").fill(date(7));
             await editor.locator("#Status").selectOption("Active");
+            if (attachment) await editor.locator("#DocumentId").selectOption(attachment);
             await editor.locator("#Notes").fill("Sentetik sözleşme");
             await Promise.all([
                 admin.waitForURL(url => url.searchParams.has("id")),
@@ -71,6 +87,7 @@ async function run() {
             ]);
             contractUrl = admin.url();
             assert.ok(await admin.getByText("Bitiş yaklaşıyor", { exact: true }).count() > 0);
+            if (attachment) assert.equal(await editor.locator("#DocumentId").inputValue(), attachment);
             const revision = await editor.locator("#Revision").inputValue();
             await editor.locator("#Status").selectOption("Ended");
             await editor.getByRole("button", { name: "Kaydet" }).click();
@@ -86,6 +103,13 @@ async function run() {
                 }
             });
             assert.equal(stale.status(), 409);
+            const race = {
+                __RequestVerificationToken: await editor.locator("input[name=__RequestVerificationToken]").inputValue(),
+                RelationId: relation, Start: date(-1), End: date(7), Type: "Lease", Status: "Ended",
+                Revision: await editor.locator("#Revision").inputValue(), DocumentId: attachment ?? ""
+            };
+            const saves = await Promise.all([1, 2].map(() => admin.request.post(contractUrl, { maxRedirects: 0, form: race })));
+            assert.deepEqual(saves.map(response => response.status()).sort(), [302, 409]);
             await photo(admin, "sozlesme-masaustu");
             const moved = new URL(contractUrl);
             moved.searchParams.set("siteId", alternate);
