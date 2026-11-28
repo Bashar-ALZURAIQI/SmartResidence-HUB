@@ -363,6 +363,9 @@
   <data name="Erişim reddedildi" xml:space="preserve">
     <value>Erişim reddedildi</value>
   </data>
+  <data name="Eskiden yeniye" xml:space="preserve">
+    <value>Eskiden yeniye</value>
+  </data>
   <data name="Etkin" xml:space="preserve">
     <value>Etkin</value>
   </data>
@@ -930,6 +933,9 @@
   <data name="Süresi doldu" xml:space="preserve">
     <value>Süresi doldu</value>
   </data>
+  <data name="Sıralama" xml:space="preserve">
+    <value>Sıralama</value>
+  </data>
   <data name="Tahakkuk" xml:space="preserve">
     <value>Tahakkuk</value>
   </data>
@@ -1115,6 +1121,9 @@
   </data>
   <data name="Yeni talep oluştur" xml:space="preserve">
     <value>Yeni talep oluştur</value>
+  </data>
+  <data name="Yeniden eskiye" xml:space="preserve">
+    <value>Yeniden eskiye</value>
   </data>
   <data name="Yönetim belgesi" xml:space="preserve">
     <value>Yönetim belgesi</value>

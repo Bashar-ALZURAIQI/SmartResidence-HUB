@@ -73,3 +73,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Birleşik yerel yedek
 
 Önceki doğrulanan push 9bf9192. Backup-LocalData.ps1 SQL ve fiziksel belge manifestini eşler, yedek listesi ve yeni test veritabanına geri yükleme sağlar. CMD ve yedek aynı yerel kilidi paylaşır. Windows PowerShell 5.1 ilk ayrıştırmada satır başında mantıksal işleci reddetti. Satır düzeni düzeltildi ve Backup, List, Verify ve RestoreTest geçti. Bir sentetik PDF ve PNG boyut ve SHA-256 ile eşleşti. Sıradaki işler büyük sentetik veri, erişilebilirlik ve son doğrulamadır.
+
+## Büyük veri ve sıralama
+
+Önceki doğrulanan push 846c76c. Denetim sayfası izinli iki SQL sırasını tüm sonuçlara sayfalamadan önce uyguluyor. Sürüm SQL prosedürü ayrı geri yükleme kopyasında doğrulandı. 50.000 denetim ve 15.000 bakım kaydı ile 2500. sayfa, üç Edge pano yükü, 90 sayfa PDF, 50.000 satır XLSX ve 2 MB üstü gerçek PDF yüklemesi ölçüldü. Ayrıntılar PERFORMANCE.md dosyasındadır. Sıradaki adım erişilebilirlik ve akademik kapanış doğrulamasıdır.

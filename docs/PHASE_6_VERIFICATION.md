@@ -57,3 +57,7 @@ Edge, Türkçe başlangıç ve dönüşü, İngilizce giriş ve pano, Arapça gi
 ## Birleşik yedek
 
 Yerleşik Windows PowerShell 5.1 ile iki fiziksel dosyalı sentetik SQL kopyası yedeklendi. Yedek listelendi ve CHECKSUM ile doğrulandı. Ayrı veritabanına geri yükleme, SQL manifesti ve PDF/PNG karmaları eşleşti.
+
+## Performans
+
+Ayrı SQL kopyasında 50.000 denetim ve 15.000 bakım kaydı kullanıldı. SQL sıralaması ve 2500. sayfa HTTP için doğrulandı. Üç Edge pano yüklemesi 2.661–2.830 ms aralığında ölçüldü. PDF ve Excel büyük örnek toplamları doğrulandı. Ayrıntılı sonuçlar PERFORMANCE.md dosyasındadır.

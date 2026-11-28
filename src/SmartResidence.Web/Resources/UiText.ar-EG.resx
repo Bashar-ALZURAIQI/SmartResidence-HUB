@@ -363,6 +363,9 @@
   <data name="Erişim reddedildi" xml:space="preserve">
     <value>رُفض الوصول</value>
   </data>
+  <data name="Eskiden yeniye" xml:space="preserve">
+    <value>الأقدم أولًا</value>
+  </data>
   <data name="Etkin" xml:space="preserve">
     <value>نشط</value>
   </data>
@@ -930,6 +933,9 @@
   <data name="Süresi doldu" xml:space="preserve">
     <value>منتهي الصلاحية</value>
   </data>
+  <data name="Sıralama" xml:space="preserve">
+    <value>ترتيب الفرز</value>
+  </data>
   <data name="Tahakkuk" xml:space="preserve">
     <value>الاستحقاق</value>
   </data>
@@ -1115,6 +1121,9 @@
   </data>
   <data name="Yeni talep oluştur" xml:space="preserve">
     <value>إنشاء طلب جديد</value>
+  </data>
+  <data name="Yeniden eskiye" xml:space="preserve">
+    <value>الأحدث أولًا</value>
   </data>
   <data name="Yönetim belgesi" xml:space="preserve">
     <value>وثيقة إدارية</value>

@@ -1,13 +1,14 @@
 -- Denetim ekranı yalnızca site kapsamındaki okunabilir, güvenli alanları döndürür.
 CREATE OR ALTER PROCEDURE dbo.usp_WebAuditLog
     @ActorUserId int,@SiteId int,@Entity varchar(50)=NULL,@Search nvarchar(100)=NULL,
-    @From date=NULL,@To date=NULL,@Page int=1
+    @From date=NULL,@To date=NULL,@Page int=1,@Sort varchar(8)='Newest'
 AS
 BEGIN
     SET NOCOUNT ON;
     IF dbo.fn_HasSiteRole(@ActorUserId,@SiteId,'SiteAdministrator')=0
         THROW 52001,N'Etkin site ve yönetici yetkisi gerekir.',1;
     IF @Page IS NULL OR @Page NOT BETWEEN 1 AND 100000 OR @From>@To
+       OR @Sort IS NULL OR @Sort NOT IN ('Newest','Oldest')
         THROW 53001,N'Denetim filtresi geçersiz.',1;
     DECLARE @FromUtc datetime2(0)=DATEADD(hour,-3,CONVERT(datetime2(0),NULLIF(@From,'00010101')));
     DECLARE @ToUtc datetime2(0)=DATEADD(hour,-3,DATEADD(day,1,CONVERT(datetime2(0),NULLIF(@To,'99991231'))));
@@ -20,8 +21,12 @@ BEGIN
       AND (@FromUtc IS NULL OR l.OccurredAt>=@FromUtc) AND (@ToUtc IS NULL OR l.OccurredAt<@ToUtc)
       AND (@Search IS NULL OR CHARINDEX(@Search,usr.Username)>0 OR CHARINDEX(@Search,l.ActionCode)>0
             OR TRY_CONVERT(int,@Search)=l.EntityId)
-    ORDER BY l.OccurredAt DESC,l.AuditLogId DESC
-    OFFSET (CONVERT(bigint,@Page)-1)*20 ROWS FETCH NEXT 20 ROWS ONLY;
+    ORDER BY CASE WHEN @Sort='Oldest' THEN l.OccurredAt END ASC,
+        CASE WHEN @Sort='Oldest' THEN l.AuditLogId END ASC,
+        CASE WHEN @Sort='Newest' THEN l.OccurredAt END DESC,
+        CASE WHEN @Sort='Newest' THEN l.AuditLogId END DESC
+    OFFSET (CONVERT(bigint,@Page)-1)*20 ROWS FETCH NEXT 20 ROWS ONLY
+    OPTION(RECOMPILE);
 END;
 GO
 

@@ -28,6 +28,7 @@ public sealed class AuditModel(SqlGateway database) : PageModel
     [BindProperty(SupportsGet = true)] public string? Search { get; set; }
     [BindProperty(SupportsGet = true)] public DateOnly? From { get; set; }
     [BindProperty(SupportsGet = true)] public DateOnly? To { get; set; }
+    [BindProperty(SupportsGet = true)] public string Sort { get; set; } = "Newest";
     public SqlResult Sites { get; private set; } = SqlResult.Empty;
     public SqlResult Entries { get; private set; } = SqlResult.Empty;
     private int Actor => AccountService.Actor(User);
@@ -35,7 +36,8 @@ public sealed class AuditModel(SqlGateway database) : PageModel
     public async Task<IActionResult> OnGetAsync(CancellationToken token)
     {
         if (!ModelState.IsValid || PageNo is < 1 or > 100_000 || From > To || Search?.Length > 100
-            || Entity is not null && !Types.ContainsKey(Entity)) return BadRequest(UiText.Message(HttpContext, "Denetim filtresi geçersiz."));
+            || Entity is not null && !Types.ContainsKey(Entity) || Sort is not ("Newest" or "Oldest"))
+            return BadRequest(UiText.Message(HttpContext, "Denetim filtresi geçersiz."));
         try
         {
             Sites = (await database.CallAsync("dbo.usp_WebAdminSites", token, Param("@ActorUserId", Actor)))[0];
@@ -43,7 +45,7 @@ public sealed class AuditModel(SqlGateway database) : PageModel
             if (!Sites.Rows.Any(row => (int)row[0]! == SiteId && row[2] is true)) return Forbid();
             Entries = (await database.CallAsync("dbo.usp_WebAuditLog", token, Param("@ActorUserId", Actor),
                 Param("@SiteId", SiteId), Param("@Entity", Entity), Param("@Search", Search?.Trim()),
-                Param("@From", From), Param("@To", To), Param("@Page", PageNo)))[0];
+                Param("@From", From), Param("@To", To), Param("@Page", PageNo), Param("@Sort", Sort)))[0];
             Response.Headers.CacheControl = "no-store";
             return Page();
         }

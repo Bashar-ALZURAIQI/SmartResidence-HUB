@@ -363,6 +363,9 @@
   <data name="Erişim reddedildi" xml:space="preserve">
     <value>Access denied</value>
   </data>
+  <data name="Eskiden yeniye" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
   <data name="Etkin" xml:space="preserve">
     <value>Active</value>
   </data>
@@ -930,6 +933,9 @@
   <data name="Süresi doldu" xml:space="preserve">
     <value>Expired</value>
   </data>
+  <data name="Sıralama" xml:space="preserve">
+    <value>Sort order</value>
+  </data>
   <data name="Tahakkuk" xml:space="preserve">
     <value>Accrual</value>
   </data>
@@ -1115,6 +1121,9 @@
   </data>
   <data name="Yeni talep oluştur" xml:space="preserve">
     <value>Create a new request</value>
+  </data>
+  <data name="Yeniden eskiye" xml:space="preserve">
+    <value>Newest first</value>
   </data>
   <data name="Yönetim belgesi" xml:space="preserve">
     <value>Management document</value>

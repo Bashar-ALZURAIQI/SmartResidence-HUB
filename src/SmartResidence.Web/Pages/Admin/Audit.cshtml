@@ -23,6 +23,10 @@
     <div><label asp-for="Search">@L["Kullanıcı, işlem kodu veya kayıt kimliği"]</label><input asp-for="Search" maxlength="100" /></div>
     <div><label asp-for="From">@L["Başlangıç tarihi"]</label><input asp-for="From" type="date" asp-format="{0:yyyy-MM-dd}" /></div>
     <div><label asp-for="To">@L["Bitiş tarihi"]</label><input asp-for="To" type="date" asp-format="{0:yyyy-MM-dd}" /></div>
+    <div><label asp-for="Sort">@L["Sıralama"]</label><select asp-for="Sort">
+        <option value="Newest">@L["Yeniden eskiye"]</option>
+        <option value="Oldest">@L["Eskiden yeniye"]</option>
+    </select></div>
     <button class="quiet" type="submit">@L["Göster"]</button>
 </form>
 <section class="panel table-panel">
@@ -53,14 +57,14 @@
         {
             <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-entity="@Model.Entity" asp-route-search="@Model.Search"
                asp-route-from="@ContractsModel.DateField(Model.From)" asp-route-to="@ContractsModel.DateField(Model.To)"
-               asp-route-pageNo="@(Model.PageNo - 1)">@L["Önceki"]</a>
+               asp-route-sort="@Model.Sort" asp-route-pageNo="@(Model.PageNo - 1)">@L["Önceki"]</a>
         }
         <span>@L["Sayfa {0}", Model.PageNo]</span>
         @if (Model.Entries.Total > Model.PageNo * 20)
         {
             <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-entity="@Model.Entity" asp-route-search="@Model.Search"
                asp-route-from="@ContractsModel.DateField(Model.From)" asp-route-to="@ContractsModel.DateField(Model.To)"
-               asp-route-pageNo="@(Model.PageNo + 1)">@L["Sonraki"]</a>
+               asp-route-sort="@Model.Sort" asp-route-pageNo="@(Model.PageNo + 1)">@L["Sonraki"]</a>
         }
     </nav>
 }
