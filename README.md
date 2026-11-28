@@ -63,3 +63,18 @@ Yerel adres http://127.0.0.1:5094.
 - [Pano ölçüleri](docs/DASHBOARD_METRICS.md)
 - [Arayüz bileşenleri](docs/UI_COMPONENTS.md)
 - [Erişilebilirlik incelemesi](docs/ACCESSIBILITY_REVIEW.md)
+
+## Phase 6
+
+- [İlerleme ve son kontrol noktası](docs/PHASE_6_PROGRESS.md)
+- [Doğrulama sonuçları](docs/PHASE_6_VERIFICATION.md)
+- [Ticari özellikler](docs/COMMERCIAL_FEATURES.md)
+- [Rapor dışa aktarma](docs/REPORT_EXPORTS.md)
+- [Belge ve fotoğraf güvenliği](docs/DOCUMENT_STORAGE.md)
+- [Yerelleştirme](docs/LOCALIZATION.md)
+- [Yerel yedek ve geri yükleme](docs/BACKUP_AND_RECOVERY.md)
+- [Ticari ER uzantısı](database/diagrams/PHASE_6_ER.md)
+- [Performans](docs/PERFORMANCE.md)
+- [Üretime geçiş gereksinimleri](docs/PRODUCTION_READINESS.md)
+
+v0.5.0-academic-baseline etiketi akademik temel için yerel geri dönüş noktasıdır. Uygulama yerel geliştirme ortamında çalışır.

@@ -15,3 +15,7 @@ Gereksinimler: Windows, .NET 10 SDK, sqlcmd ve SQL Server
 
 Bağlantı sorununda yerel SQL Server örneğini, Windows kimliğini ve SmartResidenceDB adını kontrol edin.
 Kişisel öğrenci bilgileri ve gösterim parolaları yalnızca yerel DBS teslim kopyasına eklenir.
+
+Akademik geri dönüş noktası: v0.5.0-academic-baseline.
+Phase 6 doğrulaması: docs/PHASE_6_VERIFICATION.md.
+Yerel doğrulanmış SQL ve dosya yedeği: docs/BACKUP_AND_RECOVERY.md.

@@ -92,3 +92,9 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Phase 4 Edge regresyonu
 
 Önceki doğrulanan push 9cb3737. Phase 4 Edge aracı, ilk üç grafiğe ek olarak ayrıntılı analizleri açıp sekiz grafiğin tamamını denetliyor. İlk denemede iç içe veri tablosu özetleri de seçildi. Doğrudan alt öğe seçilince test geçti. START.cmd ile çalışan uygulamada iki sentetik rol, rapor, mobil menü ve sıfır dış ağ isteği doğrulandı. Sıradaki adım birleşik paket ve kanıt dosyalarıyla kapanış.
+
+## Phase 6 kapanışı
+
+Önceki doğrulanan push 219527b. Birleşik HTTP ve Edge paketi ayrı sentetik SQL kopyasında 101 PASS ile bitti. Phase 4 Edge testi ve CMD açılışı ayrı doğrulandı. Kanıt dizinine 14 masaüstü ve 5 mobil PNG kopyalandı, dosya başlıkları, boyutları ve SHA-256 eşitliği doğrulandı. Üretim öncesi gereksinimler, kullanım kılavuzu ve proje belgeleri güncellendi.
+
+Ekran okuyucu, elle ayrıntılı kontrast, tam yerelleştirme, yerel Mermaid uzantısının ayrı bir SSMS diyagramına aktarılması ve üretim denetimleri açık. Öğrenci incelemesi, öğretim elemanı değerlendirmesi, bireysel değişiklik, Word ve DBS teslimi ayrı işlerdir. Phase 7 başlatılmadı.

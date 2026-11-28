@@ -18,7 +18,7 @@ Gerçek müşteri verisi kullanılmadı. PDF, XLSX, ekran görüntüleri ve yede
 
 Edge gerçek PDF dosyasını yükledi ve yetkili indirmede byte eşitliğini doğruladı. Yanlış tür, bozuk başlık, dizin bileşeni taşıyan dosya adı ve 10 MB üzeri dosya reddedildi. Başka site kapsamı ve sakin rolü belgeye erişemedi. Arşivlenen belge indirilmedi. SQL işlemlerin üçünü AuditLogs içinde kaydetti. Belgeler için Phase 6 migration betiğinin iki kez uygulanması ve CMD SQL sağlık kontrolü geçti.
 
-Phase 5 tarayıcı regresyonu yeniden geçti. Ölçülen örnek Edge süreleri birer yerel çalışmadır. Yük altında ölçüm ve ekran okuyucu sınaması tamamlanmadı.
+Phase 5 tarayıcı regresyonu yeniden geçti. Daha sonra ayrı sentetik veri yüküyle alınan yerel Edge süreleri [performans kaydındadır](PERFORMANCE.md). Ekran okuyucu sınaması bekliyor.
 
 ## Sözleşmeler
 
@@ -74,3 +74,15 @@ Edge ve axe-core 4.14.1 dört gerçek ekranda sıfır otomatik ihlal bildirdi. �
 ## Phase 4 Edge regresyonu
 
 START.cmd ile çalıştırılan sürümde Capture-WebScreens.cjs iki sentetik rolü, üç başlangıç grafiğini, açılan sekiz grafiğin tamamını, akademik raporu, mobil menüyü ve sıfır harici ağ isteğini doğruladı.
+
+## Birleşik kapanış çalıştırması
+
+Ayrı sentetik SQL veritabanında Invoke-WebIntegration.ps1, Phase5, ReportExports, PaymentReceipts, Documents, Contracts, Photos, Staff, Notifications, ManageUsers, Settings, Audit, Localization ve Accessibility seçenekleriyle sıfır çıkış kodu verdi. HTTP bölümünde 79, Edge ve klavye bölümünde 22 PASS satırı kaydedildi. Bir Edge satırı birden çok alt denetim içerebilir. Son çalıştırmada FAIL yok. Phase 4 Edge aracı 101 satıra dahil değildir ve ayrı geçti. Antiforgery yanıtlarının önbelleğini engelleyen uyarılar kaydedildi.
+
+K3 tahakkuku, K4 ödeme sınırı, K5 dağıtım ve transaction, K6 gecikme hesabı, K7 üç gecikmiş aidat eşiği ve K8 sakin arıza yetkisi akademik regresyonda geçti. HTTP ve Edge; CSRF reddi, parametreli sorgu, HTML kodlama, CSP ve yerel kaynaklar, site/rol/sakin sınırı ile korumalı dosya akışlarını doğruladı. Geçersiz tür, imza, boyut ve dizin bileşenli ad reddedildi. Fotoğraf yeniden kodlandı ve EXIF verisi kaldırıldı. Antivirüs üretim öncesi açık gereksinimdir.
+
+Birleşik axe taramasındaki kural sayıları 22, 30, 26 ve 25 olarak kaydedildi. Belge ekranındaki sonuç ayrı CMD çalıştırmasında 24'tü. İki çalıştırmada sıfır otomatik ihlal ve üç elle kontrast incelemesi görüldü. Gerçek ekran okuyucu incelemesi bekliyor.
+
+START.cmd Release derlemesini ve migration öncesinde COPY_ONLY ve CHECKSUM yedeğini çalıştırdı. STATUS.cmd SQL bağlantısını uygulama rolüyle doğruladı. ACCOUNTS.cmd iki sentetik Edge hesabı için kullanıldı. Fiziksel dosya ve SQL birlikte ayrı bir test ortamına döndürüldü. Ticari ER uzantısı Mermaid olarak kaydedildi. SSMS içinde akademik Diagram_0 korundu, ayrı ticari SSMS diyagramı oluşturulmadı.
+
+14 masaüstü ve 5 mobil PNG, Git dışında submission-local/phase6-screens dizininde tutulur. Birleşik çalıştırma günlüğü ve axe sonuçları da yereldir. [Üretim öncesi açık işler](PRODUCTION_READINESS.md) ve [yerelleştirme sınırları](LOCALIZATION.md) ayrı izlenir. Phase 7, ticari yayın ve DBS teslimi başlatılmadı.

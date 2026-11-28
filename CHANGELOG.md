@@ -34,3 +34,12 @@
 - Özgün yerel marka, katlanabilir gezinme, site seçimi ve açık/koyu/sistem teması.
 - SQL kapsamlı pano, dönem filtreleri, sekiz grafik, tablo sıralaması, ödeme özeti ve bakım geçmişi.
 - CMD başlatma, SQL geçiş denetimi, DPAPI hesap yenilemesi ve güvenli kapanış.
+
+## Phase 6
+
+- Akademik temel sürüm etiketlendi, SQL yedeği doğrulandı ve ayrı veritabanına geri yüklendi.
+- Dört rapor için PDF/XLSX, SQL tabanlı ödeme makbuzu, korumalı belge ve arıza fotoğrafı eklendi.
+- Sözleşme ve bitiş uyarısı, gerçek personel iş yükü ve kişisel okundu durumlu bildirim merkezi eklendi.
+- Siteye özel sakin hesapları, parola değişikliği ve oturum iptali, site ayarları ve okunabilir işlem geçmişi eklendi.
+- Türkçe, İngilizce, Arapça RTL ve ortak SQL/dosya yedekleme desteklendi.
+- Ayrı sentetik yük, erişilebilirlik ve akademik regresyon sonuçları belgelendi.

@@ -31,3 +31,9 @@ Operasyon menüsünde Belgeler sayfasını açın. Site ve belge türünü seçi
 ## Sözleşmeler
 
 Operasyon menüsünde Sözleşmeler ekranını açın. Mevcut ikamet ilişkisi, tür, tarihler ve durum seçilir. Yüklü sözleşme PDF'si isteğe bağlı bağlanır. Düzenle bağlantısı geçmişi ve kaydı açar. Etkin sözleşmeler için 30 günlük bitiş bildirimi listede görünür. Ayrıntılar [sözleşme kılavuzundadır](COMMERCIAL_FEATURES.md).
+
+## İşletim araçları
+
+Personel ekranında uzmanlık ve etkinlik kaydını yönetebilir, atanan talepleri görüntüleyebilirsiniz. Bildirim merkezi ayrıntıda okundu işlemi sunar. Sakin hesapları ekranı yetkili site hesaplarına yöneliktir. Parola değiştir sayfası eski oturumları iptal eder. İşlem geçmişi site, tarih, tür, arama ve tam veri sırası ile çalışır.
+
+Üst menüde Dil seçimi Türkçe, İngilizce ve Arapça arasında geçiş yapar. Ayar tarayıcıda saklanır. [Yedekleme aracı](BACKUP_AND_RECOVERY.md) yetkili yerel operatör içindir.
