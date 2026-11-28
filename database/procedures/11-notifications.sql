@@ -32,7 +32,8 @@ AS RETURN
     Requests AS (
         SELECT m.RequestId,m.Status,m.TargetDate,m.CreatedByUserId
         FROM dbo.MaintenanceRequests m CROSS JOIN Roles r
-        WHERE m.SiteId=@Site AND (r.IsAdmin=1 OR (m.CreatedByUserId=@Actor AND m.UnitId IN (SELECT UnitId FROM ResidentUnits)))
+        WHERE m.SiteId=@Site AND COALESCE((SELECT MaintenanceNotices FROM dbo.Settings WHERE SiteId=@Site),1)=1
+          AND (r.IsAdmin=1 OR (m.CreatedByUserId=@Actor AND m.UnitId IN (SELECT UnitId FROM ResidentUnits)))
     )
     SELECT CONVERT(varchar(16),'Alert') AS Kind, a.AlertId AS SourceId, 0 AS Occurrence,
         a.OpenedAt AS EventAt, CONVERT(nvarchar(180),N'Geciken aidat · K7') AS Title,

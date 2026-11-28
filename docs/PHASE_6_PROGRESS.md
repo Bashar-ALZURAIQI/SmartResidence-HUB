@@ -57,3 +57,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Sakin hesapları ve parola güvenliği
 
 Önceki doğrulanan push 88c34a9. Users.SecurityStamp, oturum yenileme trigger'ı, beş SQL prosedürü, sakin hesabı ve parola değiştirme ekranları eklendi. SQL geçişi ayrı kopyada iki kez uygulandı. Edge'de yeni sakin hesabı, kendi yönetici hesabına müdahale reddi, rol yükseltmenin engellenmesi, farklı site reddi, kendi parolasını değiştirme, yerel sıfırlama, pasife alma ve eski oturum iptali geçti. Sıradaki modül site ayarlarıdır.
+
+## Site ayarları
+
+Önceki doğrulanan push 8bd2e79. Settings tablosuna yükleme ve bakım bildirimi seçenekleri, iki kapsamlı SQL prosedürü ve yönetici ekranı eklendi. SQL geçişi ayrı kopyada çalıştı. Edge kuruş gereksinimini, K7 eşiğini ve 1 MB belge sınırını doğruladı. SQL ödemelerin, dağıtımların ve kapanmış bedellerin korunmasını, bakım filtresini ve işlem geçmişini doğruladı. Sıradaki modül işlem geçmişi ekranıdır. Dil seçimi yerelleştirme adımındadır.

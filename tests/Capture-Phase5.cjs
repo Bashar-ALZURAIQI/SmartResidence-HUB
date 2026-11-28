@@ -54,6 +54,45 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        if (process.env.SR_TEST_SETTINGS === "1") {
+            const settings = "/Admin/Settings?siteId=" + site;
+            await visit(admin, settings);
+            const form = admin.locator("section.entry form");
+            const originalName = await form.locator("#SiteName").inputValue();
+            const originalFee = await form.locator("#DailyFee").inputValue();
+            const originalLimit = await form.locator("#UploadMb").inputValue();
+            const originalMaintenance = await form.locator("#MaintenanceNotices").isChecked();
+            try {
+                await form.locator("#SiteName").fill(originalName + " Test");
+                await form.locator("#DailyFee").fill("1,234");
+                await form.getByRole("button", { name: "Kaydet" }).click();
+                assert.match(await admin.getByRole("alert").textContent(), /kuruş/);
+                await form.locator("#DailyFee").fill("0,25");
+                await form.locator("#UploadMb").fill("1");
+                await form.locator("#MaintenanceNotices").uncheck();
+                await form.getByRole("button", { name: "Kaydet" }).click();
+                assert.match(await admin.getByRole("status").textContent(), /kaydedildi/);
+                assert.equal(await form.locator("#DailyFee").inputValue(), "0,25");
+                assert.match(await admin.locator("#late-fee-note").textContent(), /3 gecikmiş aidat/);
+                await photo(admin, "ayarlar-masaustu");
+                await visit(admin, "/Admin/Documents?siteId=" + site);
+                assert.match(await admin.locator("#upload-limit").textContent(), /1 MB/);
+                const upload = admin.locator("form[enctype='multipart/form-data']");
+                await upload.getByLabel("PDF dosyası").setInputFiles({
+                    name: "sinir.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(1024 * 1024 + 1)
+                });
+                await upload.getByRole("button", { name: "Yükle" }).click();
+                assert.match(await admin.getByRole("alert").textContent(), /yukleme siniri|yükleme sınırı/);
+            } finally {
+                await visit(admin, settings);
+                await form.locator("#SiteName").fill(originalName);
+                await form.locator("#DailyFee").fill(originalFee);
+                await form.locator("#UploadMb").fill(originalLimit);
+                await form.locator("#MaintenanceNotices").setChecked(originalMaintenance);
+                await form.getByRole("button", { name: "Kaydet" }).click();
+            }
+            console.log("PASS: Site ayarı, kuruş doğrulaması, K7 eşiği ve belge sınırı.");
+        }
         if (process.env.SR_TEST_MANAGED_RESIDENT) {
             const manage = "/Admin/Users?siteId=" + site;
             await visit(admin, manage);

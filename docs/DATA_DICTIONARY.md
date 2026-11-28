@@ -450,3 +450,5 @@ Staff.Specialization, ticari aşamada eklenen isteğe bağlı nvarchar(120) uzma
 NotificationReadStates, UserId ve SiteId yabancı anahtarları ile Kind, SourceId ve Occurrence anahtarlarını içerir. ReadAt UTC zamanıdır. Kaynak kimliği türle birlikte yorumlanır. İçerik Alerts, MaintenanceRequests, MaintenanceStatusHistory, Contracts veya Announcements kayıtlarından okunur.
 
 Users.SecurityStamp, hesap kimliği, parola veya etkinlik değişikliğinde yenilenen oturum sürümüdür. Users, Roles ve UserRoles hesap ve yetki bağlarını korur.
+
+Settings.UploadLimitMb site yükleme tavanıdır. Settings.MaintenanceNotices merkezdeki bakım durum ve gecikme bildirimlerinin görünürlüğünü belirler. K7 uyarıları bu seçenekten etkilenmez.

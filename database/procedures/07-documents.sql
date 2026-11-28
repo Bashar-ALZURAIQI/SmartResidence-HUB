@@ -47,6 +47,7 @@ BEGIN
         UploadedAt AS [Yükleme tarihi],ByteLength AS [Boyut (bayt)],COUNT(*) OVER() AS [__Total]
     FROM dbo.Documents WHERE SiteId=@SiteId AND ArchivedAt IS NULL
     ORDER BY DocumentId DESC OFFSET (CONVERT(bigint,@Page)-1)*20 ROWS FETCH NEXT 20 ROWS ONLY;
+    SELECT CONVERT(int,COALESCE((SELECT UploadLimitMb FROM dbo.Settings WHERE SiteId=@SiteId),10));
 END;
 GO
 
@@ -63,6 +64,8 @@ BEGIN
         THROW 52001,N'Etkin site ve yönetici yetkisi gerekir.',1;
     IF @Action='Upload'
     BEGIN
+        IF @Length>COALESCE((SELECT UploadLimitMb FROM dbo.Settings WITH(HOLDLOCK) WHERE SiteId=@SiteId),10)*1048576
+            THROW 53047,N'Sitenin belge yükleme sınırı aşıldı.',1;
         IF @UnitId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.Units WHERE UnitId=@UnitId AND SiteId=@SiteId)
             THROW 52001,N'Bağımsız bölüm seçilen site kapsamında değil.',1;
         INSERT dbo.Documents(SiteId,UnitId,UploadedByUserId,DocumentType,OriginalName,StorageKey,ByteLength,Sha256)

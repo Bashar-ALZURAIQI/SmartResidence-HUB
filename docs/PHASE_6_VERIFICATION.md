@@ -41,3 +41,7 @@ SQL'de K7, bakım gecikmesi, bakım durumu, sözleşme ve duyuru kaynakları do�
 ## Hesaplar
 
 Edge rastgele sentetik kimlik bilgileriyle gerçek giriş yaptı. Ek yönetici rolü alanı sakin rolünü değiştirmedi. Farklı site ve yöneticinin kendi rol kapsamı reddedildi. Parola değiştirme, sıfırlama ve pasife alma eski oturumları geçersiz kıldı. Hesap ve parola işlemlerinin denetim özeti parola ve karma içermez.
+
+## Site ayarları
+
+Edge üç ondalıklı örneği reddetti, iki ondalıklı oranı ve değişen 1 MB belge sınırını doğruladı. SQL transaction testinde K7 eşiği üç kaldı. Ödeme, dağıtım ve kapanmış gecikme alanlarının kontrol toplamları değişmedi. Bakım filtrelemesi ile ayar denetim kaydı geçti.

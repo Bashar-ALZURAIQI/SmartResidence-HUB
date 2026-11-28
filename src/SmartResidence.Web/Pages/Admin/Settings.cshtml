@@ -1,0 +1,36 @@
+@page
+@model SmartResidence.Web.Pages.Admin.SettingsModel
+@{
+    ViewData["Title"] = "Site ayarları";
+    ViewData["ActiveSiteId"] = Model.SiteId;
+    ViewData["AuthorizedSites"] = Model.Sites;
+}
+<div class="page-heading"><h1>Site ayarları</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+}
+<form method="get" class="panel filters">
+    <div><label for="settings-site">Site</label>
+    <select id="settings-site" name="siteId">
+        @foreach (var site in Model.Sites.Rows.Where(row => row[2] is true))
+        {
+            <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
+        }
+    </select></div>
+    <button class="quiet" type="submit">Göster</button>
+</form>
+<section class="panel entry">
+    <h2>Genel, finans ve yükleme</h2>
+    <form method="post" asp-route-siteId="@Model.SiteId">
+        <div class="field-grid">
+            <div><label asp-for="SiteName">Site adı</label><input asp-for="SiteName" maxlength="160" required /></div>
+            <div><label asp-for="DailyFee">Günlük gecikme bedeli (TRY)</label><input asp-for="DailyFee" inputmode="decimal" maxlength="20" required aria-describedby="late-fee-note" /></div>
+            <div><label asp-for="UploadMb">Yükleme sınırı (MB)</label><input asp-for="UploadMb" type="number" min="1" max="10" required /></div>
+        </div>
+        <p id="late-fee-note">Açık borçlarda yeni oran kullanılır. Kapanmış ödemeler ve dağıtımlar korunur. K7 uyarı eşiği @Model.Threshold gecikmiş aidattır.</p>
+        <label><input asp-for="MaintenanceNotices" /> Bildirim merkezinde bakım durumu ve gecikmeler</label>
+        <button type="submit" class="primary">Kaydet</button>
+    </form>
+</section>

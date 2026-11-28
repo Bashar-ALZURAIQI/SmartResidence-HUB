@@ -10,6 +10,7 @@ SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 GO
 :r database/procedures/06-receipts.sql
+:r database/procedures/13-site-settings.sql
 :r database/procedures/07-documents.sql
 :r database/procedures/08-contracts.sql
 :r database/procedures/09-maintenance-photos.sql
@@ -50,5 +51,9 @@ GRANT EXECUTE ON OBJECT::dbo.usp_WebSessionIdentity TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebResidentAccounts TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveResidentAccount TO SmartResidenceApp;
 GRANT EXECUTE ON OBJECT::dbo.usp_WebChangeOwnPassword TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSiteSettings TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveSiteSettings TO SmartResidenceWeb;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSiteSettings TO SmartResidenceApp;
+GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveSiteSettings TO SmartResidenceApp;
 COMMIT TRANSACTION;
 GO

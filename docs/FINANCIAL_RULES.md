@@ -16,3 +16,5 @@
 Sakin talebinde kullanıcı kimliği güvenilir sunucudan gelir. SQL etkin hesabı, site rolünü, etkin birimi ve geçerli ikamet aralığını denetler. Phase 4 sakin okuma prosedürleri ve arayüzü güncel borcu ve yalnızca ikamet aralığına giren hareket ayrıntılarını döndürmelidir. Önceki sakinlerin kişisel alanları sunulmaz.
 
 Doluluk, etkin birimler içinde en az bir geçerli ilişki olan tekil birim oranıdır. Tahsilat oranının payı seçili tahakkuk grubuna ayrılan anapara, paydası grubun tahakkuk tutarıdır. Nakit gelir ödeme ayına göre Payments, gider gider tarihine göre Expenses üzerinden toplanır. Bakım performansı için açık/gecikmiş sayılar ve tarihçedeki kapanış süreleri kullanılır. Bu göstergeler arayüz planıdır.
+
+Phase 6 Site ayarları ekranı günü kuruş doğrulamasıyla, mevcut finans kilidi altında günceller. K7 eşiğini değiştirmez. Kapanmış borç ve ödeme kayıtlarının bütünlüğü SQL regresyonunda karşılaştırıldı.

@@ -1,6 +1,7 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
 param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
-    [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications,[switch]$ManageUsers)
+    [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications,
+    [switch]$ManageUsers,[switch]$Settings)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -313,6 +314,7 @@ ELSE SELECT 0;
             $env:SR_TEST_REPORT_EXPORTS=if($ReportExports){'1'}else{'0'}
             $env:SR_TEST_DOCUMENTS=if($Documents){'1'}else{'0'}
             $env:SR_TEST_CONTRACTS=if($Contracts){'1'}else{'0'}
+            $env:SR_TEST_SETTINGS=if($Settings){'1'}else{'0'}
             if($Notifications){
                 $env:SR_TEST_NEWS=SqlValue "INSERT dbo.Announcements(SiteId,Title,Body) OUTPUT inserted.AnnouncementId VALUES($env:SR_TEST_SITE,N'Sentetik bildirim doğrulaması',N'Bildirim içeriği');"
             }
@@ -355,7 +357,7 @@ finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}
     foreach($key in @('ConnectionStrings__SmartResidence','Database__ApplicationRolePassword','Demo__AdminPassword','Demo__ResidentPassword',
         'Documents__Root','SR_TEST_DOCUMENTS','SR_TEST_CONTRACTS','SR_TEST_PHOTO_REQUEST','SR_TEST_OTHER_PHOTO_REQUEST','SR_TEST_STAFF_REQUEST',
-        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN')){
+        'SR_TEST_NEWS','SR_TEST_MANAGED_RESIDENT','SR_TEST_MANAGING_ADMIN','SR_TEST_SETTINGS')){
         [Environment]::SetEnvironmentVariable($key,$null,'Process')
     }
     if(Test-Path ($log+'.err')){Get-Content ($log+'.err') -Tail 18}

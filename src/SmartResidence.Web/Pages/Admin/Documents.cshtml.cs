@@ -25,6 +25,7 @@ public sealed class DocumentsModel(SqlGateway database, ProtectedDocuments files
     public SqlResult Sites { get; private set; } = SqlResult.Empty;
     public SqlResult Units { get; private set; } = SqlResult.Empty;
     public SqlResult Documents { get; private set; } = SqlResult.Empty;
+    public int LimitMb { get; private set; } = 10;
     private int Actor => AccountService.Actor(User);
 
     public async Task<IActionResult> OnGetAsync(int? id, CancellationToken token)
@@ -59,7 +60,10 @@ public sealed class DocumentsModel(SqlGateway database, ProtectedDocuments files
         try
         {
             // Dosya yazmadan önce SQL kapsamı doğrulanır. Kayıt sırasında ikinci kez denetlenir.
-            await ReadAsync(null, token);
+            var scope = await ReadAsync(null, token);
+            LimitMb = (int)scope[1].Rows[0][0]!;
+            if (FileUpload.Length > LimitMb * 1048576L)
+                throw new FormatException($"Sitenin yükleme sınırı {LimitMb} MB.");
             stored = await files.SavePdfAsync(FileUpload, token);
             await database.CallAsync("dbo.usp_WebWriteDocument", token,
                 Param("@ActorUserId", Actor), Param("@SiteId", SiteId), Param("@Action", "Upload"),
@@ -77,6 +81,12 @@ public sealed class DocumentsModel(SqlGateway database, ProtectedDocuments files
         {
             if (stored is not null) files.DeleteUnregistered(stored.Key);
             return Forbid();
+        }
+        catch (SqlException error) when (error.Number == 53047)
+        {
+            if (stored is not null) files.DeleteUnregistered(stored.Key);
+            ModelState.AddModelError("", "Sitenin belge yükleme sınırı aşıldı.");
+            return await LoadPageAsync(token);
         }
     }
 
@@ -106,7 +116,9 @@ public sealed class DocumentsModel(SqlGateway database, ProtectedDocuments files
         var options = await database.CallAsync("dbo.usp_WebAdminOptions", token,
             Param("@ActorUserId", Actor), Param("@SiteId", SiteId));
         Units = options[1];
-        Documents = (await ReadAsync(null, token))[0];
+        var list = await ReadAsync(null, token);
+        Documents = list[0];
+        LimitMb = (int)list[1].Rows[0][0]!;
         return Page();
     }
 

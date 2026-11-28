@@ -10,7 +10,7 @@
     <form method="post" enctype="multipart/form-data" asp-route-id="@Model.RequestId">
         <div><label asp-for="ImageUpload">JPG veya PNG fotoğrafı</label>
             <input asp-for="ImageUpload" type="file" accept="image/jpeg,image/png" aria-describedby="photo-limit" required />
-            <small id="photo-limit">En fazla 5 MB ve 12 fotoğraf.</small>
+            <small id="photo-limit">En fazla @Model.LimitMb MB ve 12 fotoğraf.</small>
         </div>
         <button type="submit" class="primary">Ekle</button>
     </form>

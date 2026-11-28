@@ -25,3 +25,7 @@ Kullanıcı bildirimin ayrıntısında okundu durumunu kaydedebilir veya listede
 Site yöneticisi kendi sitesine özel sakin hesabı ekler, sakin ilişkisini seçer, adı ve durumu günceller ve parolayı yerel olarak sıfırlar. Kapsam, başka siteye veya yönetici rolüne bağlı hesapları içermez. Yeni hesap yalnızca Resident rolü alır. Yönetici terfisi bu web ekranından yapılmaz.
 
 Giriş ve parola değiştirme mevcut ASP.NET Core PasswordHasher altyapısını kullanır. Parolalar veya karmalar ekrana ve işlem geçmişine yazılmaz. Kullanıcı kendi parolasını değiştirirken eski parolayı doğrular. Kimlik, durum veya parola değiştiğinde oturum sürümü yenilenir ve eski çerezler sonraki istekte reddedilir.
+
+## Site ayarları
+
+Site yöneticisi adı, günlük gecikme bedelini, 1–10 MB yükleme sınırını ve bakım bildirimlerinin görünürlüğünü düzenler. Arıza fotoğrafı ayrıca 5 MB üst sınırına tabidir. K7 eşiği salt okunur. Ücret değişikliği ortak finans kilidiyle uygulanır. Kapanmış kayıtlar ve geçmiş ödeme dağıtımları değişmez. Açık borç mevcut finans kararına göre güncel oranla hesaplanır.
