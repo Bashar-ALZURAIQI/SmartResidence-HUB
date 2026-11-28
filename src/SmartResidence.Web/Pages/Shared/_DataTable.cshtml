@@ -1,5 +1,8 @@
 @model SmartResidence.Web.Models.TableView
 @using SmartResidence.Web.Models
+@{
+    var showReceipt = Model.Details && Model.Section == "payments" || Model.ReceiptIds is { Count: > 0 };
+}
 <section class="panel table-panel">
     <div class="table-heading">
         @if (Model.Title is not null) { <h2>@Model.Title</h2> }
@@ -19,7 +22,7 @@
                     <th scope="col"><button type="button" class="table-sort" data-sort-column="@column"
                         title="Bu sayfayı sırala">@TableView.Column(Model.Data.Columns[column]) <span aria-hidden="true">⇅</span></button></th>
                 }
-                @if (Model.Edit || Model.Delete || Model.Details) { <th scope="col">İşlemler</th> }
+                @if (Model.Edit || Model.Delete || Model.Details || showReceipt) { <th scope="col">İşlemler</th> }
             </tr></thead>
             <tbody>
             @foreach (var row in Model.Data.Rows)
@@ -38,13 +41,17 @@
                         else { @TableView.Display(cell, Model.Data.Columns[i]) }
                     </td>
                 }
-                @if (Model.Edit || Model.Delete || Model.Details)
+                @if (Model.Edit || Model.Delete || Model.Details || showReceipt)
                 {
                     <td><details class="table-actions"><summary>İşlemler</summary><div class="actions">
                     @if (Model.Edit || Model.Details)
                     {
                         var selectSite = Model.Section == "sites" ? row[0] : Model.SiteId;
                         <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" asp-route-unitId="@Model.UnitId" asp-route-recordId="@row[0]" asp-route-pageNo="@Model.PageNo">@(Model.Edit ? "Düzenle" : "Detay")</a>
+                    }
+                    @if (showReceipt && row[0] is int paymentId && (Model.ReceiptIds is null || Model.ReceiptIds.Contains(paymentId)))
+                    {
+                        <a class="quiet" asp-page="/Receipt" asp-route-id="@paymentId">Makbuz</a>
                     }
                     @if (Model.Delete)
                     {

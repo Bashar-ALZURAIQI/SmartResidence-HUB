@@ -45,7 +45,8 @@ public static class ReportPdf
         heading.Format.SpaceBefore = Unit.FromPoint(8);
         heading.Format.SpaceAfter = Unit.FromPoint(5);
         section.AddParagraph($"Site: {site}").Format.Font.Bold = true;
-        section.AddParagraph(filters).Format.Font.Color = Muted;
+        foreach (var line in filters.Split('\n'))
+            section.AddParagraph(line).Format.Font.Color = Muted;
         section.AddParagraph($"Oluşturulma tarihi: {created.ToString("dd.MM.yyyy HH:mm", culture)} (UTC+3)")
             .Format.SpaceAfter = Unit.FromPoint(10);
 

@@ -42,3 +42,7 @@
 ## Phase 5 okuma nesnesi
 
 usp_WebDashboardAnalytics yetkili site ve isteğe bağlı blok, başlangıç ve bitiş tarihi alır. KPI, aylık hareketler, giderler, durumlar, uyarılar, gelir/gider, borç bileşenleri, öncelikler, doluluk ve dönem tahsilat oranı döndürür. [Kaynaklar ve formüller](DASHBOARD_METRICS.md).
+
+## Phase 6 makbuz okuması
+
+usp_WebPaymentReceipt ödeme kimliğini ve sunucudan gelen aktör kimliğini alır. Başlık ve tahakkuk dağıtımı olmak üzere iki sonuç döndürür. Site yöneticisi kendi sitesine erişir. Sakin için etkin bölüm, geçerli ikamet, ödeme tarihi ve ilişkili tüm tahakkuk dönemleri denetlenir. Erişim yoksa sonuçlar boştur. SQL nesnesi database/apply-phase-6.sql ile uygulanır ve çalışma zamanı rolüne yalnızca EXECUTE verilir.

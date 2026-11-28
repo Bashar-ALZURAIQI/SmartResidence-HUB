@@ -5,7 +5,8 @@ using SmartResidence.Web.Services;
 namespace SmartResidence.Web.Models;
 
 public sealed record TableView(SqlResult Data, string? Title = null, string? Section = null,
-    int SiteId = 0, int? UnitId = null, int PageNo = 1, bool Edit = false, bool Delete = false, bool Details = false)
+    int SiteId = 0, int? UnitId = null, int PageNo = 1, bool Edit = false, bool Delete = false, bool Details = false,
+    IReadOnlySet<int>? ReceiptIds = null)
 {
     public static string Display(object? value, string column = "") => value switch
     {

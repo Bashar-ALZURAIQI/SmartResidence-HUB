@@ -1,0 +1,15 @@
+# Phase 6 doğrulama kaydı
+
+| Alan | Sonuç |
+|---|---|
+| Akademik referans | v0.5.0-academic-baseline, e9d96e8 ile GitHub üzerinde eşleşti |
+| SQL yedek ve geri yükleme | COPY_ONLY ve CHECKSUM ile alındı, VERIFYONLY ile denetlendi ve ayrı SmartResidenceDB_Phase6Regression kopyasına geri yüklendi |
+| Akademik SQL | Ayrı kopyada 52 kural, 7 web sözleşmesi, 3 eşzamanlılık kontrolü geçti |
+| Raporlar | Edge sekiz indirmeyi, tarih ve yetkili site filtresini doğruladı. Dış istek engellendi ve görülmedi |
+| Finansal toplamlar | Üç finansal raporda PDF ve XLSX toplamları eşleşti. Gider toplamı ayrıca SQL kaynağıyla eşleşti |
+| PDF | Dört SQL raporu ve 125 satırlı beş sayfalık sentetik PDF incelendi. Türkçe metin, sayfa numarası ve tablo başlıkları doğrulandı |
+| XLSX | Formül benzeri sentetik metinler satır içi metin olarak korundu. Testte formül düğümü yoktu |
+| Makbuz | İki rolün HTML erişimi, bölüm ve site reddi, içerik kararlılığı, PDF ve önbellek koruması geçti. Okuma yeni ödeme oluşturmadı |
+| CMD | Paket değişikliğinde derleme ve sonrasında doğrulanmış yedek ile salt okunur makbuz geçişi ve SQL sağlık kontrolü geçti |
+
+Gerçek müşteri verisi kullanılmadı. PDF, XLSX, ekran görüntüleri ve yedekler yereldir. Kapsamın ilerleyen bölümleri [ilerleme kaydında](PHASE_6_PROGRESS.md) izlenir.

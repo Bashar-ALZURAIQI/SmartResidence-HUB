@@ -19,3 +19,9 @@
 Akademik yedek ayrı SmartResidenceDB_Phase6Regression kopyasına CHECKSUM ile geri yüklendi. Bu kopyada 52 kural, 7 web SQL sözleşmesi ve 3 eşzamanlılık kontrolü geçti. SQL testlerinin veritabanı adı yerel kopyalarda değiştirildi. Depodaki akademik testler ve canlı şema korunuyor. Makbuz bir sonraki geliştirmedir.
 
 Devam oturumunda Edge üzerinden sekiz dosya indirildi ve harici istek görülmedi. =, +, - ve @ ile başlayan sentetik XLSX değerleri metin olarak korundu. 125 satırlık PDF beş sayfada başlık, sayfa numarası ve toplam doğrulamasını geçti. START.cmd ile paket yenileme ve SQL sağlık denetimi geçti.
+
+## Elektronik ödeme makbuzu
+
+Önceki doğrulanan push 5aa62f3. Phase 6 betiğinde salt okunur usp_WebPaymentReceipt eklendi. Mevcut Payments ve PaymentAllocations kullanılıyor. Yeni tablo yok. SQL betiği yedekten dönen kopyada iki kez ve START.cmd tarafından ana yerel veritabanında doğrulanmış yedek sonrasında bir kez geçti. SQL_OBJECT_CATALOG.md, DATA_DICTIONARY.md ve USER_GUIDE.md güncellendi.
+
+Yönetici ve sakin HTML erişimi, bölüm ve site reddi, içerik tutarlılığı, PDF önbellek koruması ve yeni ödeme oluşturulmaması doğrulandı. İlk HTTP denemesinde PowerShell sorgu dizesindeki değişken sınırı eksikti. Test adresi düzeltildi ve gerçek ödeme kimlikleriyle geçti. Sentetik PDF görsel olarak incelendi. Sıradaki geliştirme korumalı belge yükleme ve indirme.

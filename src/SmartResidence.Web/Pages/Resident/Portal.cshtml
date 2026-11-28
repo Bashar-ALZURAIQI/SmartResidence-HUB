@@ -79,7 +79,13 @@ else
     }
     <partial name="_DataTable" model='new TableView(Model.Tables[5],"Hizmet taleplerim")' />
     <details class="portal-section" id="resident-payments"><summary>Ödemelerim</summary>
-    <partial name="_DataTable" model='new TableView(Model.Tables[3],"Ödeme geçmişi")' />
+    @{
+        var allocated = Model.Tables[4].Rows.GroupBy(row => (int)row[0]!)
+            .ToDictionary(group => group.Key, group => group.Sum(row => (decimal)row[2]! + (decimal)row[3]!));
+        var receipts = Model.Tables[3].Rows.Where(row => allocated.GetValueOrDefault((int)row[0]!) == (decimal)row[2]!)
+            .Select(row => (int)row[0]!).ToHashSet();
+    }
+    <partial name="_DataTable" model='new TableView(Model.Tables[3],"Ödeme geçmişi", ReceiptIds: receipts)' />
     <partial name="_DataTable" model='new TableView(Model.Tables[4],"Ödeme dağıtımı")' />
     </details>
     <details class="portal-section" id="resident-dues"><summary>Aidatlarım</summary>

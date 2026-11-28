@@ -113,8 +113,9 @@ if(!(Test-Path -LiteralPath (Join-Path $project 'obj/project.assets.json')) -or
 & dotnet build $project --no-restore -c Release
 Confirm-Result 'Web uygulaması derlenemedi.'
 $entry='database/apply-phase-4.sql'
-$inputs=@($entry)
-foreach($line in Get-Content -LiteralPath $entry){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
+$extension='database/apply-phase-6.sql'
+$inputs=@($entry,$extension)
+foreach($line in Get-Content -LiteralPath $entry,$extension){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
 $fingerprint=($inputs | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash}) -join ':'
 if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revision).Trim() -ne $fingerprint){
     $backupSql="DECLARE @File nvarchar(4000)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\SmartResidenceDB_Web_',NEWID(),N'.bak'); BACKUP DATABASE SmartResidenceDB TO DISK=@File WITH COPY_ONLY,CHECKSUM; RESTORE VERIFYONLY FROM DISK=@File WITH CHECKSUM;"
@@ -130,6 +131,8 @@ if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revis
     } finally {
         Remove-Item Env:Demo__AdminPassword,Env:Demo__ResidentPassword -ErrorAction SilentlyContinue
     }
+    & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $extension
+    Confirm-Result 'Phase 6 SQL arayüzleri güncellenemedi.'
     $fingerprint|Set-Content -LiteralPath $revision -Encoding ASCII
 }
 $env:SmartResidence__StopEvent='Local\SmartResidence_'+[guid]::NewGuid().ToString('N')

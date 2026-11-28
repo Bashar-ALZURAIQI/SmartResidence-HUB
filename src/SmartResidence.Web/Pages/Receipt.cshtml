@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model SmartResidence.Web.Pages.ReceiptModel
+@using SmartResidence.Web.Models
+@{
+    ViewData["Title"] = "Ödeme makbuzu";
+    var fields = Model.Summary.Rows[0];
+}
+<div class="page-heading">
+    <h1>Ödeme makbuzu @Model.Number</h1>
+    <a class="quiet" asp-route-download="pdf">PDF indir</a>
+</div>
+<section class="panel">
+    <dl>
+        @for (var index = 1; index < fields.Length; index++)
+        {
+            <dt>@Model.Summary.Columns[index]</dt>
+            <dd>@TableView.Display(fields[index])</dd>
+        }
+        <dt>Toplam anapara</dt><dd>@TableView.Display(Model.Principal)</dd>
+        <dt>Toplam gecikme bedeli</dt><dd>@TableView.Display(Model.LateFee)</dd>
+    </dl>
+    <p>@SmartResidence.Web.Pages.ReceiptModel.Disclaimer</p>
+</section>
+<partial name="_DataTable" model='new TableView(Model.Allocations, "İlgili tahakkuklar")' />

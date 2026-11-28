@@ -53,6 +53,19 @@ async function run() {
         await visit(admin, "/Account/Login");
         await photo(admin, "01-giris");
         await login(admin, "admin");
+        if (process.env.SR_TEST_RECEIPT) {
+            const number = process.env.SR_TEST_RECEIPT;
+            await visit(admin, "/Receipt/" + number);
+            assert.match(await admin.locator("h1").textContent(), new RegExp("SRH-" + number + "$"));
+            await photo(admin, "makbuz-masaustu");
+            const [file] = await Promise.all([
+                admin.waitForEvent("download"),
+                admin.getByRole("link", { name: "PDF indir" }).click()
+            ]);
+            assert.equal(file.suggestedFilename(), "SRH-" + number + ".pdf");
+            assert.equal(await file.failure(), null);
+            console.log("PASS: Edge yönetici makbuzu ve PDF indirmesi.");
+        }
         if (process.env.SR_TEST_REPORT_EXPORTS === "1") {
             const reports = "/Admin/Workspace/reports";
             for (const report of ["Debt", "Monthly", "Expenses", "Maintenance"]) {
@@ -162,6 +175,12 @@ async function run() {
 
         const resident = await session(1440, 1000);
         await login(resident, "resident");
+        if (process.env.SR_TEST_RECEIPT) {
+            await visit(resident, "/Receipt/" + process.env.SR_TEST_RECEIPT);
+            assert.match(await resident.locator("h1").textContent(), /SRH-/);
+            await photo(resident, "makbuz-mobil");
+            console.log("PASS: Edge mobil sakin makbuzu.");
+        }
         await visit(resident, "/Resident/Portal");
         await photo(resident, "13-sakin", true);
         await resident.setViewportSize({ width: 390, height: 900 });

@@ -1,5 +1,5 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
-param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports)
+param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,[switch]$PaymentReceipts)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -14,6 +14,10 @@ $env:Demo__ResidentPassword=[Convert]::ToHexString([Security.Cryptography.Random
 if($LASTEXITCODE){throw 'Test SQL kurulumu başarısız.'}
 & dotnet run --no-build --no-launch-profile --project src/SmartResidence.Web -- --hazirla
 if($LASTEXITCODE){throw 'Sentetik test hesabı kurulumu başarısız.'}
+if($PaymentReceipts){
+    & sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -f 65001 -d $db -i database/apply-phase-6.sql
+    if($LASTEXITCODE){throw 'Phase 6 test SQL kurulumu başarısız.'}
+}
 $prepareAlert=@"
 SET NOCOUNT ON;
 DECLARE @Unit int=(SELECT u.UnitId FROM dbo.Units u JOIN dbo.Sites s ON s.SiteId=u.SiteId WHERE s.Code='DEMO-01' AND u.UnitNumber='3');
@@ -167,6 +171,30 @@ try {
     }
     $mine=Send $resident "/Resident/Portal?unitId=$unit"
     Verify ($mine.Status -eq 200 -and $mine.Text.Contains('Güncel borç')) 'Sakin portalı ve güncel borç'
+    if($PaymentReceipts){
+        $receiptId=SqlValue "SELECT TOP(1) PaymentId FROM dbo.Payments WHERE UnitId=$unit ORDER BY PaymentId DESC;"
+        $otherReceipt=SqlValue "SELECT TOP(1) p.PaymentId FROM dbo.Payments p JOIN dbo.Units u ON u.UnitId=p.UnitId WHERE u.SiteId=$otherSite ORDER BY p.PaymentId DESC;"
+        $sameSiteOtherUnit=SqlValue "SELECT TOP(1) PaymentId FROM dbo.Payments WHERE UnitId=$unit2 ORDER BY PaymentId DESC;"
+        Verify ($receiptId -match '^\d+$' -and $otherReceipt -match '^\d+$' -and $sameSiteOtherUnit -match '^\d+$') 'Makbuz için sentetik ödemeler'
+        $before=SqlValue 'SELECT COUNT(*) FROM dbo.Payments;'
+        $adminReceipt=Send $admin "/Receipt/$receiptId"
+        $residentReceipt=Send $resident "/Receipt/$receiptId"
+        $again=Send $admin "/Receipt/$receiptId"
+        $details=[regex]::Match($adminReceipt.Text,'(?s)<dl>.*?</dl>').Value
+        Verify ($adminReceipt.Status -eq 200 -and $again.Status -eq 200 -and $adminReceipt.Text.Contains("SRH-$receiptId") -and $again.Text.Contains("SRH-$receiptId") -and $details -and $again.Text.Contains($details)) 'Yönetici makbuzu aynı numarayı ve içeriği döndürür'
+        Verify ($residentReceipt.Status -eq 200 -and $residentReceipt.Text.Contains("SRH-$receiptId")) 'Sakin kendi yetkili makbuzunu görür'
+        Verify ((Send $resident "/Receipt/${sameSiteOtherUnit}?download=pdf").Status -eq 404) 'Sakin farklı bölümün makbuzunu indiremez'
+        Verify ((Send $admin "/Receipt/${otherReceipt}?download=pdf").Status -eq 404) 'Yönetici farklı sitenin makbuzunu indiremez'
+        $receiptPdf=$admin.GetAsync("/Receipt/${receiptId}?download=pdf").GetAwaiter().GetResult()
+        try{
+            Verify ($receiptPdf.IsSuccessStatusCode -and $receiptPdf.Content.Headers.ContentType.MediaType -eq 'application/pdf' -and $receiptPdf.Headers.CacheControl.NoStore) 'Makbuz PDF biçimi ve önbellek koruması'
+            if($CaptureDirectory){
+                [IO.Directory]::CreateDirectory($CaptureDirectory) | Out-Null
+                [IO.File]::WriteAllBytes((Join-Path (Resolve-Path $CaptureDirectory) 'makbuz.pdf'),$receiptPdf.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult())
+            }
+        } finally { $receiptPdf.Dispose() }
+        Verify ((SqlValue 'SELECT COUNT(*) FROM dbo.Payments;') -eq $before) 'Makbuz okuması yeni ödeme oluşturmaz'
+    }
     $badUnit=Send $resident "/Resident/Portal?unitId=$unit2"
     $badRequest=Send $resident "/Resident/Portal?unitId=$unit&requestId=$otherRequest"
     Verify ($badUnit.Status -eq 302 -and $badUnit.Location -like '*Denied*' -and $badRequest.Location -like '*Denied*') 'Sakin URL bölüm ve talep izolasyonu'
@@ -281,6 +309,9 @@ ELSE SELECT 0;
         $null=SqlValue "WITH n AS(SELECT TOP(21) ROW_NUMBER() OVER(ORDER BY UnitId) AS RowNo FROM dbo.Units) INSERT dbo.Blocks(SiteId,Name) SELECT $env:SR_TEST_SITE,N'$blockPrefix'+CONVERT(nvarchar(5),RowNo) FROM n;"
         try {
             $env:SR_TEST_REPORT_EXPORTS=if($ReportExports){'1'}else{'0'}
+            if($PaymentReceipts){
+                $env:SR_TEST_RECEIPT=SqlValue "SELECT TOP(1) p.PaymentId FROM dbo.Payments p JOIN dbo.Units u ON u.UnitId=p.UnitId WHERE u.SiteId=$env:SR_TEST_SITE AND u.UnitNumber='1' ORDER BY p.PaymentId DESC;"
+            }
             & node tests/Capture-Phase5.cjs $CaptureDirectory
             if($LASTEXITCODE){throw 'Phase 5 tarayıcı doğrulaması başarısız.'}
         } finally {

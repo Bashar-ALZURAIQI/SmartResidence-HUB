@@ -10,7 +10,7 @@ namespace SmartResidence.Web.Services;
 public static class ReportSpreadsheet
 {
     internal static readonly HashSet<string> MonetaryColumns = new(StringComparer.Ordinal)
-        { "OutstandingDebt", "LateFeeReviewAmount", "AccruedAmount", "CollectedAmount", "TotalAmount" };
+        { "OutstandingDebt", "LateFeeReviewAmount", "AccruedAmount", "CollectedAmount", "TotalAmount", "Anapara", "Gecikme bedeli" };
 
     public static byte[] Create(SqlResult report, string title, string site, string filters, DateTime created)
     {

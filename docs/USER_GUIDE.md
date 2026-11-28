@@ -19,3 +19,7 @@ Giriş formu doğrulanamadığında sayfadaki bağlantıdan yeni bir form açın
 - Raporlar ekranında dört rapordan birini seçer. Rapor türüne göre blok, bölüm ve tarih filtrelerini uygular.
 
 Pano filtrelerinde tarih aralığı ay ve yıl seçiminden önceliklidir. Borç ve doluluk bugünkü durumu gösterir. Ödeme öncesinde bölümü seçip borç özetini açın. Başarılı ödeme, kendi SQL dağıtım ayrıntısına döner. Tema üst menüden veya girişten değiştirilebilir. Yalnızca tema tercihi tarayıcıda saklanır.
+
+## Rapor ve makbuz indirme
+
+Raporlar bölümünde siteyi, rapor türünü ve varsa filtreleri seçin. PDF indir veya Excel indir düğmesine basın. Ödeme geçmişindeki İşlemler menüsünden Makbuz bağlantısını açın. Makbuz ekranında ödeme, kaydeden kullanıcı kimliği ve tahakkuk dağıtımı görünür. Sakin portalında bağlantı, ilgili bütün dağıtım kalemleri görmeye yetkili olduğunuz ödemelerde çıkar. Makbuz site yönetimi ödeme kaydıdır ve fatura yerine kullanılmaz.

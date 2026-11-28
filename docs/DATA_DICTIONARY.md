@@ -428,3 +428,7 @@ Denetim kaydı. Akademik kapsam: Madde 4.4.
 ## Phase 3 kullanımı
 
 Fiziksel sütun ve anahtarlar değişmedi. ClosedOn ve FinalLateFee ödeme transaction'ında sabitlenir. PaidLateFee, PrincipalDue, LateFeeDue ve LateFeeReviewAmount fiziksel sütunlar değildir; fn_GetAccrualBalances tarafından hesaplanır. Alerts yaşam döngüsü açık satırı tekilleştiren mevcut filtreli indeksi kullanır.
+
+## Phase 6 makbuzları
+
+Makbuz ayrı satır olarak tutulmaz. SRH öneki ve Payments.PaymentId ile türetilir. Tutar ve dağıtım Payments ve PaymentAllocations kayıtlarından gelir. Başlıkta site ve bölümün güncel etiketleri yer alır. Makbuz okuması finansal kayıt oluşturmaz veya güncellemez.
