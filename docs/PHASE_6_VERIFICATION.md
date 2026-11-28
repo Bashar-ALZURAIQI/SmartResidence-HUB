@@ -65,3 +65,8 @@ Ayrı SQL kopyasında 50.000 denetim ve 15.000 bakım kaydı kullanıldı. SQL s
 ## Akademik son regresyon ve katalog
 
 Akademik şema testi ayrı akademik kopyada tamamlandı. Temel örnek veri denetimi 24 tablo varsayımını akademik kopyada korudu. Ticari kopyadaki kural/nesne kontrolleri 51 PASS verdi. Temel örnek veriyle toplam 52. Web SQL sözleşmeleri 7 PASS ve ayrı oturum eşzamanlılığı 3 PASS. Phase 6 migration ayrı test kopyasında iki kez çalıştı. Yeni SQL sayımları ve Diagram_0 kaydı DATABASE_DESIGN.md dosyasında ayrıdır.
+
+
+## Erişilebilirlik
+
+Edge ve axe-core 4.14.1 dört gerçek ekranda sıfır otomatik ihlal bildirdi. Üç kontrast incelemesi açık. Klavye, RTL odak dönüşü, 320 CSS pikselde yeniden akış ve azaltılmış hareket kontrolü geçti. Ayrıntılı elle kontrast ve ekran okuyucu incelemesi bekliyor.

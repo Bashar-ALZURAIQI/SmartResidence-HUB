@@ -1,7 +1,7 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
 param([int]$Port=5095,[string]$CaptureDirectory,[switch]$Phase5,[switch]$BrowserOnly,[switch]$ReportExports,
     [switch]$PaymentReceipts,[switch]$Documents,[switch]$Contracts,[switch]$Photos,[switch]$Staff,[switch]$Notifications,
-    [switch]$ManageUsers,[switch]$Settings,[switch]$Audit,[switch]$Localization)
+    [switch]$ManageUsers,[switch]$Settings,[switch]$Audit,[switch]$Localization,[switch]$Accessibility)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -173,7 +173,7 @@ try {
         }
     }
     $mine=Send $resident "/Resident/Portal?unitId=$unit"
-    Verify ($mine.Status -eq 200 -and $mine.Text.Contains('Güncel borç')) 'Sakin portalı ve güncel borç'
+    Verify ($mine.Status -eq 200 -and [Net.WebUtility]::HtmlDecode($mine.Text).Contains('Güncel borç')) 'Sakin portalı ve güncel borç'
     if($PaymentReceipts){
         $receiptId=SqlValue "SELECT TOP(1) PaymentId FROM dbo.Payments WHERE UnitId=$unit ORDER BY PaymentId DESC;"
         $otherReceipt=SqlValue "SELECT TOP(1) p.PaymentId FROM dbo.Payments p JOIN dbo.Units u ON u.UnitId=p.UnitId WHERE u.SiteId=$otherSite ORDER BY p.PaymentId DESC;"
@@ -358,6 +358,11 @@ EXEC dbo.usp_CreateMaintenanceRequest @Actor,@Unit,@Category,N'Sentetik bakım d
     elseif($CaptureDirectory){
         & node tests/Capture-WebScreens.cjs $CaptureDirectory
         if($LASTEXITCODE){throw 'Tarayıcı doğrulaması başarısız.'}
+    }
+    if($Accessibility){
+        if(!$CaptureDirectory -or !$env:SMARTRESIDENCE_AXE){throw 'Erişilebilirlik için kanıt dizini ve SMARTRESIDENCE_AXE gerekir.'}
+        & node tests/Check-Accessibility.cjs $CaptureDirectory
+        if($LASTEXITCODE){throw 'Erişilebilirlik doğrulaması başarısız.'}
     }
 }
 finally {

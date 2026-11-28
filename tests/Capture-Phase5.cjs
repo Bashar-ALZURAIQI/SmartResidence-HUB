@@ -476,6 +476,10 @@ async function run() {
         if (news) {
             await visit(resident, news);
             assert.equal(await resident.getByRole("button", { name: "Okundu olarak işaretle" }).count(), 1);
+            const viewport = resident.viewportSize();
+            await resident.setViewportSize({ width: 390, height: 900 });
+            await photo(resident, "bildirimler-mobil");
+            await resident.setViewportSize(viewport);
             console.log("PASS: Bildirim okundu durumu kullanıcıya özel.");
         }
         if (staffUrl) assert.equal((await resident.request.get(staffUrl, { maxRedirects: 0 })).status(), 302);
@@ -527,6 +531,10 @@ async function run() {
             await visit(admin, path);
             await addPhoto(admin, "ornek.png", "image/png", png);
             await admin.locator("figure img").nth(1).waitFor();
+            const previousViewport = admin.viewportSize();
+            await admin.setViewportSize({ width: 1440, height: 960 });
+            await photo(admin, "ariza-fotograflari-masaustu");
+            await admin.setViewportSize(previousViewport);
             await resident.reload();
             assert.equal(await resident.locator("figure img").count(), 2);
             await photo(resident, "ariza-fotograflari-mobil");

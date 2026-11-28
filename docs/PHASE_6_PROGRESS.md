@@ -83,3 +83,8 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 Önceki doğrulanan push ea98902. Akademik yedek iki ayrı kopyaya geri yüklendi. Şema denetimi akademik kopyada çalıştı. Temel 24 tablo ve 33 FK, genişletilmiş veritabanında 28 tablo ve 43 FK olarak sorgulandı. Diagram_0 kaydı korunuyor. DATABASE_DESIGN.md ve ayrı Mermaid diyagramı güncellendi.
 
 İlk kapanış denemesinde 24 tablo bekleyen örnek veri kontrolü genişletilmiş kopyaya uygulanmıştı. Kontrol değiştirilmeden akademik kopyada çalıştırıldı. Genişletilmiş kopyada 51 SQL kural/nesne ve 7 web SQL sözleşmesi geçti. Akademik örnek veri kontrolü bir ek PASS ile toplamı 52 yaptı. Ayrı bağlantılarda 3 eşzamanlılık kontrolü geçti. Phase 6 migration genişletilmiş kopyada iki kez uygulandı. Sıradaki adım birleşik tarayıcı ve erişilebilirlik sonuçlarını kapatmak.
+
+
+## Erişilebilirlik ve kapanış paketi
+
+Önceki doğrulanan push 80faac7. Edge ve axe-core ile dört ekran tarandı, otomatik ihlal görülmedi. Klavye, RTL odak dönüşü, 320 piksel yeniden akış ve azaltılmış hareket kontrolleri geçti. Ekran okuyucu incelemesi bekliyor. Birleşik paketin ilk denemesinde Razor çıktısındaki HTML varlıkları metin kontrolünü etkiledi. Karşılaştırmadan önce çıktı çözümlendi ve sakin portalı kontrolü geçti. Sıradaki adım birleşik Edge ve Phase 4 tarayıcı sonuçları ile kapanış belgelerini bitirmek.
