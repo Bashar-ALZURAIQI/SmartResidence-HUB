@@ -8,6 +8,7 @@ using SmartResidence.Web.Services;
 namespace SmartResidence.Web.Pages.Account;
 
 [EnableRateLimiting("Giris")]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class LoginModel(AccountService accounts) : PageModel
 {
     [BindProperty, Required(ErrorMessage = "Kullanıcı adı gerekli."), StringLength(100, ErrorMessage = "Kullanıcı adı en çok 100 karakter olabilir.")]

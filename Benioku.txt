@@ -5,14 +5,13 @@ Kural kartı K3, K4, K5, K6, K7, K8
 
 Doğrulanan SQL Server: 17.0.1155.3, Express Edition (64-bit)
 Yerel örnek: .\SQLEXPRESS, Windows Authentication
-Gereksinimler: PowerShell 7, .NET 10 SDK, sqlcmd ve SQL Server
+Gereksinimler: Windows, .NET 10 SDK, sqlcmd ve SQL Server
 
 1. Yeni kurulumda database/README.md içindeki şema, SQL kuralları ve sentetik veri adımlarını çalıştırın.
-2. Depo kökünde dotnet restore src/SmartResidence.Web komutunu çalıştırın.
-3. ./scripts/Start-LocalWeb.ps1 -Initialize ile SQL arayüzlerini ve yerel örnek hesapları hazırlayın.
-4. ./scripts/Start-LocalWeb.ps1 ile uygulamayı açın.
-5. Tarayıcıda http://127.0.0.1:5094 adresine gidin.
-6. İkinci yerel konsolda ./scripts/Start-LocalWeb.ps1 -ShowDemoAccounts ile iki örnek hesabı görün.
+2. START.cmd ile yerel uygulamayı başlatın.
+3. ACCOUNTS.cmd ile gösterim hesaplarını görüntüleyin.
+4. Uygulama http://127.0.0.1:5094 üzerinde açılır.
+5. STATUS.cmd ile durumu denetleyin. STOP.cmd ile uygulamayı durdurun.
 
 Bağlantı sorununda yerel SQL Server örneğini, Windows kimliğini ve SmartResidenceDB adını kontrol edin.
 Kişisel öğrenci bilgileri ve gösterim parolaları yalnızca yerel DBS teslim kopyasına eklenir.

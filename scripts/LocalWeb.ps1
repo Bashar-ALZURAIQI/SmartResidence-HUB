@@ -1,0 +1,131 @@
+﻿# Windows'un yerleşik PowerShell 5.1 ortamında yerel uygulamayı yönetir.
+param([ValidateSet('Start','Stop','Status','Accounts')][string]$Action='Start',[switch]$NoBrowser)
+$ErrorActionPreference='Stop'
+$root=Split-Path $PSScriptRoot -Parent
+Set-Location -LiteralPath $root
+$local=Join-Path $root 'submission-local'
+$credentials=Join-Path $local 'phase5-credentials.clixml'
+$receipt=Join-Path $local 'web-process.json'
+$revision=Join-Path $local 'web-sql-version.txt'
+$project=Join-Path $root 'src/SmartResidence.Web'
+$exe=Join-Path $project 'bin/Release/net10.0/SmartResidence.Web.exe'
+$url='http://127.0.0.1:5094'
+$server='.\SQLEXPRESS'
+$database='SmartResidenceDB'
+$script:exitStatus=0
+
+function Get-OwnedProcess {
+    if(!(Test-Path -LiteralPath $receipt)){return $null}
+    $record=Get-Content -Raw -LiteralPath $receipt | ConvertFrom-Json
+    $process=Get-Process -Id $record.Id -ErrorAction SilentlyContinue
+    if(!$process -or $process.Path -ne $exe -or $process.StartTime.ToUniversalTime().Ticks.ToString() -ne $record.StartTicks){return $null}
+    [pscustomobject]@{Process=$process;EventName=$record.EventName}
+}
+function Confirm-Result([string]$Message) { if($LASTEXITCODE -ne 0){throw $Message} }
+function Get-Health {
+    try {
+        $request=[Net.HttpWebRequest]::Create("$url/health/local")
+        $request.Proxy=$null
+        $request.Timeout=2000
+        $reply=$request.GetResponse()
+        try { return [int]$reply.StatusCode -eq 200 } finally { $reply.Dispose() }
+    } catch { return $false }
+}
+function New-Secret([int]$Length) {
+    $bytes=New-Object byte[] $Length
+    $random=[Security.Cryptography.RandomNumberGenerator]::Create()
+    try {$random.GetBytes($bytes)} finally {$random.Dispose()}
+    ConvertTo-SecureString ([BitConverter]::ToString($bytes).Replace('-','')+'Aa!') -AsPlainText -Force
+}
+
+$owned=Get-OwnedProcess
+if($Action -eq 'Accounts'){
+    if(!(Test-Path -LiteralPath $credentials)){throw 'Önce START.cmd çalıştırın.'}
+    $stored=Import-Clixml -LiteralPath $credentials
+    if(!(Test-Path -LiteralPath $revision)){throw 'Hesap kurulumu tamamlanmadı. START.cmd çalıştırın.'}
+    foreach($account in @($stored.Admin,$stored.Resident)){Write-Output ('{0}: {1}' -f $account.UserName,$account.GetNetworkCredential().Password)}
+    exit 0
+}
+if($Action -eq 'Status'){
+    if($owned){Write-Output ('SmartResidence HUB: çalışıyor (PID {0})' -f $owned.Process.Id)}
+    else{Write-Output 'SmartResidence HUB: durdu'}
+    if(Get-Health){Write-Output 'SQL: uygulama rolüyle erişilebilir';exit 0}
+    & sqlcmd -S $server -E -C -b -l 4 -d $database -Q 'SET NOCOUNT ON; SELECT 1;' | Out-Null
+    if($LASTEXITCODE -eq 0){Write-Output 'SQL: Windows kimliğiyle erişilebilir';exit 0}
+    throw 'SQL Server bağlantısı kurulamadı.'
+}
+if($Action -eq 'Stop'){
+    if(!$owned){Write-Output 'SmartResidence HUB zaten durdu.';exit 0}
+    $signal=[Threading.EventWaitHandle]::OpenExisting($owned.EventName)
+    try { $null=$signal.Set() } finally { $signal.Dispose() }
+    if(!$owned.Process.WaitForExit(10000)){throw 'Uygulama kapanış işlemini tamamlamadı.'}
+    Remove-Item -LiteralPath $receipt
+    Write-Output 'SmartResidence HUB durduruldu.'
+    exit 0
+}
+if($owned){
+    if(!(Get-Health)){throw 'Uygulama çalışıyor ancak SQL bağlantısı hazır değil. STATUS.cmd ile denetleyin.'}
+    if(!$NoBrowser){Start-Process $url}
+    Write-Output $url
+    exit 0
+}
+$listener=New-Object Net.Sockets.TcpClient
+try {
+    try {$listener.Connect('127.0.0.1',5094)} catch [Net.Sockets.SocketException] {}
+    if($listener.Connected){throw '5094 bağlantı noktası başka bir süreç tarafından kullanılıyor.'}
+} finally {$listener.Dispose()}
+
+[IO.Directory]::CreateDirectory($local)|Out-Null
+if(!(Test-Path -LiteralPath $credentials)){
+    @{
+        Role=New-Object Management.Automation.PSCredential('SmartResidenceWeb',(New-Secret 36))
+        Admin=New-Object Management.Automation.PSCredential('ornek-yonetici-01',(New-Secret 18))
+        Resident=New-Object Management.Automation.PSCredential('ornek-sakin-01-1',(New-Secret 18))
+    } | Export-Clixml -LiteralPath $credentials
+}
+$stored=Import-Clixml -LiteralPath $credentials
+$env:ASPNETCORE_URLS=$url
+$env:ASPNETCORE_ENVIRONMENT='Production'
+$env:ConnectionStrings__SmartResidence="Server=$server;Database=$database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True"
+$env:Database__ApplicationRolePassword=$stored.Role.GetNetworkCredential().Password
+if(!(Test-Path -LiteralPath (Join-Path $project 'obj/project.assets.json'))){
+    & dotnet restore $project
+    Confirm-Result 'Paketler hazırlanamadı. İlk kurulumda NuGet erişimini denetleyin.'
+}
+& dotnet build $project --no-restore -c Release
+Confirm-Result 'Web uygulaması derlenemedi.'
+$entry='database/apply-phase-4.sql'
+$inputs=@($entry)
+foreach($line in Get-Content -LiteralPath $entry){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
+$fingerprint=($inputs | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash}) -join ':'
+if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revision).Trim() -ne $fingerprint){
+    $backupSql="DECLARE @File nvarchar(4000)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\SmartResidenceDB_Web_',NEWID(),N'.bak'); BACKUP DATABASE SmartResidenceDB TO DISK=@File WITH COPY_ONLY,CHECKSUM; RESTORE VERIFYONLY FROM DISK=@File WITH CHECKSUM;"
+    & sqlcmd -S $server -E -C -b -l 5 -d $database -Q $backupSql
+    Confirm-Result 'Yerel SQL yedeği doğrulanamadı.'
+    & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $entry
+    Confirm-Result 'SQL arayüzleri güncellenemedi.'
+    $env:Demo__AdminPassword=$stored.Admin.GetNetworkCredential().Password
+    $env:Demo__ResidentPassword=$stored.Resident.GetNetworkCredential().Password
+    try {
+        & $exe --hazirla
+        Confirm-Result 'Yerel hesaplar hazırlanamadı.'
+    } finally {
+        Remove-Item Env:Demo__AdminPassword,Env:Demo__ResidentPassword -ErrorAction SilentlyContinue
+    }
+    $fingerprint|Set-Content -LiteralPath $revision -Encoding ASCII
+}
+$env:SmartResidence__StopEvent='Local\SmartResidence_'+[guid]::NewGuid().ToString('N')
+$logs=Join-Path $local 'web-console.log'
+$errors=Join-Path $local 'web-errors.log'
+$process=Start-Process -FilePath $exe -WorkingDirectory $project -WindowStyle Hidden -PassThru -RedirectStandardOutput $logs -RedirectStandardError $errors
+@{Id=$process.Id;StartTicks=$process.StartTime.ToUniversalTime().Ticks.ToString();EventName=$env:SmartResidence__StopEvent}|ConvertTo-Json|Set-Content -LiteralPath $receipt -Encoding ASCII
+for($attempt=0;$attempt -lt 60;$attempt++){
+    if($process.HasExited){throw 'Uygulama kapanmış. submission-local/web-errors.log ve web-console.log dosyalarını denetleyin.'}
+    if(Get-Health){
+        if(!$NoBrowser){Start-Process $url}
+        Write-Output $url
+        exit 0
+    }
+    Start-Sleep -Milliseconds 250
+}
+throw 'Web ve SQL hazır olmadı. STATUS.cmd ve yerel günlükleri denetleyin.'

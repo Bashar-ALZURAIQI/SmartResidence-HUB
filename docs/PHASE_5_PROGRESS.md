@@ -9,3 +9,11 @@ Phase 4 ortak Razor bileşenleri ve SQL yetkisi korunacak. Yönetici panosunda g
 SQL pano prosedürü test kopyasında on sonuç kümesiyle çalıştı. Önceki doğrulanan SHA 389f815. Sonraki adım marka ve uygulama kabuğu.
 
 Marka SVG, giriş, tema, menü ve üst site seçimi eklendi. SQL duyuru okuması çalıştı, derleme temiz. Önceki push 43e06a8. Başlangıç 49 HTTP ve 1 Edge geçti. Sonraki adım filtreli panoyu arayüze bağlamak.
+
+## Çalışma zamanı ve CMD başlangıcı
+
+Uzak başlangıç SHA 1877b01 ile eşleşti. Ana SmartResidenceDB katalog denetiminde pano prosedürü ve duyuru dalı yoktu. START.cmd Windows PowerShell 5.1 ile sürümü doğrular, mevcut veritabanının doğrulanmış yedeğini alır, web SQL nesnelerini uygular ve yeni DPAPI korumalı demo hesapları hazırlar. 5094 üzerinde SQL sağlık denetimi tamamlanınca açılır.
+
+Dört CMD dosyası gerçek cmd.exe içinde sınandı. Edge'de eski parola reddedildi, yeni yönetici ve sakin parolalarıyla giriş, pano ve duyurular çalıştı. Belirteçsiz giriş POST'u 400 kalırken yeni forma bağlantı gösterdi. STOP.cmd proje sürecini düzenli kapattı. İlk komut turunda PowerShell 7'den miras kalan modül yolu 5.1 güvenlik modülünü gizledi. CMD dosyaları yerleşik Windows modül dizinini seçerek düzeltildi.
+
+Sonraki adım pano, tablo, ödeme ve sakin arayüzü regresyonunu ve görsel kontrolleri tamamlamak.

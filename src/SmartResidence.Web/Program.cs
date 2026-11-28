@@ -77,10 +77,48 @@ app.Use(async (context, next) =>
     context.Response.Headers["Content-Security-Policy"] = "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
     await next();
 });
+app.UseStatusCodePages(async status =>
+{
+    var context = status.HttpContext;
+    if (context.Response.StatusCode != 400 || !HttpMethods.IsPost(context.Request.Method)
+        || !context.Request.Path.Equals("/Account/Login", StringComparison.OrdinalIgnoreCase))
+        return;
+
+    context.Response.ContentType = "text/html; charset=utf-8";
+    context.Response.Headers.CacheControl = "no-store";
+    await context.Response.WriteAsync("""
+        <!doctype html><html lang="tr"><meta charset="utf-8"><title>Form doğrulanamadı</title>
+        <main><h1>Giriş formu doğrulanamadı</h1>
+        <p>Yeni bir giriş formu açıp tekrar deneyin.</p>
+        <a href="/Account/Login">Giriş sayfasını aç</a></main></html>
+        """);
+});
 app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
-app.Run();
+app.MapGet("/health/local", async (HttpContext context, SqlGateway database, CancellationToken token) =>
+{
+    if (context.Connection.RemoteIpAddress is not { } address || !System.Net.IPAddress.IsLoopback(address))
+        return Results.NotFound();
+    try
+    {
+        await database.CallAsync("dbo.usp_WebAlertSites", token);
+        return Results.Text("SQL bağlantısı hazır.");
+    }
+    catch (Exception error) when (error is Microsoft.Data.SqlClient.SqlException or InvalidOperationException)
+    {
+        return Results.Text("SQL bağlantısı hazır değil.", statusCode: 503);
+    }
+}).AllowAnonymous();
+
+var eventName = builder.Configuration["SmartResidence:StopEvent"];
+using var shutdown = OperatingSystem.IsWindows() && !string.IsNullOrEmpty(eventName)
+    ? new EventWaitHandle(false, EventResetMode.ManualReset, eventName)
+    : null;
+var shutdownRegistration = shutdown is null ? null : ThreadPool.RegisterWaitForSingleObject(
+    shutdown, (_, _) => app.Lifetime.StopApplication(), null, Timeout.Infinite, executeOnlyOnce: true);
+try { app.Run(); }
+finally { shutdownRegistration?.Unregister(null); }
