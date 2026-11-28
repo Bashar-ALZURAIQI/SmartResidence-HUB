@@ -5,6 +5,8 @@
 @using System.Globalization
 @{
     ViewData["Title"] = Model.Title;
+    ViewData["ActiveSiteId"] = Model.SiteId;
+    ViewData["AuthorizedSites"] = Model.Sites;
     var definitions = Model.Action == "definition";
     var pageable = Model.Section is not ("dashboard" or "reports");
     var filterDates = Model.Section is "dues" or "expenses" or "reports";
@@ -123,7 +125,7 @@ else if (Model.Section == "dashboard" && Model.Tables.Count >= 5)
         </section>
     }
     </div>
-    <partial name="_DataTable" model='new TableView(Model.Tables[4], "Etkin uyarılar")' />
+    <div id="alerts"><partial name="_DataTable" model='new TableView(Model.Tables[4], "Etkin uyarılar")' /></div>
 }
 else
 {

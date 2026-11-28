@@ -54,7 +54,7 @@ async function capture() {
         assert.equal(await resident.locator("body").evaluate(body => body.scrollWidth <= innerWidth), true);
         await resident.getByRole("button", { name: "Menü" }).click();
         await resident.getByRole("link", { name: "Bağımsız bölümüm" }).waitFor();
-        await resident.getByRole("button", { name: "Menü" }).click();
+        await resident.keyboard.press("Escape");
         await resident.screenshot({ path: path.join(output, "sakin-mobil.png") });
 
         assert.equal(externalRequests, 0, "Dış kaynak isteği gözlendi.");

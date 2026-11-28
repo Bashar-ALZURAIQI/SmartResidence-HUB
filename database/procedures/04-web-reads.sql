@@ -136,6 +136,11 @@ BEGIN
         FROM dbo.MaintenanceStatusHistory h JOIN dbo.MaintenanceRequests r ON r.RequestId=h.RequestId
         WHERE r.SiteId=@SiteId AND r.RequestId=@Id ORDER BY h.ChangedAt DESC,h.HistoryId DESC;
     END
+    ELSE IF @Area='Announcements'
+        SELECT a.Title AS [Başlık],a.Body AS [Duyuru],COALESCE(u.UnitNumber,N'Tüm site') AS [Kapsam],a.PublishedAt AS [Tarih]
+        FROM dbo.Announcements a LEFT JOIN dbo.Units u ON u.UnitId=a.UnitId
+        WHERE a.SiteId=@SiteId AND (@Search IS NULL OR a.Title LIKE N'%'+@Search+N'%')
+        ORDER BY a.PublishedAt DESC,a.AnnouncementId DESC OFFSET @Offset ROWS FETCH NEXT 20 ROWS ONLY;
     ELSE THROW 53009,N'Görünüm seçimi geçersiz.',1;
 END;
 GO

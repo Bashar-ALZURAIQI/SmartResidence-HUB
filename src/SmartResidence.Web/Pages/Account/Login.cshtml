@@ -4,19 +4,24 @@
     ViewData["Title"] = "Giriş";
     Layout = "_LoginLayout";
 }
+<partial name="_ThemePicker" />
 <section class="login-panel">
-    <a class="brand" asp-page="/Index"><span class="brand-mark">SR</span> SmartResidence HUB</a>
-    <h1>Hesabınıza giriş yapın</h1>
-    <p>Site yönetimi ve sakin portalı</p>
-    <form method="post">
-        <div asp-validation-summary="All" class="validation" role="alert"></div>
-        <label asp-for="Username">Kullanıcı adı</label>
-        <input asp-for="Username" autocomplete="username" maxlength="100" required />
-        <label asp-for="Password">Parola</label>
-        <div class="password-wrap">
-            <input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" required />
-            <button type="button" data-password-toggle aria-pressed="false">Göster</button>
-        </div>
-        <button class="primary" type="submit">Giriş yap</button>
-    </form>
+    <div class="login-brand-zone">
+        <partial name="_Brand" />
+        <p>Site yönetimi ve sakin portalı</p>
+    </div>
+    <div class="login-form-zone">
+        <h1>Hesabınıza giriş yapın</h1>
+        <form method="post">
+            <div asp-validation-summary="All" class="validation" role="alert"></div>
+            <label asp-for="Username">Kullanıcı adı</label>
+            <input asp-for="Username" autocomplete="username" maxlength="100" required />
+            <label asp-for="Password">Parola</label>
+            <div class="password-wrap">
+                <input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" required />
+                <button type="button" data-password-toggle aria-pressed="false">Göster</button>
+            </div>
+            <button class="primary" type="submit">Giriş yap</button>
+        </form>
+    </div>
 </section>

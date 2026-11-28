@@ -1,10 +1,45 @@
 "use strict";
 
-document.querySelector("[data-menu]")?.addEventListener("click", event => {
-    const expanded = document.body.classList.toggle("navigation-open");
-    event.currentTarget.setAttribute("aria-expanded", String(expanded));
+const compactToggle = document.querySelector("[data-collapse]");
+compactToggle?.addEventListener("click", () => {
+    const compact = document.body.classList.toggle("navigation-compact");
+    compactToggle.setAttribute("aria-expanded", String(!compact));
 });
 
+const menu = document.querySelector("#menu");
+const opener = document.querySelector("[data-menu]");
+const closer = document.querySelector("[data-menu-close]");
+const main = document.querySelector("[data-main-shell]");
+const mobile = matchMedia("(max-width: 1000px)");
+
+function setMenu(open) {
+    document.body.classList.toggle("navigation-open", open);
+    opener?.setAttribute("aria-expanded", String(open));
+    if (main) main.inert = open;
+    if (open) closer?.focus();
+    else if (mobile.matches) opener?.focus();
+}
+
+opener?.addEventListener("click", () => setMenu(true));
+closer?.addEventListener("click", () => setMenu(false));
+document.querySelector("[data-menu-backdrop]")?.addEventListener("click", () => setMenu(false));
+mobile.addEventListener("change", () => {
+    if (document.body.classList.contains("navigation-open")) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+    if (!menu || !document.body.classList.contains("navigation-open")) return;
+    if (event.key === "Escape") {
+        event.preventDefault();
+        setMenu(false);
+    }
+    if (event.key !== "Tab") return;
+    const controls = [...menu.querySelectorAll("a[href], button, summary")].filter(item => item.getClientRects().length);
+    const edge = event.shiftKey ? controls[0] : controls.at(-1);
+    if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? controls.at(-1) : controls[0]).focus();
+    }
+});
 document.querySelector("[data-password-toggle]")?.addEventListener("click", event => {
     const button = event.currentTarget;
     const input = button.parentElement.querySelector("input");

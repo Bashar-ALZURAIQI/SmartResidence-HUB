@@ -23,7 +23,8 @@ public static class WorkspaceFields
             ["expenses"] = ("Gider yönetimi", "Expenses", "expense"),
             ["payments"] = ("Ödeme ve borç", "Debt", "payment"),
             ["maintenance"] = ("Arıza ve hizmet talepleri", "Maintenance", "maintenance"),
-            ["reports"] = ("Raporlar", "", "none")
+            ["announcements"] = ("Duyurular", "Announcements", "none"),
+        ["reports"] = ("Raporlar", "", "none")
         };
 
     public static Field[] For(string section, bool edit) => section switch

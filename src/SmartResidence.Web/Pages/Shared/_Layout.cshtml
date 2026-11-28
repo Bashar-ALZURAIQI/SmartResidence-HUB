@@ -1,13 +1,17 @@
+@using SmartResidence.Web.Data
 @{
     var admin = User.IsInRole("SiteAdministrator");
     var resident = User.IsInRole("Resident");
     var selected = Convert.ToString(ViewContext.RouteData.Values["section"]) ?? "dashboard";
-    var site = Context.Request.Query["siteId"].ToString();
-    (string Id, string Label, string Icon)[] links =
+    var site = ViewData["ActiveSiteId"] ?? Context.Request.Query["siteId"].ToString();
+    var sites = ViewData["AuthorizedSites"] as SqlResult;
+    (string Title, (string Id, string Label, string Icon)[] Items)[] groups =
     [
-        ("dashboard","Genel bakış","dashboard"), ("sites","Tanımlar","building"),
-        ("residents","Sakinler","people"), ("dues","Aidat ve gider","wallet"),
-        ("payments","Ödeme ve borç","payment"), ("maintenance","Arıza talepleri","tool"), ("reports","Raporlar","report")
+        ("Genel", [("dashboard","Genel bakış","dashboard")]),
+        ("Site yönetimi", [("sites","Siteler","building"),("blocks","Bloklar","building"),("units","Bağımsız bölümler","building"),("residents","Sakinler","people")]),
+        ("Finans", [("dues","Aidat yönetimi","wallet"),("payments","Ödeme ve borç","payment"),("expenses","Giderler","wallet"),("tariffs","Aidat tarifeleri","report")]),
+        ("Operasyon", [("maintenance","Arıza talepleri","tool"),("announcements","Duyurular","report")]),
+        ("Analiz", [("reports","Raporlar","report")])
     ];
 }
 <!doctype html>
@@ -16,31 +20,45 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] · SmartResidence HUB</title>
+    <link rel="icon" type="image/svg+xml" href="~/brand.svg" asp-append-version="true" />
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/interface.css" asp-append-version="true" />
 </head>
 <body>
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
 <div class="app-shell">
-    <aside class="sidebar" id="menu">
-        <a class="brand" asp-page="/Index"><span class="brand-mark">SR</span><span>SmartResidence <strong>HUB</strong></span></a>
+    <aside class="sidebar" id="menu" aria-label="Gezinme paneli">
+        <partial name="_Brand" />
+        <button class="quiet sidebar-close" type="button" data-menu-close>Menüyü kapat</button>
         <nav aria-label="Ana menü">
             @if (admin)
             {
-                <div class="menu-label">Yönetim</div>
-                @foreach (var link in links)
+                @foreach (var group in groups)
                 {
-                    var isCurrent = selected == link.Id || link.Id == "sites" && new[] { "blocks", "units", "unit-types", "tariffs", "expense-types" }.Contains(selected)
-                        || link.Id == "dues" && selected == "expenses";
-                    <a class="nav-link @(isCurrent ? "current" : "")" asp-page="/Admin/Workspace" asp-route-section="@link.Id" asp-route-siteId="@site" aria-current="@(isCurrent ? "page" : null)">
-                        <svg aria-hidden="true"><use href="/icons.svg#@link.Icon"></use></svg>@link.Label
-                    </a>
+                    <details open>
+                        <summary>@group.Title</summary>
+                        @foreach (var link in group.Items)
+                        {
+                            var isCurrent = selected == link.Id || link.Id == "sites" && selected is "unit-types" or "expense-types";
+                            <a class="nav-link @(isCurrent ? "current" : "")" asp-page="/Admin/Workspace" asp-route-section="@link.Id" asp-route-siteId="@site" aria-current="@(isCurrent ? "page" : null)" title="@link.Label">
+                                <svg aria-hidden="true"><use href="/icons.svg#@link.Icon"></use></svg><span class="nav-label">@link.Label</span>
+                            </a>
+                        }
+                        @if (group.Title == "Operasyon")
+                        {
+                            <a class="nav-link" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts" title="Bildirimler">
+                                <svg aria-hidden="true"><use href="/icons.svg#report"></use></svg><span class="nav-label">Bildirimler</span>
+                            </a>
+                        }
+                    </details>
                 }
             }
             @if (resident)
             {
                 <div class="menu-label">Sakin portalı</div>
-                <a class="nav-link" asp-page="/Resident/Portal"><svg aria-hidden="true"><use href="/icons.svg#building"></use></svg>Bağımsız bölümüm</a>
+                <a class="nav-link" asp-page="/Resident/Portal"><svg aria-hidden="true"><use href="/icons.svg#building"></use></svg><span class="nav-label">Bağımsız bölümüm</span></a>
             }
         </nav>
         @if (User.Identity?.IsAuthenticated == true)
@@ -51,13 +69,30 @@
             </form>
         }
     </aside>
-    <div class="main-shell">
+    <button class="mobile-dismiss" type="button" tabindex="-1" aria-label="Menüyü kapat" data-menu-backdrop></button>
+    <div class="main-shell" data-main-shell>
         <header class="topbar">
             <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu>Menü</button>
-            <nav aria-label="İçerik yolu"><a asp-page="/Index">Ana sayfa</a><span aria-hidden="true">/</span><span>@ViewData["Title"]</span></nav>
-            <span class="account-label">@(admin ? "Site yöneticisi" : resident ? "Sakin" : "")</span>
+            <button class="quiet desktop-toggle" type="button" aria-controls="menu" aria-expanded="true" data-collapse title="Yan menüyü daralt veya genişlet" aria-label="Yan menüyü daralt veya genişlet">☰</button>
+            <nav aria-label="İçerik yolu"><a asp-page="/Index">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">@ViewData["Title"]</span></nav>
+            <div class="topbar-tools">
+                @if (admin && sites?.Rows.Count > 0)
+                {
+                    <form asp-page="/Admin/Workspace" asp-route-section="@selected" method="get" class="site-switch">
+                        <label for="topbar-site">Site</label><select id="topbar-site" name="siteId">
+                        @foreach (var row in sites.Rows)
+                        {
+                            <option value="@row[0]" selected="@(Equals(row[0],site))">@row[1]</option>
+                        }
+                        </select><button type="submit" class="quiet">Geç</button>
+                    </form>
+                    <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="dashboard" asp-route-siteId="@site" asp-fragment="alerts">Uyarılar</a>
+                }
+                <partial name="_ThemePicker" />
+                <span class="account-label">@(admin ? "Site yöneticisi" : resident ? "Sakin" : "")</span>
+            </div>
         </header>
-        <main class="canvas" id="icerik">@RenderBody()</main>
+        <main class="canvas" id="icerik" tabindex="-1">@RenderBody()</main>
     </div>
 </div>
 <script src="~/js/site.js" asp-append-version="true" defer></script>
