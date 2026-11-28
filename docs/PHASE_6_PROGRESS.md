@@ -77,3 +77,9 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Büyük veri ve sıralama
 
 Önceki doğrulanan push 846c76c. Denetim sayfası izinli iki SQL sırasını tüm sonuçlara sayfalamadan önce uyguluyor. Sürüm SQL prosedürü ayrı geri yükleme kopyasında doğrulandı. 50.000 denetim ve 15.000 bakım kaydı ile 2500. sayfa, üç Edge pano yükü, 90 sayfa PDF, 50.000 satır XLSX ve 2 MB üstü gerçek PDF yüklemesi ölçüldü. Ayrıntılar PERFORMANCE.md dosyasındadır. Sıradaki adım erişilebilirlik ve akademik kapanış doğrulamasıdır.
+
+## Akademik regresyon ve SQL envanteri
+
+Önceki doğrulanan push ea98902. Akademik yedek iki ayrı kopyaya geri yüklendi. Şema denetimi akademik kopyada çalıştı. Temel 24 tablo ve 33 FK, genişletilmiş veritabanında 28 tablo ve 43 FK olarak sorgulandı. Diagram_0 kaydı korunuyor. DATABASE_DESIGN.md ve ayrı Mermaid diyagramı güncellendi.
+
+İlk kapanış denemesinde 24 tablo bekleyen örnek veri kontrolü genişletilmiş kopyaya uygulanmıştı. Kontrol değiştirilmeden akademik kopyada çalıştırıldı. Genişletilmiş kopyada 51 SQL kural/nesne ve 7 web SQL sözleşmesi geçti. Akademik örnek veri kontrolü bir ek PASS ile toplamı 52 yaptı. Ayrı bağlantılarda 3 eşzamanlılık kontrolü geçti. Phase 6 migration genişletilmiş kopyada iki kez uygulandı. Sıradaki adım birleşik tarayıcı ve erişilebilirlik sonuçlarını kapatmak.

@@ -61,3 +61,7 @@ Yerleşik Windows PowerShell 5.1 ile iki fiziksel dosyalı sentetik SQL kopyası
 ## Performans
 
 Ayrı SQL kopyasında 50.000 denetim ve 15.000 bakım kaydı kullanıldı. SQL sıralaması ve 2500. sayfa HTTP için doğrulandı. Üç Edge pano yüklemesi 2.661–2.830 ms aralığında ölçüldü. PDF ve Excel büyük örnek toplamları doğrulandı. Ayrıntılı sonuçlar PERFORMANCE.md dosyasındadır.
+
+## Akademik son regresyon ve katalog
+
+Akademik şema testi ayrı akademik kopyada tamamlandı. Temel örnek veri denetimi 24 tablo varsayımını akademik kopyada korudu. Ticari kopyadaki kural/nesne kontrolleri 51 PASS verdi. Temel örnek veriyle toplam 52. Web SQL sözleşmeleri 7 PASS ve ayrı oturum eşzamanlılığı 3 PASS. Phase 6 migration ayrı test kopyasında iki kez çalıştı. Yeni SQL sayımları ve Diagram_0 kaydı DATABASE_DESIGN.md dosyasında ayrıdır.

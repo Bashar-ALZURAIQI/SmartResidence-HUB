@@ -452,3 +452,5 @@ NotificationReadStates, UserId ve SiteId yabancı anahtarları ile Kind, SourceI
 Users.SecurityStamp, hesap kimliği, parola veya etkinlik değişikliğinde yenilenen oturum sürümüdür. Users, Roles ve UserRoles hesap ve yetki bağlarını korur.
 
 Settings.UploadLimitMb site yükleme tavanıdır. Settings.MaintenanceNotices merkezdeki bakım durum ve gecikme bildirimlerinin görünürlüğünü belirler. K7 uyarıları bu seçenekten etkilenmez.
+
+Son SQL Server katalog karşılaştırması ve sayım yöntemi [veritabanı tasarımında](DATABASE_DESIGN.md) bulunur. Akademik ER ilişkileriyle ticari ilişkiler ayrı belgelenir.

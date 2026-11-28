@@ -30,3 +30,26 @@ K5 için finans uygulama kilidi transaction içinde alınır. Tahakkuk, ödeme v
 [Veri sözlüğü](DATA_DICTIONARY.md) ve [harici ER](../database/diagrams/ER.md) uygulanan fiziksel yapıyı gösterir. SSMS diyagramı ve geri yükleme kanıtı ayrıca izlenir.
 
 [Uygulanan SQL nesneleri](SQL_OBJECT_CATALOG.md) · [Finansal kararlar](FINANCIAL_RULES.md) · [Geri yükleme ve test](PHASE_3_VERIFICATION.md).
+
+## Phase 6 son SQL envanteri
+
+SQL Server Express katalog sayımı dbo kullanıcı nesnelerini kapsar. dbo.sysdiagrams ve SSMS diyagram yordamları toplam dışındadır. İndeks sayısına PK ve UNIQUE tarafından kullanılan fiziksel indeksler dahildir. Temel sayım doğrulanmış Phase 5 yedeğinden dönen kopyada, genişletilmiş sayım SmartResidenceDB ve yeniden migration uygulanmış ayrı kopyada eşleşti.
+
+| Nesne | Akademik temel | Phase 6 |
+|---|---:|---:|
+| Tablo | 24 | 28 |
+| Sütun | 126 | 164 |
+| Primary Key | 24 | 28 |
+| Foreign Key | 33 | 43 |
+| UNIQUE | 19 | 21 |
+| CHECK | 14 | 25 |
+| DEFAULT | 16 | 22 |
+| Fiziksel indeks | 58 | 67 |
+| Stored Procedure | 22 | 43 |
+| Trigger | 5 | 6 |
+| Function | 6 | 8 |
+| View | 4 | 4 |
+
+Yeni tablolar Documents, Contracts, MaintenanceAttachments ve NotificationReadStates'tir. Mevcut Staff, Users ve Settings tabloları ticari alanlarla genişletildi. Ödeme, duyuru ve denetim yapıları tekrar oluşturulmadı. SQL sayımları uygulama nesnelerini kapsar ve akademik puanlamayı temsil etmez.
+
+SQL kataloğunda akademik Diagram_0 kaydı her iki kopyada da bulundu. Phase 6 için ayrı SSMS diyagramı oluşturulmadı. [Ticari Mermaid uzantısı](../database/diagrams/PHASE_6_ER.md) mevcut akademik diyagramı tamamlar.

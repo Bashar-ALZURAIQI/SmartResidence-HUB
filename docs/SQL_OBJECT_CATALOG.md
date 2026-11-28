@@ -68,3 +68,5 @@ usp_WebSessionLogin ve usp_WebSessionIdentity etkin hesabın oturum sürümünü
 usp_WebSiteSettings ve usp_WebSaveSiteSettings, yetkili site ayarlarını okur ve değiştirir. Yazım ortak SmartResidence.Finance transaction kilidini alır ve AuditLogs içinde güvenli ayar özeti bırakır.
 
 usp_WebAuditLog güvenli site kapsamlı sorgu ve sayfalamayı, usp_WebRecordAuditedExpense akademik gider prosedürüyle birlikte aynı transaction içindeki denetim yazımını sağlar. Uygulama rolüne AuditLogs üzerinde doğrudan yazım verilmez.
+
+Phase 6 son sayımları ve kapsam filtresi [veritabanı tasarımında](DATABASE_DESIGN.md) yer alır. Üretim hazırlığı, bağımlılık ve şema geçişi [ayrı belgede](PRODUCTION_READINESS.md) izlenir.

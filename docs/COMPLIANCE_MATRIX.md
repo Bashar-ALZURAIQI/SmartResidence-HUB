@@ -31,3 +31,5 @@ Phase 3 SQL testleri ve yedekten geri yükleme tamamlandı. ER incelemesi, öğr
 Phase 4 web ekranları test ortamında doğrulandı. Öğretim elemanının puanlaması, bireysel canlı düzenleme, Word raporu ve nihai teslim paketi ayrı değerlendirilir. [HTTP ve SQL doğrulama kaydı](PHASE_4_VERIFICATION.md).
 
 Phase 5 için 100 puanlık yapı korunur. Zorunlu ekranlar ve kurallar yeniden sınanır. [Phase 5 doğrulaması](PHASE_5_VERIFICATION.md).
+
+Phase 6 ticari modülleri 100 puanlık akademik kapsamı değiştirmez. v0.5.0-academic-baseline etiketi akademik çekirdek referansıdır. Zorunlu ekran ve raporlar ile K3–K8 sonuçları [Phase 6 doğrulamasında](PHASE_6_VERIFICATION.md) izlenir. [Ticari ilişki uzantısı](../database/diagrams/PHASE_6_ER.md) akademik ER'den ayrı tutulur.
