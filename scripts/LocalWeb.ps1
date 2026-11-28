@@ -1,4 +1,4 @@
-﻿# Windows'un yerleşik PowerShell 5.1 ortamında yerel uygulamayı yönetir.
+# Windows'un yerleşik PowerShell 5.1 ortamında yerel uygulamayı yönetir.
 param([ValidateSet('Start','Stop','Status','Accounts')][string]$Action='Start',[switch]$NoBrowser)
 $ErrorActionPreference='Stop'
 trap {
@@ -10,26 +10,10 @@ $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
 $project=Join-Path $root 'src/SmartResidence.Web'
 $exe=Join-Path $project 'bin/Release/net10.0/SmartResidence.Web.exe'
-$server='.\SQLEXPRESS'
-$database='SmartResidenceDB'
-$port=5094
-if($env:SMARTRESIDENCE_SQL_INSTANCE){
-    $server=$env:SMARTRESIDENCE_SQL_INSTANCE
-    if($server -notmatch '^(?:\.|localhost|\(local\)|[a-zA-Z0-9][a-zA-Z0-9.-]*)(?:\\[a-zA-Z0-9_]+)?$'){
-        throw 'SQL Server örneği sunucu veya sunucu\örnek biçiminde olmalıdır.'
-    }
-}
-if($env:SMARTRESIDENCE_LOCAL_PORT){
-    if(![int]::TryParse($env:SMARTRESIDENCE_LOCAL_PORT,[ref]$port) -or $port -lt 1024 -or $port -gt 65535){
-        throw 'Yerel bağlantı noktası 1024 ile 65535 arasında olmalıdır.'
-    }
-}
-if($env:SMARTRESIDENCE_LOCAL_DATABASE){
-    $database=$env:SMARTRESIDENCE_LOCAL_DATABASE
-    if($database -notmatch '^SmartResidenceDB_Isolated_[a-zA-Z0-9_]{1,48}$'){
-        throw 'Ayrı yerel veritabanı adı SmartResidenceDB_Isolated_ ile başlamalıdır.'
-    }
-}
+$settings=Get-LocalWebSettings
+$server=$settings.Server
+$database=$settings.Database
+$port=$settings.Port
 $url="http://127.0.0.1:$port"
 $local=Join-Path $root 'submission-local'
 $packageRevision=Join-Path $local 'web-package-version.txt'

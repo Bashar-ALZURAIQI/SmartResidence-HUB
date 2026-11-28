@@ -2,18 +2,24 @@
 param(
     [Parameter(Mandatory=$true)][ValidateSet('Backup','List','Verify','RestoreTest')][string]$Action,
     [Guid]$Id=[Guid]::Empty,
-    [ValidateSet('SmartResidenceDB','SmartResidenceDB_Phase6Regression')][string]$Database='SmartResidenceDB',
+    [ValidatePattern('\A(?:SmartResidenceDB|SmartResidenceDB_Phase6Regression|SmartResidenceDB_Isolated_[a-zA-Z0-9_]{1,48})\z')][string]$Database='SmartResidenceDB',
     [string]$DocumentsRoot
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $local=Join-Path $root 'submission-local'
-$sets=Join-Path $local 'backups'
 . (Join-Path $PSScriptRoot 'LocalWebState.ps1')
+$settings=Get-LocalWebSettings
+if($settings.Database -ne 'SmartResidenceDB'){
+    if($PSBoundParameters.ContainsKey('Database') -and $Database -ne $settings.Database){throw 'Yedek hedefi yerel çalışma veritabanıyla eşleşmiyor.'}
+    $Database=$settings.Database
+}
+if($Database -like 'SmartResidenceDB_Isolated_*'){$local=Join-Path $local $Database}
+$sets=Join-Path $local 'backups'
 Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
 
 function Invoke-LocalSql([string]$Db,[string]$Query) {
-    $result=@(& sqlcmd -S '.\SQLEXPRESS' -E -C -b -l 5 -h -1 -W -d $Db -Q $Query)
+    $result=@(& sqlcmd -S $settings.Server -E -C -b -l 5 -h -1 -W -s '|' -d $Db -Q $Query)
     if($LASTEXITCODE){throw 'SQL işlemi başarısız.'}
     $result
 }
@@ -87,7 +93,7 @@ if($Action -eq 'Backup'){
     try{
         $owned=Get-OwnedWebProcess (Join-Path $local 'web-process.json') (Join-Path $root 'src/SmartResidence.Web/bin/Release/net10.0/SmartResidence.Web.exe')
         $listener=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() |
-            Where-Object {$_.Port -eq 5094} | Select-Object -First 1
+            Where-Object {$_.Port -eq $settings.Port} | Select-Object -First 1
         if($owned -or $listener){
             throw 'Tutarlı belge ve SQL yedeği için önce STOP.cmd çalıştırın.'
         }
@@ -128,12 +134,19 @@ Invoke-LocalSql 'master' "$fileSql RESTORE VERIFYONLY FROM DISK=@File WITH CHECK
 if($Action -eq 'Verify'){Write-Output "SQL yedeği ve $($entries.Count) fiziksel dosya doğrulandı.";return}
 
 $clone='SmartResidenceDB_Restore_'+[Guid]::NewGuid().ToString('N')
+$layout=@(Invoke-LocalSql 'master' "SET NOCOUNT ON; $fileSql RESTORE FILELISTONLY FROM DISK=@File;" | Where-Object {$_ -match '\S'} | ForEach-Object { ,($_ -split '\|',4) })
+if($layout.Count -ne 2 -or @($layout | Where-Object {$_.Count -eq 4 -and $_[2] -eq 'D'}).Count -ne 1 -or
+    @($layout | Where-Object {$_.Count -eq 4 -and $_[2] -eq 'L'}).Count -ne 1){
+    throw 'Test geri yüklemesi tek veri ve tek günlük dosyası gerektirir.'
+}
+$dataName=($layout | Where-Object {$_[2] -eq 'D'})[0].Trim().Replace("'","''")
+$logName=($layout | Where-Object {$_[2] -eq 'L'})[0].Trim().Replace("'","''")
 $restore=@"
 $fileSql
 IF DB_ID(N'$clone') IS NOT NULL THROW 54000,N'Geri yükleme adı zaten var.',1;
 DECLARE @Data nvarchar(2048)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultDataPath')),N'\$clone.mdf');
 DECLARE @Log nvarchar(2048)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultLogPath')),N'\$clone.ldf');
-RESTORE DATABASE [$clone] FROM DISK=@File WITH MOVE N'SmartResidenceDB' TO @Data, MOVE N'SmartResidenceDB_log' TO @Log,CHECKSUM;
+RESTORE DATABASE [$clone] FROM DISK=@File WITH MOVE N'$dataName' TO @Data, MOVE N'$logName' TO @Log,CHECKSUM;
 "@
 Invoke-LocalSql 'master' $restore | Out-Host
 $actual=@(Get-Manifest $clone)

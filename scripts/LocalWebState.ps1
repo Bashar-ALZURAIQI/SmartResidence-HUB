@@ -1,4 +1,28 @@
-﻿# Başlatma, durdurma ve tutarlı yedek aynı proje kilidini paylaşır.
+function Get-LocalWebSettings {
+    $server='.\SQLEXPRESS'
+    $database='SmartResidenceDB'
+    $port=5094
+    if($env:SMARTRESIDENCE_SQL_INSTANCE){
+        $server=$env:SMARTRESIDENCE_SQL_INSTANCE
+        if($server -notmatch '^(?:\.|localhost|\(local\)|[a-zA-Z0-9][a-zA-Z0-9.-]*)(?:\\[a-zA-Z0-9_]+)?$'){
+            throw 'SQL Server örneği sunucu veya sunucu\örnek biçiminde olmalıdır.'
+        }
+    }
+    if($env:SMARTRESIDENCE_LOCAL_PORT){
+        if(![int]::TryParse($env:SMARTRESIDENCE_LOCAL_PORT,[ref]$port) -or $port -lt 1024 -or $port -gt 65535){
+            throw 'Yerel bağlantı noktası 1024 ile 65535 arasında olmalıdır.'
+        }
+    }
+    if($env:SMARTRESIDENCE_LOCAL_DATABASE){
+        $database=$env:SMARTRESIDENCE_LOCAL_DATABASE
+        if($database -notmatch '^SmartResidenceDB_Isolated_[a-zA-Z0-9_]{1,48}$'){
+            throw 'Ayrı yerel veritabanı adı SmartResidenceDB_Isolated_ ile başlamalıdır.'
+        }
+    }
+    [pscustomobject]@{Server=$server;Database=$database;Port=$port}
+}
+
+# Başlatma, durdurma ve tutarlı yedek aynı proje kilidini paylaşır.
 function Enter-LocalWebLock([string]$Root) {
     $sha=[Security.Cryptography.SHA256]::Create()
     try {$key=[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($Root.ToUpperInvariant()))).Replace('-','')}

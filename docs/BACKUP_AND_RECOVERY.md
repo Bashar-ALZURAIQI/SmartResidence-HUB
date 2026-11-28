@@ -1,5 +1,9 @@
 # Yerel yedekleme ve geri yükleme
 
+Ayrı kurulumda CMD ile aynı SQL örneği, izole veritabanı ve port ayarlarını kullanın. Araç, tek veri ve tek günlük dosyasının mantıksal adını yedekten okur. Geri yükleme yeni bir test veritabanı açar. Birden çok veri dosyası olan yedekler için operatörün ayrı geri yükleme planı gerekir.
+
+Phase 7 testinde SQL CHECKSUM ve VERIFYONLY, iki sentetik dosyanın SHA-256 eşleşmesi, listeleme ve ayrı SQL/dosya geri yüklemesi geçti. Geri yükleme komutu 2,69 saniye sürdü. Eksik fiziksel dosya, göreli depolama yolu, tamamlanma kaydı olmayan yedek, geçersiz manifest ve bozuk ZIP reddedildi. Bozuk SQL BAK ile disk doluluğu ayrıca sınanmadı. Ölçüm bu küçük yerel pakete aittir. Üretim RPO ve RTO hedefleri için gerçek boyutta şifreli saha dışı yedek ve tatbikat gerekir.
+
 Araç Windows PowerShell 5.1 ve Windows kimlik doğrulamalı sqlcmd kullanır. SQL yedeği ve geri yükleme yetkisi yalnızca yetkili yerel operatördedir. Web rolüne sunucu yönetimi verilmez.
 
 Depo kökünde başka SQL yazımlarını durdurun ve STOP.cmd çalıştırın. Aşağıdaki komutlar CMD üzerinden yürütülebilir.
