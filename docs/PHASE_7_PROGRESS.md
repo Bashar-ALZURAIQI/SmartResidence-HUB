@@ -34,3 +34,7 @@ Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş 
 ## CMD önkoşul hataları
 
 Önceki doğrulanmış push c9ad43a. Windows PowerShell 5.1 altında geçici PATH ile eksik SDK, bağımsız TCP dinleyicisiyle dolu port ve bulunmayan örnekle SQL erişim reddi denetlendi. STOP bağımsız dinleyiciyi etkilemedi. İlk testte yerel sqlcmd stderr ve betik kodlaması anlaşılır mesajı engelledi. Betik kapsamındaki stderr ve UTF-8 BOM düzeltildi. Yeniden Release derlemesi ve izole başlatma geçti. SQL hizmeti durdurulmadı ve migration uygulanmadı. Sıradaki adım mevcut izole başlangıçta yük testidir.
+
+## Paket ve lisans incelemesi
+
+Önceki doğrulanmış push e583f72. NuGet 5 doğrudan ve 23 geçişli pakette, npm dört seçili kitaplık ve bağımlılıklarında bildirim döndürmedi. Doğrudan NuGet lisansları paket manifestlerinden doğrulandı. PDFsharp-MigraDoc 6.2.4 için yayımlanan .NET 10 ve MIT koşulları doğrulandı. Üretim belgesindeki eski bakım ifadesi düzeltildi. Paket değişikliği ve migration yok. Sıradaki adım çalışan izole kopyada yük ve güvenlik doğrulamasıdır.

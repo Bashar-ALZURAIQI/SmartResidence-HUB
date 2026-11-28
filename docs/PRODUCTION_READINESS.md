@@ -12,6 +12,6 @@ Phase 6 yalnızca yerel SQL Server ve loopback web uygulamasında doğrulandı. 
 | Gözlemlenebilirlik | Hizmet sağlığı, güvenli ve kişisel veri içermeyen kayıt, alarm ve olay müdahalesi |
 | Performans | Eşzamanlı kullanıcı, ağ gecikmesi, yoğun yükleme ve uzun süreli çalışma sınaması |
 | Erişilebilirlik | Gerçek ekran okuyucu, ayrıntılı WCAG 2.2 AA ve gerçek cihaz sınaması |
-| Bağımlılıklar | MIT sürümleri ve geçişli güvenlik denetimi. Bakımı sona eren PDF kitaplığı için güncelleme ya da lisans kararı |
+| Bağımlılıklar | Üretim paketi için düzenli güvenlik sorgusu ve geçişli lisans envanteri. PDF üretimi için [mevcut paket değerlendirmesi](DEPENDENCY_REVIEW.md) |
 
 Başka siteyi yöneten yetkililer web arayüzünde yalnızca kendi siteye özel sakin hesaplarını yönetir. Yönetici rolü terfisi yerel uygulama kapsamına girmez. Akademik teslim ve Phase 7 ayrı iş akışıdır.
