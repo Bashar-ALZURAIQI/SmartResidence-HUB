@@ -18,3 +18,7 @@ Tarayıcıyla görsel doğrulama, tanım/ikamet/gider yazım testleri, ana verit
 ## Yerel başlatma
 
 Razor Pages `cc12040` ile GitHub'a gönderildi ve SHA doğrulandı. SmartResidenceDB üzerinde kurulum ve PowerShell 7 başlatma betiği çalıştı. DPAPI ile saklanan geçici olmayan yerel gösterim hesaplarıyla 5094 üzerinde gerçek yönetici oturumu ve SQL dashboard'u görüldü. Parolalar çıktı ve Git dışında tutuldu. Genişletilmiş HTTP ve tarayıcı paketi yürütülüyor.
+
+## HTTP ve tarayıcı kapanış testi
+
+Yerel başlatma `7868659` ile yayımlandı ve SHA doğrulandı. Genişletilmiş test paketi 49 HTTP kontrolü ve 1 Edge kontrolü olmak üzere 50 PASS üretti. K7 açılış yenilemesi ve tekrarsız panel işlemi, tanım/ikamet/gider ve bakım yazımları doğrulandı. Release derlemesi 0 hata ve 0 uyarı verdi. Dört görüntü yerel teslim klasöründe. Sonraki adım Türkçe akademik eşlemeyi ve kullanıcı belgelerini yayımlamak.

@@ -1,5 +1,5 @@
 # Ayrı sentetik SQL kopyasında web entegrasyon testini çalıştırır.
-param([int]$Port=5095)
+param([int]$Port=5095,[string]$CaptureDirectory)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $root
@@ -14,6 +14,16 @@ $env:Demo__ResidentPassword=[Convert]::ToHexString([Security.Cryptography.Random
 if($LASTEXITCODE){throw 'Test SQL kurulumu başarısız.'}
 & dotnet run --no-build --no-launch-profile --project src/SmartResidence.Web -- --hazirla
 if($LASTEXITCODE){throw 'Sentetik test hesabı kurulumu başarısız.'}
+$prepareAlert=@"
+SET NOCOUNT ON;
+DECLARE @Unit int=(SELECT u.UnitId FROM dbo.Units u JOIN dbo.Sites s ON s.SiteId=u.SiteId WHERE s.Code='DEMO-01' AND u.UnitNumber='3');
+UPDATE dbo.Alerts SET ClosedAt=SYSUTCDATETIME()
+WHERE UnitId=@Unit AND AlertType='OverdueDues' AND ClosedAt IS NULL;
+DECLARE @After int=(SELECT COALESCE(MAX(AlertId),0) FROM dbo.Alerts WHERE UnitId=@Unit);
+SELECT @After;
+"@
+$previousAlert=((& sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -d $db -h -1 -W -Q $prepareAlert) -join '').Trim()
+if($LASTEXITCODE -or $previousAlert -notmatch '^[0-9]+$'){throw 'Uyarı başlangıç durumu hazırlanamadı.'}
 
 $log=Join-Path ([IO.Path]::GetTempPath()) ('smartresidence-web-'+[guid]::NewGuid())
 $launch=@{ FilePath=(Get-Command dotnet).Source; ArgumentList=@('run','--no-build','--no-launch-profile','--project','src/SmartResidence.Web')
@@ -97,6 +107,10 @@ try {
         if($dashboard.Status -eq 400){"Dashboard filtre yanıtı: $($dashboard.Text)"}
     }
     Verify ($dashboard.Status -eq 200 -and $dashboard.Text.Contains('data-chart=') -and $dashboard.Text.Contains('metric-grid')) 'Dashboard ve SQL grafik verileri'
+    $newAlertQuery="SELECT COUNT(*) FROM dbo.Alerts a JOIN dbo.Units u ON u.UnitId=a.UnitId WHERE u.SiteId=$site AND u.UnitNumber='3' AND a.AlertType='OverdueDues' AND a.ClosedAt IS NULL AND a.AlertId>$previousAlert;"
+    Verify ((SqlValue $newAlertQuery) -eq '1') 'K7 arka plan servisi açılışta uyarıyı yeniler'
+    $refresh=Send $admin "/Admin/Workspace/dashboard?siteId=$site" @{Operation='refresh';__RequestVerificationToken=(Token $dashboard)}
+    Verify ($refresh.Status -eq 302 -and (SqlValue $newAlertQuery) -eq '1') 'K7 panel yenilemesi açık uyarıyı çoğaltmaz'
     $expected=SqlValue "SELECT COUNT(*) FROM dbo.Units WHERE SiteId=$site;"
     Verify ([Net.WebUtility]::HtmlDecode($dashboard.Text) -match "(?s)Bağımsız bölüm</span>\s*<strong>$expected</strong>") 'Dashboard bağımsız bölüm toplamı SQL ile eşleşiyor'
     $badSite=Send $admin "/Admin/Workspace/dashboard?siteId=$otherSite"
@@ -128,6 +142,55 @@ try {
     $adminMaintenance=Send $admin "/Admin/Workspace/maintenance?siteId=$site"
     Verify ($adminMaintenance.Text.Contains('&lt;b&gt;Yerel entegrasyon')) 'Yönetici talebi aynı SQL verisinden görüyor'
 
+    $blockPath="/Admin/Workspace/blocks?siteId=$site"
+    $blockPage=Send $admin $blockPath
+    $blockName='WebTest-'+[guid]::NewGuid().ToString('N')
+    $added=Send $admin $blockPath @{
+        Operation='definition';ItemId='0';'Input[name]'=$blockName;'Input[active]'='1';__RequestVerificationToken=(Token $blockPage)
+    }
+    $blockId=SqlValue "SELECT BlockId FROM dbo.Blocks WHERE SiteId=$site AND Name=N'$blockName';"
+    Verify ($added.Status -eq 302 -and $blockId -match '^[0-9]+$') 'Blok ekleme SQL tarafından kaydedildi'
+    $blockEditPath="$blockPath&recordId=$blockId"
+    $editable=Send $admin $blockEditPath
+    $edited=Send $admin $blockEditPath @{
+        Operation='definition';ItemId=$blockId;'Input[name]'=$blockName;'Input[active]'='0';__RequestVerificationToken=(Token $editable)
+    }
+    Verify ($edited.Status -eq 302 -and (SqlValue "SELECT CONVERT(int,IsActive) FROM dbo.Blocks WHERE BlockId=$blockId;") -eq '0') 'Blok pasife alınabildi'
+    $deleted=Send $admin $blockPath @{Operation='delete';ItemId=$blockId;__RequestVerificationToken=(Token $editable)}
+    Verify ($deleted.Status -eq 302 -and (SqlValue "SELECT COUNT(*) FROM dbo.Blocks WHERE BlockId=$blockId;") -eq '0') 'İlişkisiz blok güvenle silindi'
+
+    $residentPath="/Admin/Workspace/residents?siteId=$site"
+    $residentForm=Send $admin $residentPath
+    $residentName='WebSakin-'+[guid]::NewGuid().ToString('N')
+    $createdResident=Send $admin $residentPath @{
+        Operation='resident';ItemId='0';'Input[name]'=$residentName;'Input[unit]'=$unit2;
+        'Input[relation]'='Tenant';'Input[start]'=$today;'Input[end]'=$today;__RequestVerificationToken=(Token $residentForm)
+    }
+    Verify ($createdResident.Status -eq 302 -and (SqlValue "SELECT COUNT(*) FROM dbo.Residents r JOIN dbo.UnitResidents ur ON ur.ResidentId=r.ResidentId WHERE r.FullName=N'$residentName' AND ur.UnitId=$unit2;") -eq '1') 'Sakin ve ikamet tek işlemde kaydedildi'
+
+    $expensePath="/Admin/Workspace/expenses?siteId=$site"
+    $expensePage=Send $admin $expensePath
+    $expenseType=SqlValue 'SELECT MIN(ExpenseTypeId) FROM dbo.ExpenseTypes;'
+    $account=SqlValue "SELECT MIN(AccountId) FROM dbo.Accounts WHERE SiteId=$site;"
+    $document='WEBTEST-'+[guid]::NewGuid().ToString('N')
+    $expense=Send $admin $expensePath @{
+        Operation='expense';'Input[date]'=$today;'Input[expenseType]'=$expenseType;'Input[description]'='Web gider testi';
+        'Input[amount]'='17.35';'Input[document]'=$document;'Input[account]'=$account;__RequestVerificationToken=(Token $expensePage)
+    }
+    Verify ($expense.Status -eq 302 -and (SqlValue "SELECT CONVERT(varchar(20),Amount) FROM dbo.Expenses WHERE DocumentNumber=N'$document';") -eq '17.35') 'Gider SQL prosedürüyle kaydedildi'
+    $past=(Get-Date $today).AddYears(-2).ToString('yyyy-MM-dd')
+    $oldReport=Send $admin "/Admin/Workspace/reports?siteId=$site&report=Expenses&fromDate=$past&toDate=$past"
+    Verify ($oldReport.Status -eq 200 -and [Net.WebUtility]::HtmlDecode($oldReport.Text).Contains('Bu seçim için kayıt bulunamadı.')) 'Rapor tarih filtresi eski aralığı dışlar'
+
+    $requestId=SqlValue "SELECT MAX(RequestId) FROM dbo.MaintenanceRequests WHERE UnitId=$unit;"
+    $maintenancePath="/Admin/Workspace/maintenance?siteId=$site&recordId=$requestId"
+    $editRequest=Send $admin $maintenancePath
+    $updated=Send $admin $maintenancePath @{
+        Operation='maintenance';ItemId=$requestId;'Input[status]'='Closed';'Input[priority]'='Normal';
+        'Input[resolution]'='Web test çözümü';__RequestVerificationToken=(Token $editRequest)
+    }
+    Verify ($updated.Status -eq 302 -and (SqlValue "SELECT COUNT(*) FROM dbo.MaintenanceStatusHistory WHERE RequestId=$requestId AND NewStatus='Closed';") -eq '1') 'Yönetici talep durumu ve trigger geçmişi'
+
     $paymentPath="/Admin/Workspace/payments?siteId=$site&unitId=$unit2"
     $paymentPage=Send $admin $paymentPath
     $op=[guid]::NewGuid().ToString()
@@ -154,6 +217,10 @@ try {
     Verify ($dashboard.Text -notmatch '(?i)(?:src|href)="https?://' -and $ready.Text -notmatch '(?i)(?:src|href)="https?://') 'Ekran kaynakları harici host kullanmıyor'
     $logout=Send $resident '/Account/Logout' @{__RequestVerificationToken=(Token $encoded)}
     Verify ($logout.Status -eq 302 -and (Send $resident '/Resident/Portal').Location -like '*Login*') 'Çıkış ve oturum iptali'
+    if($CaptureDirectory){
+        & node tests/Capture-WebScreens.cjs $CaptureDirectory
+        if($LASTEXITCODE){throw 'Tarayıcı doğrulaması başarısız.'}
+    }
 }
 finally {
     if(!$process.HasExited){$process.Kill($true);$process.WaitForExit()}

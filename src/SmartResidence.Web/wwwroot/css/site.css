@@ -27,7 +27,6 @@ button,input,textarea,select{font:inherit}
 .topbar nav{display:flex;gap:.65rem;align-items:center;font-size:.92rem}
 .topbar a{text-decoration:none}
 .account-label{margin-left:auto;color:var(--teal);font-size:.87rem;font-weight:740;background:#e6f5f1;padding:.28rem .7rem;border-radius:2rem}
-.menu-toggle{display:none}
 .canvas{max-width:1500px;margin:auto;padding:1.65rem}
 .page-heading{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:1.15rem}
 h1{font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.04em;font-weight:770;margin:0}
@@ -41,6 +40,7 @@ label{display:block;font-size:.88rem;font-weight:700;margin-bottom:.25rem}
 input:not([type=hidden]),select,textarea{display:block;width:100%;min-height:42px;border:1px solid #aab8cb;border-radius:8px;background:#fff;color:var(--text);padding:.46rem .65rem}
 textarea{resize:vertical}
 .primary,.quiet,.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.43rem .77rem;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:680;background:#fff;color:var(--text);text-align:center}
+.menu-toggle{display:none}
 .primary{background:var(--primary);border-color:var(--primary);color:white}
 .primary:hover{background:#173aa1;color:white}
 .quiet:hover{background:#eef3fb;color:var(--primary)}

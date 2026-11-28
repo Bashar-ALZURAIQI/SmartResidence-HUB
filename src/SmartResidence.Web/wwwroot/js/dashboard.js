@@ -16,6 +16,6 @@ document.querySelectorAll("[data-chart]").forEach(section => {
     new Chart(canvas, {
         type: section.dataset.chart,
         data: { labels: rows.map(row => row[0].textContent), datasets },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+        options: { animation: false, responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
     });
 });
