@@ -69,3 +69,7 @@ Edge'de yönetici ve sakin aynı yetkili talebe iki sentetik fotoğraf yükledi.
 ## Yerelleştirme
 
 Önceki doğrulanan push 64189bf. ASP.NET Core kültür çerezi, üç resource dosyası, ana görünüm ve ticari sayfa metinleri ile mantıksal RTL yerleşimi eklendi. SQL migration yok. Edge üç dil, giriş ve pano başlıkları, grafik, ticari ekranlar, koyu tema, sağ menü, 390 piksel ve Türkçeye dönüşü doğruladı. Eski SQL metinleri ve kullanıcı içeriği korunur. Sıradaki modül yerel belge ve SQL yedekleri.
+
+## Birleşik yerel yedek
+
+Önceki doğrulanan push 9bf9192. Backup-LocalData.ps1 SQL ve fiziksel belge manifestini eşler, yedek listesi ve yeni test veritabanına geri yükleme sağlar. CMD ve yedek aynı yerel kilidi paylaşır. Windows PowerShell 5.1 ilk ayrıştırmada satır başında mantıksal işleci reddetti. Satır düzeni düzeltildi ve Backup, List, Verify ve RestoreTest geçti. Bir sentetik PDF ve PNG boyut ve SHA-256 ile eşleşti. Sıradaki işler büyük sentetik veri, erişilebilirlik ve son doğrulamadır.

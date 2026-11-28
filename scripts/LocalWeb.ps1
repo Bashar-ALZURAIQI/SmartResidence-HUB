@@ -6,6 +6,7 @@ trap {
     exit 1
 }
 $root=Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'LocalWebState.ps1')
 Set-Location -LiteralPath $root
 $local=Join-Path $root 'submission-local'
 $credentials=Join-Path $local 'phase5-credentials.clixml'
@@ -19,13 +20,6 @@ $server='.\SQLEXPRESS'
 $database='SmartResidenceDB'
 
 
-function Get-OwnedProcess {
-    if(!(Test-Path -LiteralPath $receipt)){return $null}
-    $record=Get-Content -Raw -LiteralPath $receipt | ConvertFrom-Json
-    $process=Get-Process -Id $record.Id -ErrorAction SilentlyContinue
-    if(!$process -or $process.Path -ne $exe -or $process.StartTime.ToUniversalTime().Ticks.ToString() -ne $record.StartTicks){return $null}
-    [pscustomobject]@{Process=$process;EventName=$record.EventName}
-}
 function Confirm-Result([string]$Message) { if($LASTEXITCODE -ne 0){throw $Message} }
 function Get-Health {
     try {
@@ -44,14 +38,9 @@ function New-Secret([int]$Length) {
 }
 
 if($Action -in @('Start','Stop')){
-    $sha=[Security.Cryptography.SHA256]::Create()
-    try {$lockKey=[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($root.ToUpperInvariant()))).Replace('-','')}
-    finally {$sha.Dispose()}
-    $mutex=New-Object Threading.Mutex($false,('Local\SmartResidence_Command_'+$lockKey))
-    try {$acquired=$mutex.WaitOne(0)} catch [Threading.AbandonedMutexException] {$acquired=$true}
-    if(!$acquired){throw 'Bir SmartResidence başlatma veya durdurma işlemi zaten sürüyor.'}
+    $mutex=Enter-LocalWebLock $root
 }
-$owned=Get-OwnedProcess
+$owned=Get-OwnedWebProcess $receipt $exe
 if($Action -eq 'Accounts'){
     if(!(Test-Path -LiteralPath $credentials)){throw 'Önce START.cmd çalıştırın.'}
     $stored=Import-Clixml -LiteralPath $credentials

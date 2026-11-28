@@ -53,3 +53,7 @@ Gider SQL aracılığıyla kaydedildi ve tek güvenli kayıt üretildi. Edge say
 ## Dil ve RTL
 
 Edge, Türkçe başlangıç ve dönüşü, İngilizce giriş ve pano, Arapça giriş, sağ kenar menüsü, grafik başlıkları, ticari ekran başlıkları, koyu tema ve 390 piksel sakin portalını doğruladı. Dil tercihi gezinmede korundu. Sabit metin ve eski SQL açıklamalarının kapsamı LOCALIZATION.md dosyasındadır.
+
+## Birleşik yedek
+
+Yerleşik Windows PowerShell 5.1 ile iki fiziksel dosyalı sentetik SQL kopyası yedeklendi. Yedek listelendi ve CHECKSUM ile doğrulandı. Ayrı veritabanına geri yükleme, SQL manifesti ve PDF/PNG karmaları eşleşti.
