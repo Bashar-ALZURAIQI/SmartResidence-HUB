@@ -14,3 +14,7 @@
 ## Devam eden ve bekleyen işler
 
 Tarayıcıyla görsel doğrulama, tanım/ikamet/gider yazım testleri, ana veritabanında yerel başlatma ve Türkçe sonuç/doc güncellemeleri sırada. Bir sonraki kayıt Razor Pages commit ve push SHA'sını doğrulayacak.
+
+## Yerel başlatma
+
+Razor Pages `cc12040` ile GitHub'a gönderildi ve SHA doğrulandı. SmartResidenceDB üzerinde kurulum ve PowerShell 7 başlatma betiği çalıştı. DPAPI ile saklanan geçici olmayan yerel gösterim hesaplarıyla 5094 üzerinde gerçek yönetici oturumu ve SQL dashboard'u görüldü. Parolalar çıktı ve Git dışında tutuldu. Genişletilmiş HTTP ve tarayıcı paketi yürütülüyor.
