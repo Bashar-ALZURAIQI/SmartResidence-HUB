@@ -1,10 +1,10 @@
-# خطة المناقشة
+# Canlı sunum planı
 
-1. اعرض التطبيق المحلي والشاشات السبع، ثم موضع اتصال قاعدة البيانات والكود الذي يستدعيها.
-2. افتح ER في SQL Server واشرح المفاتيح وعلاقات وحدات وسكان ودفعات وتوزيعات.
-3. شغّل واشرح بالإدخال والمخرج خمسة إجراءات وأربعة مشغلات وView وثلاث دوال. شغّل المشغلات بعبارات DML مناسبة.
-4. نفّذ K3–K8 بالترتيب. ابدأ بمخالفة أو بحالة تولّد السجل المطلوب، ثم مثال صحيح. استخدم قاعدة عرض قابلة للاستعادة لإعادة البروفة.
-5. تمرّن مسبقًا منفردًا وفي عشر دقائق على تغيير حد التنبيه، تعديل دالة الغرامة، إضافة حقل للصيانة، وتعديل إجراء أو إضافة مشغّل أو View. في المهمة الرسمية استخدم ملفات المشروع والأدوات المسموحة وفق البند 14.
+1. Yerel uygulamayı, yedi ekranı, veritabanı bağlantısını ve ilgili kodu gösterin.
+2. SQL Server'daki ER diyagramında anahtarları, sakin–birim ve ödeme–tahakkuk bağlarını açıklayın.
+3. Beş SP, dört trigger, bir view ve üç fonksiyonu ayrı ayrı çalıştırıp girdisini, çıktısını ve görevini anlatın. Trigger için uygun DML çalıştırın.
+4. K3–K8 için önce ihlal veya beklenen uyarıyı, sonra uygun örneği gösterin. Tekrarlanabilir, geri yüklenebilir gösterim verisi kullanın.
+5. Önceden bireysel ve 10 dakikalık prova yapın. Uyarı eşiği değişikliği, gecikme fonksiyonu, bakım sütunu, SP, trigger, view ve rapor sorgusu çalışılabilir. Resmî görevde yalnızca madde 14'te izin verilen kendi dosyalarınızı ve araçları kullanın.
 
 ## Word raporu taslağı
 

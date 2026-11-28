@@ -1,9 +1,8 @@
 # SmartResidence HUB
 
-- Scope Phase 0 and Phase 1 to inspection and planning. Start database implementation after the student reviews this plan.
-- Use ASP.NET Core Razor Pages and Microsoft SQL Server 2016 or later. Implement mandatory business rules and calculations in T-SQL and consume their results via Microsoft.Data.SqlClient.
-- Enforce role and record scope server-side. Use parameterized commands, least privilege, hashed passwords, and synthetic data.
-- Keep academic workflows usable offline. Maintain the seven screens, four reports, and K3–K8. Add commercial features after academic verification.
-- Keep personal submission material in the ignored `submission-local/` folder. Keep secrets and database backups out of Git. Obtain approval before publishing or changing system settings.
-- Update requirement and test evidence as work progresses. Record actual runs before marking anything Tested or Verified.
-- Explain meaningful decisions in Arabic with English identifiers. Use Turkish for the demo and final academic materials. The student authors, reviews, understands, and presents their work according to course rules.
+- Teknik belgeler, kod yorumları, hata iletileri, kurulum ve kullanıcı kılavuzları, akademik teslim metinleri, commit mesajları, GitHub issue ve pull request açıklamaları Türkçe yazılır. Varsayılan uygulama dili Türkçedir. İngilizce teknik terimler ve kod tanımlayıcıları kullanılabilir. Arapça proje açıklamaları yalnızca sohbet içindir. İleride Arapça arayüz metinleri yalnızca ilgili yerelleştirme kaynaklarına eklenebilir.
+- ASP.NET Core Razor Pages ve Microsoft SQL Server 2016 veya üstü kullan. Zorunlu iş kurallarını T-SQL'de uygula ve Microsoft.Data.SqlClient ile çağır. Yedi ekranı, dört raporu ve K3–K8'i koru. Akademik çekirdeği çevrimdışı çalıştır.
+- Rol ve kayıt kapsamını sunucuda uygula. Parametreli komut, asgari yetki, parola karması ve sentetik veri kullan.
+- Kişisel teslim belgelerini submission-local/ altında tut. Öğretim elemanının PDF'sini, sırları ve veritabanı yedeklerini Git dışında tut. Sistem ayarlarını ve Git geçmişini açık onay olmadan değiştirme.
+- Her anlamlı geliştirmede diff'i incele, ilgili testleri çalıştır, Türkçe belgeleri güncelle, güncel dosyaları ve gönderilecek geçmişi hassas bilgi açısından tara. İlgili dosyaları stage et, küçük Türkçe commit'ler oluştur. Hedefin doğru ve PRIVATE olduğunu doğruladıktan sonra normal push yap. Uzak geçmişi ezme ve force push kullanma. Çalışan main'i koru, özellik dallarını test ve inceleme sonrası birleştir. Hash, dal, test ve push sonucunu bildir. Public hedefe push yapma.
+- Yalnızca çalıştırılmış testlerin sonucunu kaydet. Öğrenci kendi katkılarını dürüstçe kaydeder, çalışmayı anlar ve sunar. AI yardımı sınırlarını öğretim elemanıyla doğrular. Canlı değişiklik görevi bireyseldir.

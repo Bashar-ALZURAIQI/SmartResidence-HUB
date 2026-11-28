@@ -1,16 +1,16 @@
-# المتطلبات الأكاديمية
+# Akademik gereksinimler
 
-المصدر المحلي هو ملف تعليمات الأستاذ، 14 صفحة. البنود 4.4 في ص 6–7، والبطاقة D في 13.4 ص 11، والدرجات في 21 ص 14.
+Yerel öğretim elemanı PDF'si 14 sayfadır. Proje D madde 4.4 (s. 6–7), kartı madde 13.4 (s. 11), puan dağılımı madde 21 (s. 14).
 
-- البند 3 يحدد المشروع من باقي قسمة آخر خانتين على 4. الناتج 3 يعني D. حسب البند 13، S = 14 وR = 3، فتكون البطاقة K3–K8. بيانات الطالب الكاملة تحفظ محليًا عند التسليم.
-- البنود 3–5 تتطلب تطبيق ويب وMicrosoft SQL Server 2016 أو أحدث، وتضع الحسابات وقواعد العمل في قاعدة البيانات. يلزم إظهار سبب رفض SQL للمستخدم بصياغة آمنة.
-- البند 4.4 يحدد دورَي Site Yöneticisi وSakin، وسبع شاشات وأربعة تقارير. البند 4 يتطلب بيانات عرض لا تقل عن 10 سجلات لكل جدول تعريف و30 لكل جدول عمليات. يلزم مراجعة الجداول المرجعية الصغيرة مع الأستاذ.
-- البنود 8–13 تتطلب ER داخل قاعدة البيانات، و5 إجراءات و4 مشغلات وView واحدة و3 دوال مستعملة فعليًا على الأقل. لكل قاعدة شخصية تعرض المخالفة أو النتيجة المتوقعة أولًا ثم المسار الصحيح.
-- البنود 1 و2 و6 و7 و16 و17 تتطلب تطبيقًا عاملًا وملفات قاعدة البيانات، ورفع الأرشيف عبر DBS فقط حتى 27 ديسمبر 2026 الساعة 23:59. المناقشة على جهاز الطالب في 28–30 ديسمبر، ويعلن الأستاذ موعد كل طالب بعد التسليم.
-- البنود 18–20 تتطلب تعليقات مفيدة، وBenioku.txt بالإصدار الفعلي وحسابات تجربة كل دور، وتقرير Word موجز يطابق ما نُفذ.
-- البند 14 يخصص عشر دقائق لتعديل مباشر فردي، والإنترنت مغلق، مع حظر الذكاء الاصطناعي والهاتف والملاحظات والأكواد المعدة مسبقًا والمساعدة.
-- البند 15 يشترط أن يكون المشروع عمل الطالب. راجع مع الأستاذ حدود المساعدة خارج المناقشة، وراجع وصمّم واختبر بنفسك قبل التسليم.
+- Son iki hanenin 4 ile bölümünden kalan 3 olduğundan konu D'dir. S = 14 ve R = 3, kişisel kart K3–K8'dir. Tam öğrenci bilgileri yerel teslim kopyasında saklanır.
+- Madde 3–5 uyarınca web uygulaması ve SQL Server 2016 veya üzeri kullanılır. İş kuralları ve hesaplar veritabanında uygulanır. SQL kaynaklı ret nedenleri güvenli, anlaşılır biçimde ekranda gösterilir.
+- Madde 4.4 iki rol, yedi ekran ve dört rapor tanımlar. Madde 4 tanım tabloları için en az 10, işlem tabloları için en az 30 örnek kayıt ister. Küçük referans tabloları öğretim elemanına sorulacaktır.
+- Madde 8–13 kapsamında veritabanı içi ER, en az 5 SP, 4 trigger, 1 view ve 3 işlev gerekir. Kart sunumunda önce ihlal veya beklenen uyarı, ardından uygun örnek gösterilir.
+- Madde 1, 2, 6, 7, 16 ve 17 kapsamında çalışan uygulama ve veritabanı dosyaları 27 Aralık 2026 saat 23:59'a kadar yalnızca DBS üzerinden teslim edilir. Sunum 28–30 Aralık, öğrencinin bilgisayarındadır. Randevu teslimden sonra duyurulur.
+- Madde 18–20 yararlı kod yorumları, gerçek SQL Server sürümü ve her rol için deneme hesabı içeren Benioku.txt ve gerçek uygulamayla eşleşen kısa Word raporu ister.
+- Madde 14 bireysel canlı değişikliğe 10 dakika verir. İnternet, yapay zekâ, telefon, not, hazır kod parçası ve dış yardım yasaktır.
+- Madde 15 öğrencinin kendi eserini ister. Geliştirme sırasında yardımın sınırları öğretim elemanına doğrulatılır.
 
-## شروط تؤثر مباشرة في التقييم
+## Değerlendirmeyi doğrudan etkileyen koşullar
 
-مشروع مختلف أو قاعدة غير SQL Server يحصل على صفر. غياب قاعدة البيانات أو التسليم عبر البريد يمنع التقييم وفق البنود 2 و16. غياب العرض أو عدم إرسال ملفات البرنامج وقاعدة البيانات يخضع لسقف 10 درجات وفق 6 و7. ER الخاطئ أو الناقص أو غير المشروح يفقد نقاطه. كل عنصر SQL غير مشروح أو غير مشغّل يفقد نقاطه. تشابه 50% فأكثر يمنع تقييم المشروعين. مخالفة شروط التعديل المباشر تفقد درجة المهمة. التصميم البصري لا يحمل نقاطًا مستقلة.
+Farklı konu veya SQL Server dışında veritabanı sıfır puan getirir. Veritabanı bulunmaması veya e-postayla teslim değerlendirmeyi engeller. Sunum yapmama veya program ve veritabanı dosyalarını göndermeme madde 6 ve 7 uyarınca en fazla 10 puandır. Eksik, yanlış veya açıklanmamış ER sıfır puandır. Çalıştırılmayan ya da açıklanmayan SQL nesnesi puan almaz. %50 veya üzeri benzerlikte iki proje değerlendirme dışıdır. Canlı görev koşullarının ihlali görev puanını sıfırlar. Görsel tasarım ayrı puanlanmaz.
