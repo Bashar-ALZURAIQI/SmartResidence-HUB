@@ -1,0 +1,36 @@
+@model SmartResidence.Web.Models.FormView
+@using SmartResidence.Web.Services
+<div class="field-grid">
+@foreach (var field in Model.Fields)
+{
+    var id = Model.IdPrefix + "-" + field.Key;
+    var name = "Input[" + field.Key + "]";
+    var value = Model.Value(field);
+    <div>
+        <label for="@id">@field.Label</label>
+        @if (field.Type == "select")
+        {
+            <select id="@id" name="@name" required="@(!field.Optional)">
+                <option value="">@(field.Optional ? "Seçim yok" : "Seçin")</option>
+                @if (field.Options is not null && Model.Options.TryGetValue(field.Options, out var choices))
+                {
+                    @foreach (var row in choices.Rows)
+                    {
+                        var option = WorkspaceFields.FormValue(row[0]);
+                        <option value="@option" selected="@(value == option)">@row[1]</option>
+                    }
+                }
+            </select>
+        }
+        else if (field.Type == "textarea")
+        {
+            <textarea id="@id" name="@name" rows="3" maxlength="2000" required="@(!field.Optional)">@value</textarea>
+        }
+        else
+        {
+            <input id="@id" name="@name" type="@(field.Type == "decimal" ? "number" : field.Type)" value="@value"
+                   step="@(field.Type == "decimal" ? "0.01" : null)" required="@(!field.Optional)" />
+        }
+    </div>
+}
+</div>

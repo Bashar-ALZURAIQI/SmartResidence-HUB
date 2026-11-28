@@ -1,0 +1,66 @@
+@{
+    var admin = User.IsInRole("SiteAdministrator");
+    var resident = User.IsInRole("Resident");
+    var selected = Convert.ToString(ViewContext.RouteData.Values["section"]) ?? "dashboard";
+    var site = Context.Request.Query["siteId"].ToString();
+    (string Id, string Label, string Icon)[] links =
+    [
+        ("dashboard","Genel bakış","dashboard"), ("sites","Tanımlar","building"),
+        ("residents","Sakinler","people"), ("dues","Aidat ve gider","wallet"),
+        ("payments","Ödeme ve borç","payment"), ("maintenance","Arıza talepleri","tool"), ("reports","Raporlar","report")
+    ];
+}
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · SmartResidence HUB</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<div class="app-shell">
+    <aside class="sidebar" id="menu">
+        <a class="brand" asp-page="/Index"><span class="brand-mark">SR</span><span>SmartResidence <strong>HUB</strong></span></a>
+        <nav aria-label="Ana menü">
+            @if (admin)
+            {
+                <div class="menu-label">Yönetim</div>
+                @foreach (var link in links)
+                {
+                    var isCurrent = selected == link.Id || link.Id == "sites" && new[] { "blocks", "units", "unit-types", "tariffs", "expense-types" }.Contains(selected)
+                        || link.Id == "dues" && selected == "expenses";
+                    <a class="nav-link @(isCurrent ? "current" : "")" asp-page="/Admin/Workspace" asp-route-section="@link.Id" asp-route-siteId="@site" aria-current="@(isCurrent ? "page" : null)">
+                        <svg aria-hidden="true"><use href="/icons.svg#@link.Icon"></use></svg>@link.Label
+                    </a>
+                }
+            }
+            @if (resident)
+            {
+                <div class="menu-label">Sakin portalı</div>
+                <a class="nav-link" asp-page="/Resident/Portal"><svg aria-hidden="true"><use href="/icons.svg#building"></use></svg>Bağımsız bölümüm</a>
+            }
+        </nav>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form class="logout" method="post" asp-page="/Account/Logout">
+                <span>@User.Identity.Name</span>
+                <button type="submit">Oturumu kapat</button>
+            </form>
+        }
+    </aside>
+    <div class="main-shell">
+        <header class="topbar">
+            <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu>Menü</button>
+            <nav aria-label="İçerik yolu"><a asp-page="/Index">Ana sayfa</a><span aria-hidden="true">/</span><span>@ViewData["Title"]</span></nav>
+            <span class="account-label">@(admin ? "Site yöneticisi" : resident ? "Sakin" : "")</span>
+        </header>
+        <main class="canvas" id="icerik">@RenderBody()</main>
+    </div>
+</div>
+<script src="~/js/site.js" asp-append-version="true" defer></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

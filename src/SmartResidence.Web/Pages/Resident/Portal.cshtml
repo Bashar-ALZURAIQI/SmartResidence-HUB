@@ -1,0 +1,68 @@
+@page
+@model SmartResidence.Web.Pages.Resident.PortalModel
+@using SmartResidence.Web.Models
+@{
+    ViewData["Title"] = "Sakin portalı";
+}
+<div class="page-heading"><div><h1>Hoş geldiniz</h1><p>Bağımsız bölümünüz, ödemeleriniz ve hizmet talepleriniz</p></div></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<div asp-validation-summary="All" class="validation" role="alert"></div>
+@if (Model.Tables[0].Rows.Count == 0)
+{
+    <section class="panel empty">Hesabınıza bağlı etkin bir bağımsız bölüm bulunamadı.</section>
+}
+else
+{
+    <form method="get" class="panel filters">
+        <div><label for="resident-unit">Bağımsız bölüm</label><select id="resident-unit" name="unitId">
+        @foreach (var row in Model.Tables[0].Rows)
+        {
+            <option value="@row[0]" selected="@(Equals(row[0], Model.UnitId))">@row[1]</option>
+        }
+        </select></div>
+        <button class="quiet" type="submit">Göster</button>
+    </form>
+    @if (Model.Tables[1].Rows.FirstOrDefault() is { } balance)
+    {
+        <div class="metric-grid">
+            <article class="metric"><span>Güncel borç</span><strong>@TableView.Display(balance[1])</strong></article>
+            <article class="metric"><span>Güncel gecikme</span><strong>@TableView.Display(balance[2])</strong></article>
+        </div>
+    }
+    <section class="panel entry">
+        <h2>Yeni arıza veya hizmet talebi</h2>
+        <form method="post" asp-route-unitId="@Model.UnitId">
+            <div class="field-grid">
+                <div><label asp-for="CategoryId">Kategori</label><select asp-for="CategoryId" required>
+                    <option value="">Seçin</option>
+                    @foreach (var row in Model.Tables[9].Rows) { <option value="@row[0]">@row[1]</option> }
+                </select></div>
+                <div><label asp-for="TargetDate">Hedef bitiş tarihi</label><input asp-for="TargetDate" type="date" required /></div>
+                <div><label asp-for="Description">Açıklama</label><textarea asp-for="Description" maxlength="2000" rows="3" required></textarea></div>
+            </div>
+            <button class="primary" type="submit">Talep oluştur</button>
+        </form>
+    </section>
+    @if (Model.Tables[5].Rows.Count > 0 && Model.RequestId is null)
+    {
+        <form method="get" class="panel filters">
+            <input type="hidden" name="unitId" value="@Model.UnitId" />
+            <div><label for="my-request">Talep geçmişi</label><select name="requestId" id="my-request" required>
+                <option value="">Talep seçin</option>
+                @foreach (var row in Model.Tables[5].Rows) { <option value="@row[0]">@row[0] · @row[1]</option> }
+            </select></div>
+            <button class="quiet" type="submit">Geçmişi göster</button>
+        </form>
+    }
+    @if (Model.RequestId is not null)
+    {
+        <a class="quiet" asp-route-unitId="@Model.UnitId">Tüm talepler</a>
+        <partial name="_DataTable" model='new TableView(Model.Tables[6],"Durum geçmişi")' />
+    }
+    <partial name="_DataTable" model='new TableView(Model.Tables[5],"Hizmet taleplerim")' />
+    <partial name="_DataTable" model='new TableView(Model.Tables[3],"Ödeme geçmişi")' />
+    <partial name="_DataTable" model='new TableView(Model.Tables[4],"Ödeme dağıtımı")' />
+    <partial name="_DataTable" model='new TableView(Model.Tables[2],"Tahakkuk geçmişi")' />
+    <partial name="_DataTable" model='new TableView(Model.Tables[7],"Duyurular")' />
+    <partial name="_DataTable" model='new TableView(Model.Tables[8],"Bildirimler")' />
+}

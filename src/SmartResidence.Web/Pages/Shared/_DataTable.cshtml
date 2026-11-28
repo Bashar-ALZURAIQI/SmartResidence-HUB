@@ -1,0 +1,51 @@
+@model SmartResidence.Web.Models.TableView
+@using SmartResidence.Web.Models
+<section class="panel table-panel">
+    @if (Model.Title is not null) { <h2>@Model.Title</h2> }
+    @if (Model.Data.Rows.Count == 0)
+    {
+        <div class="empty">Bu seçim için kayıt bulunamadı.</div>
+    }
+    else
+    {
+        <div class="table-scroll" tabindex="0">
+        <table>
+            <thead><tr>
+                @foreach (var column in Model.Data.Columns) { <th scope="col">@TableView.Column(column)</th> }
+                @if (Model.Edit || Model.Delete || Model.Details) { <th scope="col">İşlemler</th> }
+            </tr></thead>
+            <tbody>
+            @foreach (var row in Model.Data.Rows)
+            {
+                <tr>
+                @for (var i = 0; i < row.Length; i++)
+                {
+                    var cell = row[i];
+                    <td class="@(cell is decimal ? "numeric" : "")">@TableView.Display(cell, Model.Data.Columns[i])</td>
+                }
+                @if (Model.Edit || Model.Delete || Model.Details)
+                {
+                    <td><div class="actions">
+                    @if (Model.Edit || Model.Details)
+                    {
+                        var selectSite = Model.Section == "sites" ? row[0] : Model.SiteId;
+                        <a class="quiet" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" asp-route-unitId="@Model.UnitId" asp-route-recordId="@row[0]" asp-route-pageNo="@Model.PageNo">@(Model.Edit ? "Düzenle" : "Detay")</a>
+                    }
+                    @if (Model.Delete)
+                    {
+                        var selectSite = Model.Section == "sites" ? row[0] : Model.SiteId;
+                        <form method="post" asp-page="/Admin/Workspace" asp-route-section="@Model.Section" asp-route-siteId="@selectSite" data-confirm="Bu kayıt silinsin mi?">
+                            <input type="hidden" name="Operation" value="delete" />
+                            <input type="hidden" name="ItemId" value="@row[0]" />
+                            <button class="quiet danger" type="submit">Sil</button>
+                        </form>
+                    }
+                    </div></td>
+                }
+                </tr>
+            }
+            </tbody>
+        </table>
+        </div>
+    }
+</section>

@@ -1,17 +1,16 @@
 # Phase 4 ilerleme kaydı
 
-## Doğrulanan başlangıç
+## Doğrulanan geçmiş
 
-Önceki yerel ve uzak main ucu `a27cbab` olarak eşleşti. Git geçmişi düzeltmesi ve ilk push daha önce tamamlanmıştı. Phase 3 regresyonu 52 SQL kontrolü ve 3 eşzamanlılık kontrolüyle geçti.
+İlk push sonrasında yerel ve uzak main eşleşti. Atomik geliştirme politikası `a27cbab`, web SQL sözleşmeleri `9b3e046` ile yayımlandı ve uzak SHA doğrulandı.
 
 ## Tamamlanan işler
 
-Web için mevcut fiziksel şemayı değiştirmeden SQL okuma, yazma ve kimlik prosedürleri eklendi. Test kopyasında 7 SQL sözleşme kontrolü geçti: site kapsamı, yabancı site/bölüm reddi, doğrudan tablo erişiminin engellenmesi ve yetkili prosedür erişimi.
+- Phase 3 regresyonu 52 SQL ve 3 eşzamanlılık PASS. Phase 4 SQL sözleşme testi 7 PASS.
+- .NET 10 Razor Pages, iki rol, yönetici ve sakin ekranları, dört rapor, SQL grafik verileri ve yerel uyarı güncelleme servisi eklendi.
+- İlk HTTP paketi başarıyla tamamlandı: oturum, CSRF, site ve sakin izolasyonu, çıktı kodlama, tahakkuk, ödeme ve dağıtım, raporlar, yerel dosyalar ve çıkış.
+- Temiz derleme: 0 hata, 0 uyarı. İlk HTTP 400 hatası, isteğe bağlı rapor alanının zorunlu kabul edilmesi giderilerek çözüldü.
 
-## Devam eden işler
+## Devam eden ve bekleyen işler
 
-Razor Pages uygulaması derlendi. İlk HTTP kontrolleri iki rol, hatalı parola, CSRF ve yetkisiz rol için geçti. Yönetici isteklerinde HTTP 400 bağlama sorunu araştırılıyor.
-
-## Bekleyen işler ve sonraki adım
-
-HTTP 400 kaynağını doğrula. Akademik ekranların yazım akışlarını, filtreleri, raporları, görselleri ve yerel başlatmayı sınayıp ayrı commit'lerle gönder. Sonraki kayıt bu değişikliğin yerel ve uzak SHA'sını içerecek.
+Tarayıcıyla görsel doğrulama, tanım/ikamet/gider yazım testleri, ana veritabanında yerel başlatma ve Türkçe sonuç/doc güncellemeleri sırada. Bir sonraki kayıt Razor Pages commit ve push SHA'sını doğrulayacak.

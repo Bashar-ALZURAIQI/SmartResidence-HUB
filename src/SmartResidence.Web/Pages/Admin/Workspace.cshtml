@@ -1,0 +1,217 @@
+@page "{section?}"
+@model SmartResidence.Web.Pages.Admin.WorkspaceModel
+@using SmartResidence.Web.Models
+@using SmartResidence.Web.Services
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Title;
+    var definitions = Model.Action == "definition";
+    var pageable = Model.Section is not ("dashboard" or "reports");
+    var filterDates = Model.Section is "dues" or "expenses" or "reports";
+    var unitFilter = Model.Section is "payments" or "maintenance" or "residents" or "reports";
+    var typeFilter = Model.Section is "dues" or "expenses" or "tariffs";
+    var reportOptions = new[] { ("Debt","Borçlu bağımsız bölümler"), ("Monthly","Aylık tahakkuk ve tahsilat"), ("Expenses","Gider türüne göre toplamlar"), ("Maintenance","Açık ve geciken hizmet talepleri") };
+}
+<div class="page-heading">
+    <div><h1>@Model.Title</h1>
+    @if (Model.Section == "dashboard") { <p>Seçili sitenin finansal ve operasyonel durumu</p> }</div>
+    @if (Model.Section == "dashboard" && Model.ActiveSite)
+    {
+        <form method="post" asp-route-siteId="@Model.SiteId"><input type="hidden" name="Operation" value="refresh" /><button type="submit" class="quiet">Uyarıları yenile</button></form>
+    }
+</div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@Model.Notice</div> }
+<div asp-validation-summary="All" class="validation" role="alert"></div>
+@if (definitions)
+{
+    <nav class="tabs" aria-label="Tanım türü">
+    @foreach (var item in WorkspaceFields.Sections.Where(item => item.Value.Action == "definition"))
+    {
+        <a asp-route-section="@item.Key" asp-route-siteId="@Model.SiteId" aria-current="@(item.Key == Model.Section ? "page" : null)">@item.Value.Title</a>
+    }
+    </nav>
+}
+@if (Model.Section is "dues" or "expenses")
+{
+    <nav class="tabs" aria-label="Finans işlemleri">
+        <a asp-route-section="dues" asp-route-siteId="@Model.SiteId" aria-current="@(Model.Section == "dues" ? "page" : null)">Aidat tahakkuku</a>
+        <a asp-route-section="expenses" asp-route-siteId="@Model.SiteId" aria-current="@(Model.Section == "expenses" ? "page" : null)">Gider yönetimi</a>
+    </nav>
+}
+<form class="panel filters" method="get">
+    <div><label for="site">Site</label>
+    <select id="site" name="siteId">
+        @foreach (var site in Model.Sites.Rows)
+        {
+            <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]@(site[2] is false ? " (pasif)" : "")</option>
+        }
+    </select></div>
+    @if (pageable && Model.Section is not ("expenses" or "dues" or "payments"))
+    {
+        <div><label for="search">Ara</label><input id="search" name="search" value="@Model.Search" maxlength="100" /></div>
+    }
+    @if (Model.Section == "reports")
+    {
+        <div><label for="report">Rapor</label><select id="report" name="report">
+        @foreach (var item in reportOptions) { <option value="@item.Item1" selected="@(item.Item1 == Model.Report)">@item.Item2</option> }
+        </select></div>
+        @if (Model.Report != "Expenses" && Model.Options.TryGetValue("blocks", out var blockOptions))
+        {
+            <div><label for="block">Blok</label><select id="block" name="blockId"><option value="">Tümü</option>
+            @foreach (var row in blockOptions.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.BlockId))">@row[1]</option> }
+            </select></div>
+        }
+    }
+    @if (unitFilter && !(Model.Section == "reports" && Model.Report == "Expenses") && Model.Options.TryGetValue("units", out var units))
+    {
+        <div><label for="unit">Bağımsız bölüm</label><select id="unit" name="unitId"><option value="">Tümü</option>
+        @foreach (var row in units.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.UnitId))">@row[1]</option> }
+        </select></div>
+    }
+    @if (typeFilter && Model.Options.TryGetValue(Model.Section == "expenses" ? "expenseTypes" : "unitTypes", out var types))
+    {
+        <div><label for="type">Tür</label><select id="type" name="typeId"><option value="">Tümü</option>
+        @foreach (var row in types.Rows) { <option value="@row[0]" selected="@(Equals(row[0], Model.TypeId))">@row[1]</option> }
+        </select></div>
+    }
+    @if (filterDates && !(Model.Section == "reports" && Model.Report == "Debt"))
+    {
+        <div><label for="from">Başlangıç</label><input id="from" name="fromDate" type="date" value="@Model.FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
+        <div><label for="to">Bitiş</label><input id="to" name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" /></div>
+    }
+    <button type="submit" class="quiet">Uygula</button>
+</form>
+
+@if (!Model.ActiveSite && Model.Section != "sites")
+{
+    <section class="panel empty">Bu site pasif. Tanımlar sayfasından site durumunu değiştirebilirsiniz.</section>
+}
+else if (Model.Section == "dashboard" && Model.Tables.Count >= 5)
+{
+    <div class="metric-grid">
+    @foreach (var row in Model.Tables[0].Rows)
+    {
+        var value = Convert.ToDecimal(row[1]);
+        var format = Convert.ToString(row[2]);
+        var label = format == "percent" ? "%" + value.ToString("N2") : format == "money" ? value.ToString("N2") + " ₺" : value.ToString("N0");
+        <article class="metric"><span>@row[0]</span><strong>@label</strong></article>
+    }
+    </div>
+    <div class="chart-grid">
+    @{
+        string[] chartTitles = ["Aylık tahakkuk ve tahsilat","Gider dağılımı","Arıza durumları"];
+        string[] chartTypes = ["bar","doughnut","doughnut"];
+    }
+    @for (var index = 0; index < chartTitles.Length; index++)
+    {
+        var table = Model.Tables[index + 1];
+        <section class="panel chart-panel" data-chart="@chartTypes[index]">
+            <h2>@chartTitles[index]</h2>
+            @if (table.Rows.Count == 0) { <div class="empty">Grafik için veri bulunamadı.</div> }
+            else
+            {
+                <div class="chart-frame"><canvas role="img" aria-label="@chartTitles[index]"></canvas></div>
+                <details><summary>Veri tablosu</summary>
+                    <table class="chart-data"><thead><tr>@foreach (var column in table.Columns) { <th>@column</th> }</tr></thead>
+                    <tbody>@foreach (var row in table.Rows) {
+                        <tr>@for (var col = 0; col < row.Length; col++) {
+                            <td data-value="@WorkspaceFields.FormValue(row[col])">@TableView.Display(row[col], table.Columns[col])</td>
+                        }</tr>
+                    }</tbody></table>
+                </details>
+            }
+        </section>
+    }
+    </div>
+    <partial name="_DataTable" model='new TableView(Model.Tables[4], "Etkin uyarılar")' />
+}
+else
+{
+    @if (Model.Fields.Length > 0)
+    {
+        <section class="panel entry">
+            <h2>@(Model.Editing is null ? Model.Section switch { "dues" => "Dönem tahakkuku oluştur", "expenses" => "Gider kaydet", "payments" => "Ödeme kaydet", _ => "Yeni kayıt" } : "Kaydı düzenle")</h2>
+            <form method="post" asp-route-siteId="@Model.SiteId" asp-route-unitId="@Model.UnitId" asp-route-recordId="@Model.RecordId">
+                <input type="hidden" name="Operation" value="@Model.Action" />
+                <input type="hidden" name="ItemId" value="@(Model.Editing is null ? 0 : Model.Editing[0])" />
+                @if (Model.Section == "payments")
+                {
+                    <input type="hidden" name="OperationId" value="@(Model.OperationId == Guid.Empty ? Guid.NewGuid() : Model.OperationId)" />
+                }
+                <partial name="_Fields" model='new FormView(Model.Fields, Model.Options, Model.DefaultValue, "main")' />
+                <button class="primary" type="submit">@(Model.Section == "dues" ? "Tahakkuk oluştur" : "Kaydet")</button>
+                @if (Model.Editing is not null)
+                {
+                    <a class="quiet" asp-route-section="@Model.Section" asp-route-siteId="@Model.SiteId">Vazgeç</a>
+                }
+            </form>
+        </section>
+    }
+    @if (Model.Section == "residents")
+    {
+        <details class="panel entry">
+            <summary>Mevcut sakini bir bölüme bağla</summary>
+            <form method="post" asp-route-siteId="@Model.SiteId">
+                <input type="hidden" name="Operation" value="relation" />
+                <partial name="_Fields" model='new FormView(WorkspaceFields.Relation(), Model.Options, Model.DefaultValue, "relation")' />
+                <button class="primary" type="submit">İlişkiyi ekle</button>
+            </form>
+        </details>
+    }
+    string[] headings = Model.Section switch
+        {
+            "residents" => ["Sakin listesi","İkamet geçmişi"],
+            "dues" => ["Tahakkuk kayıtları","Geçerli tarifeler"],
+            "expenses" => ["Gider kayıtları"],
+            "payments" => ["Borç özeti","Tahakkuk ayrıntıları","Ödeme geçmişi","Ödeme dağıtımı"],
+            "maintenance" => ["Hizmet talepleri","Durum geçmişi"],
+            "reports" => [reportOptions.FirstOrDefault(r => r.Item1 == Model.Report).Item2 ?? "Rapor"],
+            _ => ["Kayıtlar"]
+        };
+    @for (var index = 0; index < Model.Tables.Count; index++)
+    {
+        if (Model.Section == "payments" && index > 0 && Model.UnitId is null) { continue; }
+        if (Model.Section == "maintenance" && index > 0 && Model.RecordId is null) { continue; }
+        var edit = index == 0 && (definitions || Model.Section is "residents" or "maintenance");
+        var details = Model.Section == "payments" && index == 2;
+        <partial name="_DataTable" model='new TableView(Model.Tables[index], headings.ElementAtOrDefault(index), Model.Section, Model.SiteId, Model.UnitId, Model.PageNo, edit, definitions && index == 0, details)' />
+        @if (Model.Section == "residents" && index == 1 && Model.Tables[index].Rows.Count > 0)
+        {
+            <details class="panel entry"><summary>İkamet bitiş tarihini güncelle</summary>
+            <form method="post" asp-route-siteId="@Model.SiteId">
+                <input type="hidden" name="Operation" value="relation" />
+                <div class="field-grid">
+                    <div><label for="relation-id">İlişki</label><select id="relation-id" name="ItemId" required>
+                        <option value="">Seçin</option>
+                        @foreach (var row in Model.Tables[index].Rows) { <option value="@row[0]">@row[1] · @row[2] · @TableView.Display(row[4])</option> }
+                    </select></div>
+                    <div><label for="relation-end">Bitiş tarihi</label><input id="relation-end" type="date" name="Input[end]" /></div>
+                </div>
+                <button class="primary" type="submit">Güncelle</button>
+            </form></details>
+        }
+    }
+    @if (pageable && (Model.PageNo > 1 || Model.Tables.FirstOrDefault()?.Rows.Count == 20))
+    {
+        <nav class="pagination" aria-label="Sayfalama">
+            @if (Model.PageNo > 1)
+            {
+                <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-unitId="@Model.UnitId"
+                   asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo - 1)">Önceki</a>
+            }
+            <span>Sayfa @Model.PageNo</span>
+            @if (Model.Tables.FirstOrDefault()?.Rows.Count == 20)
+            {
+                <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-unitId="@Model.UnitId"
+                   asp-route-typeId="@Model.TypeId" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" asp-route-pageNo="@(Model.PageNo + 1)">Sonraki</a>
+            }
+        </nav>
+    }
+}
+@section Scripts {
+    @if (Model.Section == "dashboard")
+    {
+        <script src="~/lib/chart/chart.umd.min.js" asp-append-version="true" defer></script>
+        <script src="~/js/dashboard.js" asp-append-version="true" defer></script>
+    }
+}
