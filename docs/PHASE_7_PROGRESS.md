@@ -8,12 +8,12 @@ Mevcut SQL Server Express 17.0.1155.3, SmartResidenceDB uyumluluk düzeyi 170 ve
 
 | Öncelik | İş ve risk | Doğrulama ve beklenen sonuç | Durum |
 |---|---|---|---|
-| 1 | Yalıtılmış kurulum ve sabit yerel hedefler | Boşluklu temiz klonda ayrı SQL hedefi ve ayrı loopback portu ile restore, Release ve dört CMD komutu | Devam ediyor |
-| 2 | Yetki, dosya ve bağımlılıklar | Kaynak incelemesi, normal yetki davranışı, paket ve lisans denetimi | NuGet ilk taraması tamamlandı |
-| 3 | SQL bütünlüğü, migration ve ER | Akademik ve ticari katalog, K3–K8 ve bağımsız SQL bağlantıları | Bekliyor |
-| 4 | Yedek ve hata senaryoları | İzole geri yükleme, manifest ve hata reddi, ölçülen geri yükleme süresi | Bekliyor |
-| 5 | Yük, çevrimdışı çalışma ve erişilebilirlik | Kademeli sentetik istek, harici ağ engeli ve gerçek tarayıcı kontrolleri | Bekliyor |
-| 6 | Kapanış ve yerel sürüm adayı | Güncel regresyon ve GitHub SHA doğrulaması | Bekliyor |
+| 1 | Yalıtılmış kurulum ve sabit yerel hedefler | Boşluklu temiz klonda ayrı SQL hedefi ve ayrı loopback portu ile restore, Release ve dört CMD komutu | Doğrulandı |
+| 2 | Yetki, dosya ve bağımlılıklar | Kaynak incelemesi, normal yetki davranışı, paket ve lisans denetimi | Yerel denetim tamamlandı, üretim ACL ve tarama açık |
+| 3 | SQL bütünlüğü, migration ve ER | Akademik ve ticari katalog, K3–K8 ve bağımsız SQL bağlantıları | Doğrulandı |
+| 4 | Yedek ve hata senaryoları | İzole geri yükleme, manifest ve hata reddi, ölçülen geri yükleme süresi | Doğrulandı, bozuk BAK ve disk doluluğu açık |
+| 5 | Yük, çevrimdışı çalışma ve erişilebilirlik | Kademeli sentetik istek, harici ağ engeli ve gerçek tarayıcı kontrolleri | Ölçüldü, ekran okuyucu ve üretim kapasitesi açık |
+| 6 | Kapanış ve yerel sürüm adayı | Güncel regresyon ve GitHub SHA doğrulaması | Yerel doğrulama tamamlandı |
 
 İlk değişen dosya bu kayıttır. Kaynak güvenlik incelemesi henüz tamamlanmadı. Sıradaki adım START.cmd ve SQL kurulum girişlerini inceleyerek izole kurulum yolunu doğrulamaktır. İlk yerel ayrıştırma komutu `Get-Content scripts/LocalWeb.ps1, database/install.sql, database/apply-phase-6.sql` olacaktır.
 
@@ -74,3 +74,9 @@ Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermed
 ## SQL maliyet ayrıştırması
 
 Önceki push 897ac29. İzole veritabanında 12 seri örnekte bağlantı açma, rol etkinleştirme ve pano prosedürü için P50 sırasıyla 2,4, 358,4 ve 21,4 ms ölçüldü. Rol güvenliği ve bağlantı havuzu değişmedi. Kuyruk ve yüksek eşzamanlılık altında maliyet atfı açık. Başlangıç performans kayıtları korundu, migration yok.
+
+## Son doğrulama
+
+Önceki doğrulanmış push 8f793bb. Güncel kaynakta birleşik paket çıkış kodu 0, HTTP 79 PASS ve Edge ile klavye 22 PASS verdi. Yerel kayıt submission-local/phase7-verified-regression.log. Komut `tests/Invoke-WebIntegration.ps1 -Phase5 -ReportExports -PaymentReceipts -Documents -Contracts -Photos -Staff -Notifications -ManageUsers -Settings -Audit -Localization -Accessibility -CaptureDirectory submission-local/phase7-verified-regression` idi. Ayrı Phase 4 Edge, 52 akademik SQL kontrolü, 7 web SQL sözleşmesi, 3 eşzamanlı ödeme kontrolü ve üç dilde K7 gövde ve başlık doğrulaması geçti. Axe otomatik ihlal bildirmedi. Narrator kurulu, gerçek ekran okuyucu akışı sınanmadı.
+
+5094 güncel Release ile çalışıyor. Asıl SQL'de yeniden başlatma öncesi doğrulanmış yedek ve sonrasında finansal SHA-256 eşleşmesi sağlandı. Ayrı geri yükleme 2,72 saniyede geçti. Asıl veritabanında Diagram_0 ve tüm K7 eşikleri üç olarak tekrar okundu. 491 kaynak anahtarı ve altı yerel PNG doğrulandı. Üretim güvenliği ve kapasite gereksinimleri [sürüm değerlendirmesinde](RELEASE_READINESS.md) açık. Phase 8 başlatılmadı.

@@ -36,4 +36,4 @@ Operasyon menüsünde Sözleşmeler ekranını açın. Mevcut ikamet ilişkisi, 
 
 Personel ekranında uzmanlık ve etkinlik kaydını yönetebilir, atanan talepleri görüntüleyebilirsiniz. Bildirim merkezi ayrıntıda okundu işlemi sunar. Sakin hesapları ekranı yetkili site hesaplarına yöneliktir. Parola değiştir sayfası eski oturumları iptal eder. İşlem geçmişi site, tarih, tür, arama ve tam veri sırası ile çalışır.
 
-Üst menüde Dil seçimi Türkçe, İngilizce ve Arapça arasında geçiş yapar. Ayar tarayıcıda saklanır. [Yedekleme aracı](BACKUP_AND_RECOVERY.md) yetkili yerel operatör içindir.
+Üst menüdeki dil seçimi sayfayı yeni dilde açar. Mevcut site ve filtreler korunur. Düzenlenen bir form varsa önce kaydedin veya dil değişiminde gösterilen uyarıyı iptal edin. Tarayıcı dil tercihini saklar. [Yedekleme aracı](BACKUP_AND_RECOVERY.md) yetkili yerel operatör içindir.

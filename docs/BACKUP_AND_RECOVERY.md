@@ -6,6 +6,8 @@ Phase 7 testinde SQL CHECKSUM ve VERIFYONLY, iki sentetik dosyanın SHA-256 eşl
 
 Uygulama durduktan sonra `scripts/Backup-LocalData.ps1 -Action Audit` SQL manifestini fiziksel GUID dosyalarıyla karşılaştırır. Eksik, boyutu veya SHA-256 değeri geçersiz ve SQL kaydı bulunmayan dosyaları ayrı ayrı sayar. Fark varsa sıfırdan farklı kod döner. Dosyalar değiştirilmez, taşınmaz veya silinmez. Bir dosya için işlem sonucu belirsizse önce SQL kaydı ve yedekler yetkili operatör tarafından incelenir.
 
+Kapanışta aynı sentetik paketin ayrı SQL ve dosya geri yüklemesi 2,72 saniyede yeniden doğrulandı. Bu ölçüm küçük paketin yerel provasıdır.
+
 Araç Windows PowerShell 5.1 ve Windows kimlik doğrulamalı sqlcmd kullanır. SQL yedeği ve geri yükleme yetkisi yalnızca yetkili yerel operatördedir. Web rolüne sunucu yönetimi verilmez.
 
 Depo kökünde başka SQL yazımlarını durdurun ve STOP.cmd çalıştırın. Aşağıdaki komutlar CMD üzerinden yürütülebilir.

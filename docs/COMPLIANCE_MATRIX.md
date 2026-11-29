@@ -2,6 +2,8 @@
 
 Phase 7 temiz akademik kurulumda örnek veri denetimi geçti. Roles doğal olarak iki kayıt içerir ve öğretim elemanının örnek kayıt istisnası kararı beklenir. Diagram_0 akademik temel yedeğinden daha önce geri yüklenen kopyada ve asıl yerel veritabanında doğrulandı.
 
+Son yerel Release başlatmasından sonra Diagram_0 ve üç gecikmiş aidat eşiği yeniden okundu. [Kapanış doğrulaması](PHASE_7_VERIFICATION.md) akademik kanıtları ve açık değerlendirme adımlarını kaydeder.
+
 Durum sözlüğü: Not Started (başlamadı), In Progress (sürüyor), Implemented (uygulandı), Tested (test edildi), Verified (doğrulandı). Yalnızca gerçek kanıtla ilerler. İnceleme sütunu öğrenci incelemesini ve gerektiğinde öğretim elemanı gösterimini ifade eder.
 
 | Madde | Gereksinim | Puan | Dosya | SQL nesnesi | Test veya kanıt | Uygulama | İnceleme |

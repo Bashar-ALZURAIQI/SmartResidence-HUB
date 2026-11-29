@@ -15,6 +15,7 @@ C#, Razor, tarayıcı JavaScript'i, SQL ve yerel PowerShell girişleri incelendi
 - SqlGateway komut argümanları parametrelidir. Yerel rol kurulum prosedüründeki dinamik komut, rol adını sabit tutar ve sır için QUOTENAME kullanır. Etkin SmartResidenceWeb rolünde Payments doğrudan SELECT ve INSERT, AuditLogs UPDATE ve DELETE reddedilir. İzinli pano prosedürü çalıştırılabilir.
 - Razor HTML kodlaması, yetkili yönlendirme ve CSRF denetimi birleşik pakette doğrulandı. CSP yalnız yerel kaynaklara izin verdi. Dil dönüşü yerel URL denetiminden geçer. Giriş hatası geçersiz kimlik bilgileri için ortak mesaj kullanır.
 - Yönetici, sakin ve site kapsamı HTTP, oturum ve SQL kontrollerinde doğrulandı. Yetkisiz makbuz, belge, sözleşme ve talep erişimleri reddedildi. Parola değişimi, yerel sıfırlama ve pasife alma eski oturumları geçersiz kıldı.
+- Ayrı loopback uygulamasında giriş sayfasına kontrollü 16 istek gönderildi. İlk 15 istek 200 döndü ve son istek 429 ile sınırlandı. Oturumun 30 dakikalık ayarı kaynak kodunda kontrol edildi. Sürenin dolması ayrıca beklenmedi.
 - Dosyalar web kökü dışında GUID adıyla saklanır. İndirmede kayıt kapsamı, uzunluk ve SHA-256 denetlenir. Geçersiz dosya, dizin bileşeni içeren ad, sınırı aşan dosya ve arşivlenmiş belge birleşik pakette reddedildi. Görsel yeniden kodlanır ve EXIF temizlenir.
 
 Kullanıcı başına MFA, üretim hesabı kurtarma, gerçek zamanlı dosya taraması, üretim hizmet kimliği, TLS ve güvenlik gözlemi [üretim hazırlığında](PRODUCTION_READINESS.md) ayrıca izlenir. İşletim sistemi ayarları değiştirilmedi.

@@ -18,3 +18,7 @@ Kullanıcının başlatma yolu START.cmd, STOP.cmd, STATUS.cmd ve ACCOUNTS.cmd d
 ## Phase 6
 
 Ticari SQL uzantıları database/apply-phase-6.sql ile önce ayrı test kopyasında doğrulanır. Yeni site ve kullanıcı kapsamını SQL ve sunucu birlikte uygular. Depolanan belgeler ve fotoğraflar web kökü dışında kalır. Yedek ve geri yükleme yalnızca yerel operatör aracından yürütülür. Akademik temel etiketini koru. Phase 6 doğrulaması üretim yayını veya Phase 7 yetkisi vermez.
+
+## Phase 7
+
+Yazma, migration hatası, dosya ve yük denetimlerini ayrı sentetik SQL kopyasında yürüt. Dil geçişinde yerel POST, antiforgery ve CSP'yi koru. Dosya mutabakatı salt okunurdur. Akademik ve ticari temel etiketlerini koru ve gerçek ölçüm sınırlarını teknik belgelerde belirt.

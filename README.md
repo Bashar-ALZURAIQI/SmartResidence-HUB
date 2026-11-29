@@ -80,3 +80,15 @@ Yerel adres http://127.0.0.1:5094.
 - [Üretime geçiş gereksinimleri](docs/PRODUCTION_READINESS.md)
 
 v0.5.0-academic-baseline etiketi akademik temel için yerel geri dönüş noktasıdır. Uygulama yerel geliştirme ortamında çalışır.
+
+## Phase 7
+
+- [İlerleme ve kontrol noktası](docs/PHASE_7_PROGRESS.md)
+- [Doğrulama sonuçları](docs/PHASE_7_VERIFICATION.md)
+- [Windows kurulumu](docs/INSTALLATION_GUIDE.md)
+- [Dil seçimi ve çeviri kapsamı](docs/LOCALIZATION.md)
+- [Yerel güvenlik denetimi](docs/SECURITY_REVIEW.md)
+- [SQL Server sürüm kapsamı](docs/SQL_SERVER_COMPATIBILITY.md)
+- [Bağımlılık ve lisanslar](docs/DEPENDENCY_REVIEW.md)
+- [Eşzamanlı HTTP yükü](docs/LOAD_TEST_RESULTS.md)
+- [Yerel sürüm değerlendirmesi](docs/RELEASE_READINESS.md)

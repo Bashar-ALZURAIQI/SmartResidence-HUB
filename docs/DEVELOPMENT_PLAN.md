@@ -22,3 +22,5 @@ Phase 4 yerel uygulama ve yetki akışları test edildi. [Doğrulama](PHASE_4_VE
 Phase 5 kullanıcı başlangıcı CMD dosyalarından yapılır. Tarihsel gecikme eğilimi ürün planında ayrı izlenir. Büyük veri ve erişilebilirlik sonuçları Phase 6 doğrulamasına kaydedildi.
 
 Phase 6 ticari modüller, üç dil, birleşik yedek ve yerel büyük veri ölçümü ayrı adımlarla geliştirildi. [Phase 6 ilerleme](PHASE_6_PROGRESS.md) ve [doğrulama](PHASE_6_VERIFICATION.md). Phase 7, ticari dağıtım, bireysel canlı değişiklik, Word ve DBS teslimi ayrı durur.
+
+Phase 7 izole kurulum, sistemin yerel güvenliği, SQL regresyonu, yük, erişilebilirlik ve anlık dil seçimini kapsar. [Doğrulama ve açık işler](PHASE_7_VERIFICATION.md). Phase 8, ticari yayın, akademik sunum ve DBS teslimi ayrı adımlardır.

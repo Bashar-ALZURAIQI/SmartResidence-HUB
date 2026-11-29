@@ -10,7 +10,7 @@ Phase 6 yalnızca yerel SQL Server ve loopback web uygulamasında doğrulandı. 
 | Dosya güvenliği | Karantina ve tarama, hizmet kimliğine özel ACL ve SQL ile fiziksel dosya mutabakatı. [Yerel güvenlik bulguları](SECURITY_REVIEW.md) |
 | Felaket kurtarma | Şifreli saha dışı yedek, geri yükleme provası, RPO/RTO ve operasyon sorumlusu |
 | Gözlemlenebilirlik | Hizmet sağlığı, güvenli ve kişisel veri içermeyen kayıt, alarm ve olay müdahalesi |
-| Performans | Eşzamanlı kullanıcı, ağ gecikmesi, yoğun yükleme ve uzun süreli çalışma sınaması |
+| Performans | 50 yerel istemcide P95 22,39 saniye. SQL rol maliyeti, ağ gecikmesi, eşzamanlı yazma ve gerçek hizmet kimliği ile kapasite çalışması açık. [Yük ölçümü](LOAD_TEST_RESULTS.md) |
 | Erişilebilirlik | Gerçek ekran okuyucu, ayrıntılı WCAG 2.2 AA ve gerçek cihaz sınaması |
 | Bağımlılıklar | Üretim paketi için düzenli güvenlik sorgusu ve geçişli lisans envanteri. PDF üretimi için [mevcut paket değerlendirmesi](DEPENDENCY_REVIEW.md) |
 

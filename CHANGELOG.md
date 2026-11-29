@@ -43,3 +43,10 @@
 - Siteye özel sakin hesapları, parola değişikliği ve oturum iptali, site ayarları ve okunabilir işlem geçmişi eklendi.
 - Türkçe, İngilizce, Arapça RTL ve ortak SQL/dosya yedekleme desteklendi.
 - Ayrı sentetik yük, erişilebilirlik ve akademik regresyon sonuçları belgelendi.
+
+## Phase 7
+
+- Boşluklu dizinde temiz klon, ayrı SQL kurulumu ve yapılandırılabilir yerel CMD başlatma doğrulandı.
+- SQL verisi ve fiziksel dosyaların ayrı geri yüklemesi, finansal bütünlük ve eşzamanlı ödeme sınandı.
+- Dil seçimi doğrudan uygulanır. Yerel form uyarısı ve betiksiz POST alternatifi eklendi.
+- Yerel yük ölçümü, bağımlılık taraması ve açık üretim güvenliği gereksinimleri belgelendi.
