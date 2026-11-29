@@ -1,5 +1,7 @@
 # Sentetik performans ölçümü
 
+Phase 7 eşzamanlı HTTP ölçümü [ayrı yük kaydındadır](LOAD_TEST_RESULTS.md). Veri hacmi ölçümleriyle farklı senaryoları kapsar.
+
 Yedekten dönen ayrı SQL Server kopyasında 50.000 denetim kaydı ve 15.000 arıza talebi eklendi. database/tests/test-phase6-volume.sql yalnızca SmartResidenceDB_Restore_ önekli ayrı kopyada çalışır. Yeni denetim prosedürünü uyguladıktan sonra sqlcmd ile çalıştırılabilir. Uygulamanın ana veritabanına sentetik yük eklenmez.
 
 | Ölçüm | Sonuç |
