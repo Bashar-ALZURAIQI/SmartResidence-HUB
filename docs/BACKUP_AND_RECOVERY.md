@@ -4,6 +4,8 @@ Ayrı kurulumda CMD ile aynı SQL örneği, izole veritabanı ve port ayarların
 
 Phase 7 testinde SQL CHECKSUM ve VERIFYONLY, iki sentetik dosyanın SHA-256 eşleşmesi, listeleme ve ayrı SQL/dosya geri yüklemesi geçti. Geri yükleme komutu 2,69 saniye sürdü. Eksik fiziksel dosya, göreli depolama yolu, tamamlanma kaydı olmayan yedek, geçersiz manifest ve bozuk ZIP reddedildi. Bozuk SQL BAK ile disk doluluğu ayrıca sınanmadı. Ölçüm bu küçük yerel pakete aittir. Üretim RPO ve RTO hedefleri için gerçek boyutta şifreli saha dışı yedek ve tatbikat gerekir.
 
+Uygulama durduktan sonra `scripts/Backup-LocalData.ps1 -Action Audit` SQL manifestini fiziksel GUID dosyalarıyla karşılaştırır. Eksik, boyutu veya SHA-256 değeri geçersiz ve SQL kaydı bulunmayan dosyaları ayrı ayrı sayar. Fark varsa sıfırdan farklı kod döner. Dosyalar değiştirilmez, taşınmaz veya silinmez. Bir dosya için işlem sonucu belirsizse önce SQL kaydı ve yedekler yetkili operatör tarafından incelenir.
+
 Araç Windows PowerShell 5.1 ve Windows kimlik doğrulamalı sqlcmd kullanır. SQL yedeği ve geri yükleme yetkisi yalnızca yetkili yerel operatördedir. Web rolüne sunucu yönetimi verilmez.
 
 Depo kökünde başka SQL yazımlarını durdurun ve STOP.cmd çalıştırın. Aşağıdaki komutlar CMD üzerinden yürütülebilir.

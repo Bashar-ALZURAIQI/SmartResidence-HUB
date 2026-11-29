@@ -1,6 +1,6 @@
 ﻿# SQL ve belge yedeği yalnızca Windows kimliğiyle, yetkili yerel konsolda çalışır.
 param(
-    [Parameter(Mandatory=$true)][ValidateSet('Backup','List','Verify','RestoreTest')][string]$Action,
+    [Parameter(Mandatory=$true)][ValidateSet('Backup','List','Verify','RestoreTest','Audit')][string]$Action,
     [Guid]$Id=[Guid]::Empty,
     [ValidatePattern('\A(?:SmartResidenceDB|SmartResidenceDB_Phase6Regression|SmartResidenceDB_Isolated_[a-zA-Z0-9_]{1,48})\z')][string]$Database='SmartResidenceDB',
     [string]$DocumentsRoot
@@ -79,7 +79,7 @@ if($Action -eq 'List'){
 }
 
 if($Action -eq 'Backup'){$Id=[Guid]::NewGuid()}
-elseif($Id -eq [Guid]::Empty){throw 'Doğrulanacak yedek kimliği gerekir.'}
+elseif($Action -ne 'Audit' -and $Id -eq [Guid]::Empty){throw 'Doğrulanacak yedek kimliği gerekir.'}
 $key=$Id.ToString('N')
 $destination=Join-Path $sets $key
 $zip=Join-Path $destination 'belgeler.zip'
@@ -88,22 +88,46 @@ $inventory=Join-Path $destination 'belgeler.txt'
 $fileSql="DECLARE @File nvarchar(2048)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\SmartResidence_Manual_$key.bak');"
 Confirm-LocalDirectory $destination
 
-if($Action -eq 'Backup'){
+if($Action -in @('Backup','Audit')){
     $mutex=Enter-LocalWebLock $root
     try{
         $owned=Get-OwnedWebProcess (Join-Path $local 'web-process.json') (Join-Path $root 'src/SmartResidence.Web/bin/Release/net10.0/SmartResidence.Web.exe')
         $listener=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() |
             Where-Object {$_.Port -eq $settings.Port} | Select-Object -First 1
         if($owned -or $listener){
-            throw 'Tutarlı belge ve SQL yedeği için önce STOP.cmd çalıştırın.'
+            throw 'Tutarlı belge ve SQL kontrolü için önce STOP.cmd çalıştırın.'
         }
         if(!$DocumentsRoot){$DocumentsRoot=$env:Documents__Root}
         if(!$DocumentsRoot){$DocumentsRoot=Join-Path $local 'documents'}
         Confirm-LocalDirectory $DocumentsRoot
-        if(Test-Path -LiteralPath $destination){throw 'Yeni yedek dizini zaten var.'}
-        [IO.Directory]::CreateDirectory($destination)|Out-Null
         $manifest=@(Get-Manifest $Database)
         $entries=Get-Entries $manifest
+        if($Action -eq 'Audit'){
+            $missing=0
+            $invalid=0
+            foreach($name in $entries.Keys){
+                $file=Get-Item -LiteralPath (Join-Path $DocumentsRoot $name) -ErrorAction SilentlyContinue
+                if(!$file){$missing++;continue}
+                if($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                    $file.Length -ne $entries[$name].Length -or
+                    (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash -cne $entries[$name].Hash){
+                    $invalid++
+                }
+            }
+            $unlisted=0
+            if(Test-Path -LiteralPath $DocumentsRoot -PathType Container){
+                $unlisted=@(Get-ChildItem -LiteralPath $DocumentsRoot -File -Force | Where-Object {
+                    $_.Name -match '^[a-f0-9]{32}\.(pdf|png)$' -and !$entries.ContainsKey($_.Name)
+                }).Count
+            }
+            $after=@(Get-Manifest $Database)
+            if(($manifest -join "`n") -cne ($after -join "`n")){throw 'Denetim sırasında SQL belge listesi değişti.'}
+            Write-Output "Beklenen=$($entries.Count) Eksik=$missing Gecersiz=$invalid Kayitsiz=$unlisted"
+            if($missing -or $invalid -or $unlisted){throw 'Belge mutabakatı fark buldu. Hiçbir dosya değiştirilmedi.'}
+            return
+        }
+        if(Test-Path -LiteralPath $destination){throw 'Yeni yedek dizini zaten var.'}
+        [IO.Directory]::CreateDirectory($destination)|Out-Null
         $archive=[IO.Compression.ZipFile]::Open($zip,[IO.Compression.ZipArchiveMode]::Create)
         try{
             foreach($name in $entries.Keys){

@@ -54,3 +54,7 @@ Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermed
 ## DPAPI dosyası yenileme
 
 Önceki push abf740b. İzole klondaki şifreli dosya yerel bir kenar kopyasına taşındı. START mevcut SQL sürüm işaretine rağmen yeni kimlik dosyasını algıladı, yedeği doğruladı, rolü yeniden hazırladı ve STATUS SQL bağlantısını doğruladı. Asıl veritabanı ve hesap dosyası kullanılmadı. Sıradaki iş genişletilmiş dil testi ve dosya mutabakatıdır.
+
+## Fiziksel dosya mutabakatı
+
+Önceki push 5212264. İzole uygulama çalışırken mutabakat reddedildi. Durdurulmuş uygulamanın iki gerçek sentetik dosyası eşleşti. Ayrı test dizininde bir eksik, bir değiştirilmiş ve bir kayıtsız dosya ayrı ayrı bulundu ve hiçbir dosya silinmedi. Windows PowerShell 5.1 çıktı biçimi ilk testten sonra sadeleştirildi. Asıl SQL veritabanında migration veya ACL değişikliği yapılmadı.
