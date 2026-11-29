@@ -11,4 +11,6 @@ Kaynak adayı be9ffe782588f5828a31f14dad7e5e9c578aceb1 anlık görüntüsüdür.
 | Word | Phase 8 metni korundu. Aday kaynak ve şema açıklaması güncellendi. Microsoft Word çıktısı beş sayfa olarak görsel incelendi. |
 | Açık işler | SSMS içi görsel ER ve genişletilmiş kapsam, öğrenci katkısı, sürüm onayı, AI sınırı, iki doğal rol istisnası, bireysel prova ve teslim. |
 
-Kişisel olmayan bu kayıt yayımlanabilir. ZIP, BAK, Word ve parolalı Benioku yalnızca yerel dizindedir. Kod değişikliği ve V1.0 yayını yok. Sıradaki işlem çıkarılan Benioku hesaplarını değiştirilmemiş BAK üzerinde doğrulamak ve kapanış sonucunu kaydetmektir.
+Son doğrulanmış önceki push dd3139a. Çıkarılan Benioku'nun iki hesabı ikinci ve değiştirilmemiş BAK geri yüklemesinde gerçek Edge oturumuyla geçti. Ayrı yayımlanmış süreç kapatılırken asıl uygulama çalışmayı sürdürdü. Dosya envanteri ve kontrol listesi yereldir.
+
+ZIP, BAK, Word ve parolalı Benioku yalnızca yerel dizindedir. Kod değişikliği yok. [Kapanış ve açık gereksinimler](PHASE_9_VERIFICATION.md) kaydedildi. SSMS ve öğrenci onayı açık olduğu için sürüm adayı etiketi değerlendirme aşamasında kaldı.

@@ -1,5 +1,7 @@
 # Yerel sürüm değerlendirmesi
 
+Phase 9 yerel teslim adayı be9ffe7 kaynağına dayanır. Çıkarılan ZIP, BAK, Release ve iki sentetik hesap çalıştı. Nihai sürüm seçimi, SSMS görsel ER, öğrenci incelemesi ve açık akademik koşullar bekliyor. v1.0.0-rc.1 ve v1.0.0 yayımlanmadı. [Teslim doğrulaması](PHASE_9_VERIFICATION.md).
+
 Phase 7 yerel ve sentetik çalışma için doğrulanır. Akademik temel ve ticari temel etiketleri ayrı geri dönüş noktalarıdır. Ticari etiket, Phase 6 kapanışını gösterir. Üretim yayını ve V1.0 etiketi oluşturulmadı.
 
 Güncel Release 5094 üzerinde yönetici ve sakin hesaplarıyla doğrulandı. K3–K8, örnek veri, dört rapor ve Diagram_0 için yerel kanıt oluştu. Bu sürüm yerel akademik gösterim adayıdır. Öğretim elemanı değerlendirmesi ve akademik teslim ayrı yürütülür.

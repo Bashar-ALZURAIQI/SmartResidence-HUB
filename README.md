@@ -1,5 +1,7 @@
 # SmartResidence HUB
 
+Phase 9 yerel akademik teslim adayının [doğrulama kaydı](docs/PHASE_9_VERIFICATION.md) ve [ilerleme belgesi](docs/PHASE_9_PROGRESS.md) hazır. Özel teslim dosyaları yerel kalır.
+
 Bağımsız bölüm, sakin, aidat, ödeme, gider ve arıza yönetimi için yerel web uygulaması. Akademik konu **D — Apartman / Site Aidat, Gider ve Arıza Takip Sistemi**.
 
 | Belge | İçerik |

@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## Phase 9
+
+- Ayrı dizinde akademik ZIP, SQL yedeği, Release, CMD ve iki sentetik hesap doğrulandı.
+- Açık SSMS ve öğrenci onayı koşulları yerel sürüm değerlendirmesine kaydedildi.
+
 ## Yayımlanmamış
 
 - Phase 0 ve Phase 1 belgeleri Türkçeye çevrildi. Kurulum, akademik gereksinimler ve planlama geçmişi korundu.

@@ -1,5 +1,7 @@
 # Geliştirme planı
 
+Phase 9 teknik teslim adayı yerelde paketlendi ve ayrı dizinde doğrulandı. Öğrenci seçimi ve değerlendirme koşulları [doğrulama kaydında](PHASE_9_VERIFICATION.md) açıktır.
+
 | Aşama | İş ve kapanış kanıtı |
 |---|---|
 | 0 | Windows, SDK, Git, SSMS ve SQL Server incelemesi, bağlantı sorgusu |

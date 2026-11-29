@@ -1,5 +1,7 @@
 # Akademik uyum matrisi
 
+Phase 9 arşivdeki BAK, çalıştırılabilir uygulama, Word taslağı ve yerel Benioku doğrulandı. Diagram_0 SQL kataloğunda korundu, SSMS görsel incelemesi açık. Öğrenci inceleme sütunları değişmedi. [Teslim doğrulaması](PHASE_9_VERIFICATION.md).
+
 Phase 7 temiz akademik kurulumda örnek veri denetimi geçti. Roles doğal olarak iki kayıt içerir ve öğretim elemanının örnek kayıt istisnası kararı beklenir. Diagram_0 akademik temel yedeğinden daha önce geri yüklenen kopyada ve asıl yerel veritabanında doğrulandı.
 
 Son yerel Release başlatmasından sonra Diagram_0 ve üç gecikmiş aidat eşiği yeniden okundu. [Kapanış doğrulaması](PHASE_7_VERIFICATION.md) akademik kanıtları ve açık değerlendirme adımlarını kaydeder.
