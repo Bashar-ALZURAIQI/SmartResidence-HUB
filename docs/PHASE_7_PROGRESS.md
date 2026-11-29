@@ -66,3 +66,7 @@ Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermed
 ## Sistem bildirim metinleri
 
 Önceki push 321eaac. Arapça pano görüntüsünde eski K7 açıklamasının Türkçe kaldığı görüldü. Görünüm, bilinen uyarı ve bildirim biçimlerini kaynak anahtarlarından üretir. Kullanıcı duyuruları ve SQL saklanan metinleri değişmedi. İlk derlemedeki Razor bağlamı düzeltilince Debug ve Release geçti. Edge üç dilde K7 pano ve bildirim ayrıntısını doğruladı ve masaüstü kanıtını yeniledi. Kaynak sayısı 491, migration yok.
+
+## Kapanış kontrol noktası
+
+Önceki push 2d85d61. Önceki birleşik kapanış komutunun çıkış kodu sıfırdı. İngilizce ve Arapça makbuz ve fotoğraf başlıkları ile çıkıştan ve yeniden girişten sonra İngilizce tercihi Edge denetimine eklendi. Yeni SQL içermeyen görünüm değişikliği için güncel kaynakta birleşik doğrulama tekrar başlatıldı. Sonraki adım üretim dışı SQL maliyet bileşenlerini ölçmek ve asıl yerel Release başlatmasını doğrulamaktır.

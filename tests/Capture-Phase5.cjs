@@ -605,6 +605,15 @@ async function run() {
             assert.match(await admin.locator("h1").textContent(), /Overview/);
             assert.equal(await admin.locator(".chart-panel h3").first().textContent(), "Monthly accruals and collections");
             await photo(admin, "ingilizce-pano");
+            for (const [route, heading] of [
+                [process.env.SR_TEST_RECEIPT && "/Receipt/" + process.env.SR_TEST_RECEIPT, /receipt/i],
+                [process.env.SR_TEST_PHOTO_REQUEST && "/MaintenancePhotos/" + process.env.SR_TEST_PHOTO_REQUEST, /photos/i]
+            ]) {
+                if (!route) continue;
+                await visit(admin, route);
+                assert.match(await admin.locator("h1").textContent(), heading);
+            }
+            await visit(admin, adminPath("dashboard") + "&fromDate=2026-01-01&toDate=2026-12-31");
             await setLanguage(admin, "ar-EG", "rtl");
             assert.ok(await admin.locator(".sidebar").evaluate(node => node.getBoundingClientRect().right >= innerWidth - 2));
             assert.match(await admin.locator(".chart-panel h3").first().textContent(), /\p{Script=Arabic}/u);
@@ -612,14 +621,28 @@ async function run() {
             await photo(admin, "arapca-pano", true);
             for (const route of [
                 adminPath("payments") + "&unitId=" + unit, adminPath("reports"), "/Notifications?siteId=" + site,
+                process.env.SR_TEST_RECEIPT && "/Receipt/" + process.env.SR_TEST_RECEIPT,
+                process.env.SR_TEST_PHOTO_REQUEST && "/MaintenancePhotos/" + process.env.SR_TEST_PHOTO_REQUEST,
                 ...["Contracts","Documents","Staff","Users","Settings","Audit"].map(name => "/Admin/" + name + "?siteId=" + site)
             ]) {
+                if (!route) continue;
                 await visit(admin, route);
                 assert.equal(await admin.locator("html").getAttribute("dir"), "rtl");
                 assert.match(await admin.locator("h1").textContent(), /\p{Script=Arabic}/u);
             }
             await setLanguage(admin, "tr-TR", "ltr");
             assert.equal(await admin.locator("html").getAttribute("lang"), "tr-TR");
+            await setLanguage(admin, "en-US", "ltr");
+            await admin.locator(".logout button").click();
+            await admin.waitForURL(/\/Account\/Login/);
+            assert.match(await admin.locator("h1").textContent(), /Sign in/);
+            await admin.reload();
+            assert.equal(await admin.locator("html").getAttribute("lang"), "en-US");
+            await admin.locator("#Username").fill("ornek-yonetici-01");
+            await admin.locator("#Password").fill(process.env.Demo__AdminPassword);
+            await admin.locator("form:has(#Username) button[type=submit]").click();
+            await admin.waitForURL(/\/Admin\//);
+            assert.equal(await admin.locator("html").getAttribute("lang"), "en-US");
             await resident.setViewportSize({ width: 390, height: 900 });
             await visit(resident, "/Resident/Portal");
             await setLanguage(resident, "en-US", "ltr");
