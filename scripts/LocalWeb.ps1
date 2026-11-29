@@ -125,7 +125,7 @@ $entry='database/apply-phase-4.sql'
 $extension='database/apply-phase-6.sql'
 $inputs=@($entry,$extension)
 foreach($line in Get-Content -LiteralPath $entry,$extension){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
-$fingerprint=(@($server,$database)+@($inputs | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash})) -join ':'
+$fingerprint=(@($server,$database)+@(($inputs+@($credentials)) | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash})) -join ':'
 if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revision).Trim() -ne $fingerprint){
     $backupSql="DECLARE @File nvarchar(4000)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\${database}_Web_',NEWID(),N'.bak'); BACKUP DATABASE [$database] TO DISK=@File WITH COPY_ONLY,CHECKSUM; RESTORE VERIFYONLY FROM DISK=@File WITH CHECKSUM;"
     & sqlcmd -S $server -E -C -b -l 5 -d $database -Q $backupSql

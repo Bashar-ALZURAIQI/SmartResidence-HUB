@@ -24,3 +24,5 @@ Her SQL komutunun başarılı bitmesini doğrulayın. İlk betik boş bir izole 
 İlk NuGet restore paket kaynaklarına erişim gerektirebilir. Daha sonraki CMD başlangıcı hazırlanan yerel paketleri kullanır. Loopback bağlantı noktası boş olmalıdır. Akademik SSMS diyagramı, SQL kurulum dosyasıyla oluşturulan yeni sentetik kopyaya eklenmez. Diyagramlı çalışma için doğrulanmış akademik BAK dosyasını uyumlu ayrı bir SQL örneğinde açın.
 
 Başlangıç önce .NET 10 SDK, sqlcmd, bağlantı noktası ve SQL erişimini denetler. Yanlış SQL örneği, erişilemeyen veritabanı veya eksik Windows yetkisinde Türkçe hata gösterilir. Kullanılan port başka bir sürece aitse START durur. STOP yalnızca kaydedilmiş SmartResidence sürecini kapatır.
+
+Başlangıç imzası şifreli yerel kimlik dosyasının karmasını da içerir. Yeni kimlik dosyası oluşturulursa mevcut SQL sürümünde de yeni sentetik parolalar ve rol sırrı hazırlanır. Başarılı SQL hazırlığı tamamlanmadan imza güncellenmez.

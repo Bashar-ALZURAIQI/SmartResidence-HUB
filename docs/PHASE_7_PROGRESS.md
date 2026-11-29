@@ -50,3 +50,7 @@ Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş 
 ## Anlık dil seçimi
 
 Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermediğini doğruladı. Yeni Edge denemesinde Türkçe, İngilizce ve Arapça yalnız seçimle değişti. Her POST yönlendirmesi başarıyla döndü, dil adları kendi dillerinde kaldı. Kaydedilmemiş kullanıcı adı, onay iptal edildiğinde korundu. JavaScript kapalı tarayıcı formu da çalıştı. Debug ve ayrı çıktı dizininde Release derlendi. Migration yok. Genişletilmiş yönetici, sakin ve RTL paketi çalışıyor.
+
+## DPAPI dosyası yenileme
+
+Önceki push abf740b. İzole klondaki şifreli dosya yerel bir kenar kopyasına taşındı. START mevcut SQL sürüm işaretine rağmen yeni kimlik dosyasını algıladı, yedeği doğruladı, rolü yeniden hazırladı ve STATUS SQL bağlantısını doğruladı. Asıl veritabanı ve hesap dosyası kullanılmadı. Sıradaki iş genişletilmiş dil testi ve dosya mutabakatıdır.
