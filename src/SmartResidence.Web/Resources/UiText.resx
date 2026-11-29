@@ -1269,4 +1269,70 @@
   <data name="Kaydedilmemiş değişiklikler kaybolabilir. Dil değiştirilsin mi?" xml:space="preserve"><value>Kaydedilmemiş değişiklikler kaybolabilir. Dil değiştirilsin mi?</value></data>
   <data name="Dil değiştir" xml:space="preserve"><value>Dil değiştir</value></data>
   <data name="Dil değiştirmeden önce form değişikliklerinizi kaydedin." xml:space="preserve"><value>Dil değiştirmeden önce form değişikliklerinizi kaydedin.</value></data>
+  <data name="Ad soyad" xml:space="preserve"><value>Ad soyad</value></data>
+  <data name="Aylık tutar" xml:space="preserve"><value>Aylık tutar</value></data>
+  <data name="Başlık" xml:space="preserve"><value>Başlık</value></data>
+  <data name="Belge" xml:space="preserve"><value>Belge</value></data>
+  <data name="Biçim" xml:space="preserve"><value>Biçim</value></data>
+  <data name="Bölüm türü" xml:space="preserve"><value>Bölüm türü</value></data>
+  <data name="Boyut (bayt)" xml:space="preserve"><value>Boyut (bayt)</value></data>
+  <data name="Değer" xml:space="preserve"><value>Değer</value></data>
+  <data name="Değişim" xml:space="preserve"><value>Değişim</value></data>
+  <data name="Duyuru" xml:space="preserve"><value>Duyuru</value></data>
+  <data name="E-posta" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Gösterge" xml:space="preserve"><value>Gösterge</value></data>
+  <data name="Güncel tarife" xml:space="preserve"><value>Güncel tarife</value></data>
+  <data name="Hesaplanan gecikme" xml:space="preserve"><value>Hesaplanan gecikme</value></data>
+  <data name="Kapsam" xml:space="preserve"><value>Kapsam</value></data>
+  <data name="Kimlik" xml:space="preserve"><value>Kimlik</value></data>
+  <data name="Kod" xml:space="preserve"><value>Kod</value></data>
+  <data name="Kullanıcı kimliği" xml:space="preserve"><value>Kullanıcı kimliği</value></data>
+  <data name="Numara" xml:space="preserve"><value>Numara</value></data>
+  <data name="Ödeme kimliği" xml:space="preserve"><value>Ödeme kimliği</value></data>
+  <data name="Ödenen gecikme" xml:space="preserve"><value>Ödenen gecikme</value></data>
+  <data name="Önceki durum" xml:space="preserve"><value>Önceki durum</value></data>
+  <data name="Sayfa" xml:space="preserve"><value>Sayfa</value></data>
+  <data name="Telefon" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Vade günü" xml:space="preserve"><value>Vade günü</value></data>
+  <data name="Yeni durum" xml:space="preserve"><value>Yeni durum</value></data>
+  <data name="Yükleme tarihi" xml:space="preserve"><value>Yükleme tarihi</value></data>
+  <data name="SmartResidence HUB ana sayfa" xml:space="preserve"><value>SmartResidence HUB ana sayfa</value></data>
+  <data name="Bağımsız bölüm veya talep bilgisi geçersiz." xml:space="preserve"><value>Bağımsız bölüm veya talep bilgisi geçersiz.</value></data>
+  <data name="Hedef tarih gerekli." xml:space="preserve"><value>Hedef tarih gerekli.</value></data>
+  <data name="Dışa aktarma satır sınırı aşıldı. Rapor kapsamını daraltın." xml:space="preserve"><value>Dışa aktarma satır sınırı aşıldı. Rapor kapsamını daraltın.</value></data>
+  <data name="Rapor türü geçersiz." xml:space="preserve"><value>Rapor türü geçersiz.</value></data>
+  <data name="Dil seçimi sayfayı yeniler." xml:space="preserve"><value>Dil seçimi sayfayı yeniler.</value></data>
+  <data name="Finans işlemi kilit bekleme süresini aştı." xml:space="preserve"><value>Finans işlemi kilit bekleme süresini aştı.</value></data>
+  <data name="Tahakkuk dönemi ayın ilk günü olmalıdır." xml:space="preserve"><value>Tahakkuk dönemi ayın ilk günü olmalıdır.</value></data>
+  <data name="Sitenin finans ayarları eksik." xml:space="preserve"><value>Sitenin finans ayarları eksik.</value></data>
+  <data name="Bağımsız bölüm etkin değil veya bu siteye ait değil." xml:space="preserve"><value>Bağımsız bölüm etkin değil veya bu siteye ait değil.</value></data>
+  <data name="Seçilen dönem ve bağımsız bölüm türü için tarife yok." xml:space="preserve"><value>Seçilen dönem ve bağımsız bölüm türü için tarife yok.</value></data>
+  <data name="Ödeme tutarı, yöntemi, tarihi veya işlem kimliği geçersiz." xml:space="preserve"><value>Ödeme tutarı, yöntemi, tarihi veya işlem kimliği geçersiz.</value></data>
+  <data name="İşlem kimliği farklı bir ödeme için kullanılmış." xml:space="preserve"><value>İşlem kimliği farklı bir ödeme için kullanılmış.</value></data>
+  <data name="Bu birimde sonraki tarihli ödeme var." xml:space="preserve"><value>Bu birimde sonraki tarihli ödeme var.</value></data>
+  <data name="Ödeme tutarı birimin toplam borcunu aşamaz." xml:space="preserve"><value>Ödeme tutarı birimin toplam borcunu aşamaz.</value></data>
+  <data name="Ödeme ve dağıtım toplamı eşleşmedi." xml:space="preserve"><value>Ödeme ve dağıtım toplamı eşleşmedi.</value></data>
+  <data name="Talep açıklaması, kategorisi veya hedef tarihi geçersiz." xml:space="preserve"><value>Talep açıklaması, kategorisi veya hedef tarihi geçersiz.</value></data>
+  <data name="Talep durumu veya önceliği geçersiz." xml:space="preserve"><value>Talep durumu veya önceliği geçersiz.</value></data>
+  <data name="Talep veya görevli bulunamadı ya da yönetici yetkisi yok." xml:space="preserve"><value>Talep veya görevli bulunamadı ya da yönetici yetkisi yok.</value></data>
+  <data name="İkamet bilgileri geçersiz." xml:space="preserve"><value>İkamet bilgileri geçersiz.</value></data>
+  <data name="Gider tutarı, tarihi, türü veya belge bilgisi geçersiz." xml:space="preserve"><value>Gider tutarı, tarihi, türü veya belge bilgisi geçersiz.</value></data>
+  <data name="Rapor tarih aralığı geçersiz." xml:space="preserve"><value>Rapor tarih aralığı geçersiz.</value></data>
+  <data name="Hesap bilgileri geçersiz." xml:space="preserve"><value>Hesap bilgileri geçersiz.</value></data>
+  <data name="İşlem türü geçersiz." xml:space="preserve"><value>İşlem türü geçersiz.</value></data>
+  <data name="Personel adı ve durumu gereklidir." xml:space="preserve"><value>Personel adı ve durumu gereklidir.</value></data>
+  <data name="Site ayarı bulunamadı." xml:space="preserve"><value>Site ayarı bulunamadı.</value></data>
+  <data name="Site ayarları geçersiz." xml:space="preserve"><value>Site ayarları geçersiz.</value></data>
+  <data name="Sözleşme bilgileri geçersiz." xml:space="preserve"><value>Sözleşme bilgileri geçersiz.</value></data>
+  <data name="Ad veya bölüm numarası gereklidir." xml:space="preserve"><value>Ad veya bölüm numarası gereklidir.</value></data>
+  <data name="Site kodu gereklidir." xml:space="preserve"><value>Site kodu gereklidir.</value></data>
+  <data name="Bu ortak tanım başka yetkili site tarafından kullanılıyor." xml:space="preserve"><value>Bu ortak tanım başka yetkili site tarafından kullanılıyor.</value></data>
+  <data name="Tanım türü geçersiz." xml:space="preserve"><value>Tanım türü geçersiz.</value></data>
+  <data name="Sakin adı gereklidir." xml:space="preserve"><value>Sakin adı gereklidir.</value></data>
+  <data name="Yeni sakin için bu siteden bir bölüm seçin." xml:space="preserve"><value>Yeni sakin için bu siteden bir bölüm seçin.</value></data>
+  <data name="Bölüm veya sakin bu site kapsamında bulunamadı." xml:space="preserve"><value>Bölüm veya sakin bu site kapsamında bulunamadı.</value></data>
+  <data name="İkamet ilişkisi bulunamadı." xml:space="preserve"><value>İkamet ilişkisi bulunamadı.</value></data>
+  <data name="Görünüm seçimi geçersiz." xml:space="preserve"><value>Görünüm seçimi geçersiz.</value></data>
+  <data name="Sitenin yükleme sınırı {0} MB." xml:space="preserve"><value>Sitenin yükleme sınırı {0} MB.</value></data>
+  <data name="Sitenin fotoğraf yükleme sınırı {0} MB." xml:space="preserve"><value>Sitenin fotoğraf yükleme sınırı {0} MB.</value></data>
 </root>

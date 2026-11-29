@@ -8,7 +8,8 @@
       data-unsaved-message="@L["Kaydedilmemiş değişiklikler kaybolabilir. Dil değiştirilsin mi?"]">
     <input type="hidden" name="returnUrl" value="@returnUrl" />
     <label for="culture-mode">@L["Dil"]</label>
-    <select id="culture-mode" name="culture">
+    <span id="culture-help" class="visually-hidden">@L["Dil seçimi sayfayı yeniler."]</span>
+    <select id="culture-mode" name="culture" aria-describedby="culture-help">
         @foreach (var language in languages)
         {
             <option value="@language.Code" lang="@language.Code" selected="@(language.Code == current)">@UiText.CultureLabel(language.Code, language.Label)</option>

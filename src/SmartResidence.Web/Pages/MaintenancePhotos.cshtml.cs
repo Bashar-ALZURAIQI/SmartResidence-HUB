@@ -48,7 +48,7 @@ public sealed class MaintenancePhotosModel(SqlGateway database, ProtectedDocumen
             var scope = await ReadAsync(id, null, token);
             var limit = (int)scope[1].Rows[0][0]!;
             if (ImageUpload.Length > limit * 1048576L)
-                throw new FormatException($"Sitenin fotoğraf yükleme sınırı {limit} MB.");
+                throw new FormatException(UiText.Message(HttpContext, "Sitenin fotoğraf yükleme sınırı {0} MB.", limit));
             stored = await files.SavePhotoAsync(ImageUpload, token);
             await database.CallAsync("dbo.usp_WebAddMaintenancePhoto", token,
                 Param("@ActorUserId", Actor), Param("@RequestId", id), Param("@StorageKey", stored.Key),

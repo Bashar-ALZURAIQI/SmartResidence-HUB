@@ -58,3 +58,7 @@ Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermed
 ## Fiziksel dosya mutabakatı
 
 Önceki push 5212264. İzole uygulama çalışırken mutabakat reddedildi. Durdurulmuş uygulamanın iki gerçek sentetik dosyası eşleşti. Ayrı test dizininde bir eksik, bir değiştirilmiş ve bir kayıtsız dosya ayrı ayrı bulundu ve hiçbir dosya silinmedi. Windows PowerShell 5.1 çıktı biçimi ilk testten sonra sadeleştirildi. Asıl SQL veritabanında migration veya ACL değişikliği yapılmadı.
+
+## Çeviri kapsamı ve erişilebilirlik
+
+Önceki push 5bedd49. Üç kültürde 487 anahtar eşleşti. Edge 20 yönetici rotası ve mobil sakin portalında üç dili, Türkçeye dönüşü ve altı PNG'yi doğruladı. Edge ek denemesinde SQL tablo başlığı, İngilizce hata, yenileme ve sorgu kalıcılığı geçti. Chrome anlık geçiş ve betiksiz POST'u doğruladı. Axe üç kontrast uyarısını elle örneklemeye ayırdı. En düşük örnek oran 5,77:1 idi. Ekran okuyucu sınanmadı. Bilinen hata metinleri ve dosya boyutu mesajları kaynaklara eklendi, SQL değişmedi. Son birleşik paket yeniden başlatıldı.

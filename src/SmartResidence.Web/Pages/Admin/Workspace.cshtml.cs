@@ -112,7 +112,7 @@ public sealed class WorkspaceModel(SqlGateway database, ILogger<WorkspaceModel> 
         }
         catch (FormatException error)
         {
-            return BadRequest(error.Message);
+            return BadRequest(UiText.Message(HttpContext, error.Message));
         }
         catch (SqlException error) when (error.Number is 52001 or 52021)
         {

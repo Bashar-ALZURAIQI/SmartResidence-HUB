@@ -63,7 +63,7 @@ public sealed class DocumentsModel(SqlGateway database, ProtectedDocuments files
             var scope = await ReadAsync(null, token);
             LimitMb = (int)scope[1].Rows[0][0]!;
             if (FileUpload.Length > LimitMb * 1048576L)
-                throw new FormatException($"Sitenin yükleme sınırı {LimitMb} MB.");
+                throw new FormatException(UiText.Message(HttpContext, "Sitenin yükleme sınırı {0} MB.", LimitMb));
             stored = await files.SavePdfAsync(FileUpload, token);
             await database.CallAsync("dbo.usp_WebWriteDocument", token,
                 Param("@ActorUserId", Actor), Param("@SiteId", SiteId), Param("@Action", "Upload"),

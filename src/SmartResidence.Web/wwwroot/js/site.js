@@ -11,7 +11,13 @@ function trackFormChange(event) {
 
 document.addEventListener("input", trackFormChange);
 document.addEventListener("change", trackFormChange);
-let submittedCulture = cultureMode?.value;
+let submittedCulture = document.documentElement.lang;
+if (cultureMode) cultureMode.value = submittedCulture;
+addEventListener("pageshow", event => {
+    if (!event.persisted || !cultureMode) return;
+    submittedCulture = document.documentElement.lang;
+    cultureMode.value = submittedCulture;
+});
 cultureMode?.addEventListener("change", () => {
     if (cultureMode.value === submittedCulture) return;
     if (changedForms.size && !window.confirm(languagePicker.dataset.unsavedMessage)) {

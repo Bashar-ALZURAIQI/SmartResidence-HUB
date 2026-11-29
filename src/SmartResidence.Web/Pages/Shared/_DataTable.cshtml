@@ -33,12 +33,12 @@
                     var cell = row[i];
                     <td class="@(cell is decimal ? "numeric" : "")" data-sort-value="@SmartResidence.Web.Services.WorkspaceFields.FormValue(cell)"
                         data-sort-kind="@(cell is int or long or short or byte or decimal ? "number" : "text")">
-                        @if (Model.Data.Columns[i] is "Durum" or "Status" or "Öncelik" or "Priority" or "Gecikmiş" or "IsOverdue")
+                        @if (Model.Data.Columns[i] is "Durum" or "Status" or "Öncelik" or "Priority" or "Gecikmiş" or "IsOverdue" or "Önceki durum" or "Yeni durum")
                         {
                             var tone = cell is true || cell is "Urgent" or "High" or "Ödenmedi" ? "warning" : cell is "Closed" or "Ödendi" or "Etkin" ? "success" : "neutral";
                             <span class="status-pill @tone">@L[cell is "Open" ? "Açık durum" : TableView.Display(cell, Model.Data.Columns[i])]</span>
                         }
-                        else if (Model.Data.Columns[i] == "Yöntem") { @L[TableView.Display(cell)] }
+                        else if (cell is bool || Model.Data.Columns[i] == "Yöntem") { @L[TableView.Display(cell)] }
                         else { @TableView.Present(cell, Model.Data.Columns[i]) }
                     </td>
                 }
