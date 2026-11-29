@@ -1,5 +1,29 @@
 "use strict";
 
+const languagePicker = document.querySelector(".language-picker");
+const cultureMode = languagePicker?.querySelector("select[name=culture]");
+const changedForms = new Set();
+
+function trackFormChange(event) {
+    const form = event.target.form;
+    if (form && form !== languagePicker && !event.target.matches("#theme-mode")) changedForms.add(form);
+}
+
+document.addEventListener("input", trackFormChange);
+document.addEventListener("change", trackFormChange);
+let submittedCulture = cultureMode?.value;
+cultureMode?.addEventListener("change", () => {
+    if (cultureMode.value === submittedCulture) return;
+    if (changedForms.size && !window.confirm(languagePicker.dataset.unsavedMessage)) {
+        cultureMode.value = submittedCulture;
+        return;
+    }
+    submittedCulture = cultureMode.value;
+    const returnUrl = languagePicker.elements.namedItem("returnUrl");
+    returnUrl.value = location.pathname + location.search + location.hash;
+    languagePicker.requestSubmit();
+});
+
 const compactToggle = document.querySelector("[data-collapse]");
 compactToggle?.addEventListener("click", () => {
     const compact = document.body.classList.toggle("navigation-compact");

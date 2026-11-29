@@ -46,3 +46,7 @@ Değişen öğeler yerel başlatıcı, hesap hazırlayıcısı, üç SQL giriş 
 ## Tamamlanan HTTP yükü
 
 Önceki doğrulanmış push 4373c36. Yerel JSON kanıtı 1, 5, 10, 25 ve 50 istemci düzeylerinin tamamlandığını gösterdi. 637 istek başarılı, 50 istemci P95 değeri 22,39 saniyeydi. Betik, ölçüm ve kapsam sınırları kaydedildi. Migration yok. Anlık dil seçimi kodu bağımsız son regresyonda.
+
+## Anlık dil seçimi
+
+Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermediğini doğruladı. Yeni Edge denemesinde Türkçe, İngilizce ve Arapça yalnız seçimle değişti. Her POST yönlendirmesi başarıyla döndü, dil adları kendi dillerinde kaldı. Kaydedilmemiş kullanıcı adı, onay iptal edildiğinde korundu. JavaScript kapalı tarayıcı formu da çalıştı. Debug ve ayrı çıktı dizininde Release derlendi. Migration yok. Genişletilmiş yönetici, sakin ve RTL paketi çalışıyor.

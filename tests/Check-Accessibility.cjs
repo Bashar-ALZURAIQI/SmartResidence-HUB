@@ -24,9 +24,35 @@ async function run() {
             const value = await page.evaluate(() => axe.run({
                 runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] }
             }));
+            const manualReview = [];
+            for (const item of value.incomplete) {
+                const nodes = [];
+                for (const node of item.nodes) {
+                    const selector = node.target.length === 1 && node.target[0];
+                    const locator = typeof selector === "string" ? page.locator(selector) : null;
+                    const sample = locator && await locator.count() === 1
+                        ? await locator.evaluate(element => {
+                            element.scrollIntoView({ block: "center", inline: "center" });
+                            const bounds = element.getBoundingClientRect();
+                            const point = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+                            const visibleAtCenter = point === element || element.contains(point);
+                            const foreground = getComputedStyle(element).color;
+                            for (let parent = element; parent; parent = parent.parentElement) {
+                                const style = getComputedStyle(parent);
+                                if (style.backgroundImage !== "none") break;
+                                if (style.backgroundColor.startsWith("rgb("))
+                                    return { foreground, background: style.backgroundColor, visibleAtCenter };
+                                if (style.backgroundColor !== "rgba(0, 0, 0, 0)") break;
+                            }
+                            return { foreground, background: null, visibleAtCenter };
+                        }) : null;
+                    nodes.push({ target: node.target, summary: node.failureSummary, sample });
+                }
+                manualReview.push({ id: item.id, nodes });
+            }
             const result = { name, passed: value.passes.length, incomplete: value.incomplete.map(item => item.id),
                 violations: value.violations.map(item => ({ id: item.id, impact: item.impact })) };
-            reports.push(result);
+            reports.push({ ...result, manualReview });
             console.log("Erişilebilirlik: " + JSON.stringify(result));
         }
 
@@ -34,15 +60,22 @@ async function run() {
             await page.goto(origin + "/Account/Login");
             await page.locator("#Username").fill(username);
             await page.locator("#Password").fill(password);
-            await Promise.all([
-                page.waitForURL(/\/(Admin|Resident)\//),
+            const [response] = await Promise.all([
+                page.waitForResponse(result => result.request().method() === "POST" &&
+                    new URL(result.url()).pathname === "/Account/Login"),
                 page.getByRole("button", { name: "Giriş yap", exact: true }).click()
             ]);
+            assert.equal(response.status(), 302, "Sentetik giriş yönlendirilmedi.");
+            await page.waitForURL(/\/(Admin|Resident)\//, { waitUntil: "domcontentloaded" });
         }
 
         const admin = await open({ width: 1440, height: 960 });
         await admin.goto(origin + "/Account/Login");
         await report(admin, "giris-acik");
+        await admin.getByLabel("Kullanıcı adı").fill("ornek-yonetici-01");
+        await admin.locator("#Password").fill("sentetik-gecersiz-parola");
+        await admin.getByRole("button", { name: "Giriş yap", exact: true }).click();
+        await admin.getByRole("alert").filter({ hasText: "Kullanıcı adı veya parola geçersiz." }).waitFor();
         await signIn(admin, "ornek-yonetici-01", process.env.Demo__AdminPassword);
         await admin.keyboard.press("Tab");
         assert.equal(await admin.locator(".skip-link").evaluate(element => document.activeElement === element), true);
@@ -57,11 +90,14 @@ async function run() {
         await admin.goto(origin + "/Admin/Documents");
         assert.equal(await admin.getByLabel("PDF dosyası").count(), 1);
         await report(admin, "belge-formu");
+        // Başlangıçtaki 1440 CSS pikselin yarısı, %200 yakınlaştırmadaki düzen alanını sınar.
+        await admin.setViewportSize({ width: 720, height: 960 });
+        assert.equal(await admin.evaluate(() => document.documentElement.scrollWidth), 720);
 
         const resident = await open({ width: 390, height: 900 });
         await signIn(resident, "ornek-sakin-01-1", process.env.Demo__ResidentPassword);
         await resident.locator("#culture-mode").selectOption("ar-EG");
-        await resident.locator(".language-picker button[type=submit]").click();
+        await resident.waitForFunction(() => document.documentElement.lang === "ar-EG");
         assert.equal(await resident.locator("html").getAttribute("dir"), "rtl");
         await report(resident, "sakin-rtl-mobil");
         const menu = resident.locator("[data-menu]");

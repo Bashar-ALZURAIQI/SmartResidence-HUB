@@ -1266,4 +1266,7 @@
   <data name="İşleniyor…" xml:space="preserve">
     <value>İşleniyor…</value>
   </data>
+  <data name="Kaydedilmemiş değişiklikler kaybolabilir. Dil değiştirilsin mi?" xml:space="preserve"><value>Kaydedilmemiş değişiklikler kaybolabilir. Dil değiştirilsin mi?</value></data>
+  <data name="Dil değiştir" xml:space="preserve"><value>Dil değiştir</value></data>
+  <data name="Dil değiştirmeden önce form değişikliklerinizi kaydedin." xml:space="preserve"><value>Dil değiştirmeden önce form değişikliklerinizi kaydedin.</value></data>
 </root>

@@ -576,11 +576,23 @@ async function run() {
         if (process.env.SR_TEST_LOCALIZATION === "1") {
             async function setLanguage(page, culture, direction) {
                 const picker = page.locator(".language-picker");
+                assert.equal(await picker.getByRole("button").count(), 0);
+                assert.deepEqual(await picker.locator("option").allTextContents(), ["Türkçe", "English", String.fromCodePoint(1575, 1604, 1593, 1585, 1576, 1610, 1577)]);
+                const previous = page.url();
+                const theme = await page.locator("html").getAttribute("data-theme");
                 await picker.locator("#culture-mode").selectOption(culture);
-                await picker.locator("button[type=submit]").click();
+                await page.waitForFunction(code => document.documentElement.lang === code, culture);
+                assert.equal(page.url(), previous);
+                assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
                 assert.equal(await page.locator("html").getAttribute("lang"), culture);
                 assert.equal(await page.locator("html").getAttribute("dir"), direction);
             }
+            await visit(anon, "/Account/Login");
+            await anon.locator("#Username").fill("sentetik");
+            anon.once("dialog", dialog => dialog.dismiss());
+            await anon.locator("#culture-mode").selectOption("en-US");
+            assert.equal(await anon.locator("#culture-mode").inputValue(), "tr-TR");
+            assert.equal(await anon.locator("#Username").inputValue(), "sentetik");
             await visit(anon, "/Account/Login");
             await setLanguage(anon, "en-US", "ltr");
             assert.match(await anon.locator("h1").textContent(), /Sign in/);
@@ -588,7 +600,7 @@ async function run() {
             assert.match(await anon.locator("h1").textContent(), /\p{Script=Arabic}/u);
             await photo(anon, "arapca-giris");
             await admin.setViewportSize({ width: 1440, height: 960 });
-            await visit(admin, adminPath("dashboard"));
+            await visit(admin, adminPath("dashboard") + "&fromDate=2026-01-01&toDate=2026-12-31");
             await setLanguage(admin, "en-US", "ltr");
             assert.match(await admin.locator("h1").textContent(), /Overview/);
             assert.equal(await admin.locator(".chart-panel h3").first().textContent(), "Monthly accruals and collections");
@@ -606,8 +618,13 @@ async function run() {
                 assert.equal(await admin.locator("html").getAttribute("dir"), "rtl");
                 assert.match(await admin.locator("h1").textContent(), /\p{Script=Arabic}/u);
             }
+            await setLanguage(admin, "tr-TR", "ltr");
+            assert.equal(await admin.locator("html").getAttribute("lang"), "tr-TR");
             await resident.setViewportSize({ width: 390, height: 900 });
             await visit(resident, "/Resident/Portal");
+            await setLanguage(resident, "en-US", "ltr");
+            assert.match(await resident.locator("h1").textContent(), /Welcome/);
+            await photo(resident, "ingilizce-sakin-mobil");
             await setLanguage(resident, "ar-EG", "rtl");
             assert.match(await resident.locator("h1").textContent(), /\p{Script=Arabic}/u);
             assert.equal(await resident.evaluate(() => document.documentElement.scrollWidth), 390);
@@ -617,6 +634,7 @@ async function run() {
             await photo(resident, "arapca-sakin-mobil");
             await setLanguage(resident, "tr-TR", "ltr");
             assert.match(await resident.locator("h1").textContent(), /Hoş geldiniz/);
+            await photo(resident, "turkce-sakin-mobil");
             console.log("PASS: Üç dil, kalıcılık, Arapça RTL masaüstü ve mobil, grafik ve ticari ekranlar.");
         }
         console.log("PASS: Sakin bölüm bağlantısı, yerel kaynaklar ve CSP.");

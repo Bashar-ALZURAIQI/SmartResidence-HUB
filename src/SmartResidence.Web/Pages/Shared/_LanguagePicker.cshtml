@@ -4,14 +4,18 @@
     var returnUrl = Context.Request.PathBase.Add(Context.Request.Path) + Context.Request.QueryString.ToUriComponent();
     (string Code, string Label)[] languages = [("tr-TR","Türkçe"),("en-US","İngilizce"),("ar-EG","Arapça")];
 }
-<form method="post" asp-page="/Account/Language" class="language-picker">
+<form method="post" asp-page="/Account/Language" class="language-picker"
+      data-unsaved-message="@L["Kaydedilmemiş değişiklikler kaybolabilir. Dil değiştirilsin mi?"]">
     <input type="hidden" name="returnUrl" value="@returnUrl" />
     <label for="culture-mode">@L["Dil"]</label>
     <select id="culture-mode" name="culture">
         @foreach (var language in languages)
         {
-            <option value="@language.Code" selected="@(language.Code == current)">@L[language.Label]</option>
+            <option value="@language.Code" lang="@language.Code" selected="@(language.Code == current)">@UiText.CultureLabel(language.Code, language.Label)</option>
         }
     </select>
-    <button type="submit" class="quiet">@L["Uygula"]</button>
+    <noscript>
+        <button type="submit" class="quiet">@L["Dil değiştir"]</button>
+        <small>@L["Dil değiştirmeden önce form değişikliklerinizi kaydedin."]</small>
+    </noscript>
 </form>
