@@ -62,3 +62,7 @@ Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermed
 ## Çeviri kapsamı ve erişilebilirlik
 
 Önceki push 5bedd49. Üç kültürde 487 anahtar eşleşti. Edge 20 yönetici rotası ve mobil sakin portalında üç dili, Türkçeye dönüşü ve altı PNG'yi doğruladı. Edge ek denemesinde SQL tablo başlığı, İngilizce hata, yenileme ve sorgu kalıcılığı geçti. Chrome anlık geçiş ve betiksiz POST'u doğruladı. Axe üç kontrast uyarısını elle örneklemeye ayırdı. En düşük örnek oran 5,77:1 idi. Ekran okuyucu sınanmadı. Bilinen hata metinleri ve dosya boyutu mesajları kaynaklara eklendi, SQL değişmedi. Son birleşik paket yeniden başlatıldı.
+
+## Sistem bildirim metinleri
+
+Önceki push 321eaac. Arapça pano görüntüsünde eski K7 açıklamasının Türkçe kaldığı görüldü. Görünüm, bilinen uyarı ve bildirim biçimlerini kaynak anahtarlarından üretir. Kullanıcı duyuruları ve SQL saklanan metinleri değişmedi. İlk derlemedeki Razor bağlamı düzeltilince Debug ve Release geçti. Edge üç dilde K7 pano ve bildirim ayrıntısını doğruladı ve masaüstü kanıtını yeniledi. Kaynak sayısı 491, migration yok.

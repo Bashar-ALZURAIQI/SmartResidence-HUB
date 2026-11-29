@@ -1335,4 +1335,8 @@
   <data name="Görünüm seçimi geçersiz." xml:space="preserve"><value>The selected view is invalid.</value></data>
   <data name="Sitenin yükleme sınırı {0} MB." xml:space="preserve"><value>This site’s upload limit is {0} MB.</value></data>
   <data name="Sitenin fotoğraf yükleme sınırı {0} MB." xml:space="preserve"><value>This site’s photo upload limit is {0} MB.</value></data>
+  <data name="{0} gecikmiş ve ödenmemiş aidat var." xml:space="preserve"><value>Overdue unpaid dues: {0}.</value></data>
+  <data name="Talep {0} için hedef tarih geçti." xml:space="preserve"><value>Request {0} is past its target date.</value></data>
+  <data name="Talep {0} · {1}" xml:space="preserve"><value>Request {0} · {1}</value></data>
+  <data name="Sözleşme {0} · Bitiş: {1}" xml:space="preserve"><value>Contract {0} · End date: {1}</value></data>
 </root>

@@ -38,6 +38,7 @@
                             var tone = cell is true || cell is "Urgent" or "High" or "Ödenmedi" ? "warning" : cell is "Closed" or "Ödendi" or "Etkin" ? "success" : "neutral";
                             <span class="status-pill @tone">@L[cell is "Open" ? "Açık durum" : TableView.Display(cell, Model.Data.Columns[i])]</span>
                         }
+                        else if (Model.Data.Columns[i] == "Uyarı" && cell is string alert) { @UiText.OverdueDues(Context, alert) }
                         else if (cell is bool || Model.Data.Columns[i] == "Yöntem") { @L[TableView.Display(cell)] }
                         else { @TableView.Present(cell, Model.Data.Columns[i]) }
                     </td>

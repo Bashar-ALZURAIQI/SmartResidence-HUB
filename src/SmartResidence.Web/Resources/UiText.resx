@@ -1335,4 +1335,8 @@
   <data name="Görünüm seçimi geçersiz." xml:space="preserve"><value>Görünüm seçimi geçersiz.</value></data>
   <data name="Sitenin yükleme sınırı {0} MB." xml:space="preserve"><value>Sitenin yükleme sınırı {0} MB.</value></data>
   <data name="Sitenin fotoğraf yükleme sınırı {0} MB." xml:space="preserve"><value>Sitenin fotoğraf yükleme sınırı {0} MB.</value></data>
+  <data name="{0} gecikmiş ve ödenmemiş aidat var." xml:space="preserve"><value>{0} gecikmiş ve ödenmemiş aidat var.</value></data>
+  <data name="Talep {0} için hedef tarih geçti." xml:space="preserve"><value>Talep {0} için hedef tarih geçti.</value></data>
+  <data name="Talep {0} · {1}" xml:space="preserve"><value>Talep {0} · {1}</value></data>
+  <data name="Sözleşme {0} · Bitiş: {1}" xml:space="preserve"><value>Sözleşme {0} · Bitiş: {1}</value></data>
 </root>

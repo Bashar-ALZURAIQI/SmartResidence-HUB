@@ -1335,4 +1335,8 @@
   <data name="Görünüm seçimi geçersiz." xml:space="preserve"><value>طريقة العرض المحددة غير صالحة.</value></data>
   <data name="Sitenin yükleme sınırı {0} MB." xml:space="preserve"><value>حد الرفع لهذا الموقع هو {0} ميغابايت.</value></data>
   <data name="Sitenin fotoğraf yükleme sınırı {0} MB." xml:space="preserve"><value>حد رفع الصور لهذا الموقع هو {0} ميغابايت.</value></data>
+  <data name="{0} gecikmiş ve ödenmemiş aidat var." xml:space="preserve"><value>عدد الرسوم المستحقة المتأخرة وغير المدفوعة: {0}.</value></data>
+  <data name="Talep {0} için hedef tarih geçti." xml:space="preserve"><value>تجاوز الطلب {0} تاريخه المستهدف.</value></data>
+  <data name="Talep {0} · {1}" xml:space="preserve"><value>الطلب {0} · {1}</value></data>
+  <data name="Sözleşme {0} · Bitiş: {1}" xml:space="preserve"><value>العقد {0} · تاريخ الانتهاء: {1}</value></data>
 </root>

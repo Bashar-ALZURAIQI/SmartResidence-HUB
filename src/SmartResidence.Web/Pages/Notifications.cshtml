@@ -1,6 +1,7 @@
 @page
 @model SmartResidence.Web.Pages.NotificationsModel
 @using SmartResidence.Web.Models
+@using System.Globalization
 @{
     ViewData["Title"] = L["Bildirim merkezi"].Value;
 }
@@ -8,11 +9,34 @@
 @if (Model.IsDetail)
 {
     var item = Model.Items.Rows[0];
+    var body = (string)item[5]!;
+    var detail = body;
+    if (item[0] is "Alert")
+    {
+        detail = UiText.OverdueDues(Model.HttpContext, body);
+    }
+    else if (item[0] is "Overdue")
+    {
+        detail = L["Talep {0} için hedef tarih geçti.", item[1]!].Value;
+    }
+    else if (item[0] is "Status" && body.StartsWith("Talep ", StringComparison.Ordinal))
+    {
+        var fields = body[6..].Split(" · ", 2);
+        if (fields.Length == 2 && int.TryParse(fields[0], NumberStyles.None, CultureInfo.InvariantCulture, out var request)
+            && fields[1] is ("Açık" or "İşlemde" or "Kapalı" or "İptal"))
+        {
+            detail = L["Talep {0} · {1}", request, L[fields[1] == "Açık" ? "Açık durum" : fields[1]].Value].Value;
+        }
+    }
+    else if (item[0] is "Contract" && item[3] is DateTime end)
+    {
+        detail = L["Sözleşme {0} · Bitiş: {1}", item[1]!, TableView.Present(end)].Value;
+    }
     <section class="panel">
         <a class="quiet" asp-route-siteId="@Model.SiteId">@L["Bildirimlere dön"]</a>
         <h2>@(item[0] is "News" ? (string)item[4]! : L[(string)item[4]!].Value)</h2>
-        <p>@item[5]</p>
-        <p>@TableView.Display(item[3])</p>
+        <p>@detail</p>
+        <p>@TableView.Present(item[3])</p>
         @if (item[6] is false)
         {
             <form method="post" asp-page-handler="Read" asp-route-siteId="@Model.SiteId" asp-route-kind="@Model.Kind"
@@ -53,7 +77,7 @@ else
                     <tr>
                         <td><a asp-route-siteId="@Model.SiteId" asp-route-kind="@item[0]" asp-route-sourceId="@item[1]"
                                asp-route-occurrence="@item[2]">@(item[0] is "News" ? (string)item[4]! : L[(string)item[4]!].Value)</a></td>
-                        <td>@TableView.Display(item[3])</td>
+                        <td>@TableView.Present(item[3])</td>
                         <td><span class="status-pill @(item[6] is true ? "success" : "warning")">@L[item[6] is true ? "Okundu" : "Okunmadı"]</span></td>
                     </tr>
                 }

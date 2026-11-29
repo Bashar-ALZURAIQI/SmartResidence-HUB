@@ -17,4 +17,13 @@ public sealed class UiText
 
     public static string Message(HttpContext context, string key, params object[] arguments) =>
         context.RequestServices.GetRequiredService<IStringLocalizer<UiText>>()[key, arguments].Value;
+
+    public static string OverdueDues(HttpContext context, string text)
+    {
+        const string suffix = " gecikmiş ve ödenmemiş aidat var.";
+        return text.EndsWith(suffix, StringComparison.Ordinal)
+            && int.TryParse(text.AsSpan(0, text.Length - suffix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out var count)
+            ? Message(context, "{0} gecikmiş ve ödenmemiş aidat var.", count)
+            : text;
+    }
 }
