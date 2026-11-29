@@ -70,3 +70,7 @@ Eski izole uygulamada Edge dil seçiminin Uygula düğmesine kadar sonuç vermed
 ## Kapanış kontrol noktası
 
 Önceki push 2d85d61. Önceki birleşik kapanış komutunun çıkış kodu sıfırdı. İngilizce ve Arapça makbuz ve fotoğraf başlıkları ile çıkıştan ve yeniden girişten sonra İngilizce tercihi Edge denetimine eklendi. Yeni SQL içermeyen görünüm değişikliği için güncel kaynakta birleşik doğrulama tekrar başlatıldı. Sonraki adım üretim dışı SQL maliyet bileşenlerini ölçmek ve asıl yerel Release başlatmasını doğrulamaktır.
+
+## SQL maliyet ayrıştırması
+
+Önceki push 897ac29. İzole veritabanında 12 seri örnekte bağlantı açma, rol etkinleştirme ve pano prosedürü için P50 sırasıyla 2,4, 358,4 ve 21,4 ms ölçüldü. Rol güvenliği ve bağlantı havuzu değişmedi. Kuyruk ve yüksek eşzamanlılık altında maliyet atfı açık. Başlangıç performans kayıtları korundu, migration yok.
