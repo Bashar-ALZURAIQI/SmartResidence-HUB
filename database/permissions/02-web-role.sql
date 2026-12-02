@@ -31,6 +31,13 @@ BEGIN
         GRANT EXECUTE ON OBJECT::dbo.usp_UpdateMaintenanceRequest TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_RecordExpense TO SmartResidenceWeb;
         GRANT EXECUTE ON OBJECT::dbo.usp_GetSiteReport TO SmartResidenceWeb;');
+    -- Yönetici yönetimi nesneleri sonraki geçişte eklenebilir; izin yalnızca nesne varsa verilir.
+    IF OBJECT_ID(N'dbo.usp_WebAdministrators',N'P') IS NOT NULL
+        EXEC(N'GRANT EXECUTE ON OBJECT::dbo.usp_WebAdministrators TO SmartResidenceWeb;');
+    IF OBJECT_ID(N'dbo.usp_WebSaveAdministrator',N'P') IS NOT NULL
+        EXEC(N'GRANT EXECUTE ON OBJECT::dbo.usp_WebSaveAdministrator TO SmartResidenceWeb;');
+    IF OBJECT_ID(N'dbo.usp_WebSetAdministratorSite',N'P') IS NOT NULL
+        EXEC(N'GRANT EXECUTE ON OBJECT::dbo.usp_WebSetAdministratorSite TO SmartResidenceWeb;');
 END;
 GO
 GRANT EXECUTE ON OBJECT::dbo.usp_WebLogin TO SmartResidenceApp;
