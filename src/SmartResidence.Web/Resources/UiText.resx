@@ -1339,4 +1339,155 @@
   <data name="Talep {0} için hedef tarih geçti." xml:space="preserve"><value>Talep {0} için hedef tarih geçti.</value></data>
   <data name="Talep {0} · {1}" xml:space="preserve"><value>Talep {0} · {1}</value></data>
   <data name="Sözleşme {0} · Bitiş: {1}" xml:space="preserve"><value>Sözleşme {0} · Bitiş: {1}</value></data>
+
+  <data name="Yönetici hesapları" xml:space="preserve">
+    <value>Yönetici hesapları</value>
+  </data>
+  <data name="Yönetici listesi" xml:space="preserve">
+    <value>Yönetici listesi</value>
+  </data>
+  <data name="Yönetici işlem geçmişi" xml:space="preserve">
+    <value>Yönetici işlem geçmişi</value>
+  </data>
+  <data name="Yönetici hesabı" xml:space="preserve">
+    <value>Yönetici hesabı</value>
+  </data>
+  <data name="Yönetici oluştur" xml:space="preserve">
+    <value>Yönetici oluştur</value>
+  </data>
+  <data name="Yönetici hesabını düzenle" xml:space="preserve">
+    <value>Yönetici hesabını düzenle</value>
+  </data>
+  <data name="Yönetici hesapları sayfaları" xml:space="preserve">
+    <value>Yönetici hesapları sayfaları</value>
+  </data>
+  <data name="Yeni yönetici hesabı" xml:space="preserve">
+    <value>Yeni yönetici hesabı</value>
+  </data>
+  <data name="Yönetici oluşturma" xml:space="preserve">
+    <value>Yönetici oluşturma</value>
+  </data>
+  <data name="Yönetici güncelleme" xml:space="preserve">
+    <value>Yönetici güncelleme</value>
+  </data>
+  <data name="Site yetkisi ekleme" xml:space="preserve">
+    <value>Site yetkisi ekleme</value>
+  </data>
+  <data name="Site yetkisi kaldırma" xml:space="preserve">
+    <value>Site yetkisi kaldırma</value>
+  </data>
+  <data name="Hesabı etkinleştirme" xml:space="preserve">
+    <value>Hesabı etkinleştirme</value>
+  </data>
+  <data name="Hesabı pasife alma" xml:space="preserve">
+    <value>Hesabı pasife alma</value>
+  </data>
+  <data name="Tüm siteler" xml:space="preserve">
+    <value>Tüm siteler</value>
+  </data>
+  <data name="Yetkili siteler" xml:space="preserve">
+    <value>Yetkili siteler</value>
+  </data>
+  <data name="Site sayısı" xml:space="preserve">
+    <value>Site sayısı</value>
+  </data>
+  <data name="Site yetkileri" xml:space="preserve">
+    <value>Site yetkileri</value>
+  </data>
+  <data name="Site yetkisi yok." xml:space="preserve">
+    <value>Site yetkisi yok.</value>
+  </data>
+  <data name="Site ekle" xml:space="preserve">
+    <value>Site ekle</value>
+  </data>
+  <data name="Yetki ekle" xml:space="preserve">
+    <value>Yetki ekle</value>
+  </data>
+  <data name="Yetki kaldır" xml:space="preserve">
+    <value>Yetki kaldır</value>
+  </data>
+  <data name="Kendi hesabınız" xml:space="preserve">
+    <value>Kendi hesabınız</value>
+  </data>
+  <data name="Etkin yönetici" xml:space="preserve">
+    <value>Etkin yönetici</value>
+  </data>
+  <data name="Yönetilebilir" xml:space="preserve">
+    <value>Yönetilebilir</value>
+  </data>
+  <data name="Yalnızca yetkili olduğunuz sitelerin yönetici hesapları listelenir. Farklı sitelerin özel verileri birbirinden ayrıdır." xml:space="preserve">
+    <value>Yalnızca yetkili olduğunuz sitelerin yönetici hesapları listelenir. Farklı sitelerin özel verileri birbirinden ayrıdır.</value>
+  </data>
+  <data name="Yönetici yalnızca seçilen siteleri yönetir. Yalnızca yetkili olduğunuz siteleri atayabilirsiniz." xml:space="preserve">
+    <value>Yönetici yalnızca seçilen siteleri yönetir. Yalnızca yetkili olduğunuz siteleri atayabilirsiniz.</value>
+  </data>
+  <data name="Güncellemede parolayı korumak için parola alanlarını boş bırakın. Değişiklik tüm yetkili siteleri etkiler ve eski oturumları sonlandırır." xml:space="preserve">
+    <value>Güncellemede parolayı korumak için parola alanlarını boş bırakın. Değişiklik tüm yetkili siteleri etkiler ve eski oturumları sonlandırır.</value>
+  </data>
+  <data name="Son etkin yöneticinin ve hesabın son site yetkisinin kaldırılması engellenir. Çok siteli hesabın kimlik, durum ve parola değişikliği tüm sitelerde yetki gerektirir." xml:space="preserve">
+    <value>Son etkin yöneticinin ve hesabın son site yetkisinin kaldırılması engellenir. Çok siteli hesabın kimlik, durum ve parola değişikliği tüm sitelerde yetki gerektirir.</value>
+  </data>
+  <data name="Bu hesap birden fazla siteyi yönetiyor. Kimlik, durum ve parola değişikliği için tüm sitelerde yetkili olmanız gerekir." xml:space="preserve">
+    <value>Bu hesap birden fazla siteyi yönetiyor. Kimlik, durum ve parola değişikliği için tüm sitelerde yetkili olmanız gerekir.</value>
+  </data>
+  <data name="Kendi yönetici hesabınızı bu ekrandan değiştiremezsiniz." xml:space="preserve">
+    <value>Kendi yönetici hesabınızı bu ekrandan değiştiremezsiniz.</value>
+  </data>
+  <data name="Yönetici hesabı oluşturuldu." xml:space="preserve">
+    <value>Yönetici hesabı oluşturuldu.</value>
+  </data>
+  <data name="Yönetici hesabı güncellendi." xml:space="preserve">
+    <value>Yönetici hesabı güncellendi.</value>
+  </data>
+  <data name="Site yetkisi eklendi." xml:space="preserve">
+    <value>Site yetkisi eklendi.</value>
+  </data>
+  <data name="Site yetkisi kaldırıldı." xml:space="preserve">
+    <value>Site yetkisi kaldırıldı.</value>
+  </data>
+  <data name="Kullanıcı adı geçersiz." xml:space="preserve">
+    <value>Kullanıcı adı geçersiz.</value>
+  </data>
+  <data name="En az bir site seçin." xml:space="preserve">
+    <value>En az bir site seçin.</value>
+  </data>
+  <data name="Bu işlem için yetkiniz yok." xml:space="preserve">
+    <value>Bu işlem için yetkiniz yok.</value>
+  </data>
+  <data name="Girilen bilgiler geçersiz." xml:space="preserve">
+    <value>Girilen bilgiler geçersiz.</value>
+  </data>
+  <data name="Sayfalama geçersiz." xml:space="preserve">
+    <value>Sayfalama geçersiz.</value>
+  </data>
+  <data name="Yönetici işlemi kilit bekleme süresini aştı." xml:space="preserve">
+    <value>Yönetici işlemi kilit bekleme süresini aştı.</value>
+  </data>
+  <data name="Pasif siteye yönetici atanamaz." xml:space="preserve">
+    <value>Pasif siteye yönetici atanamaz.</value>
+  </data>
+  <data name="Hesap yönetici hesabı değil." xml:space="preserve">
+    <value>Hesap yönetici hesabı değil.</value>
+  </data>
+  <data name="Hesap başka bir sitenin yöneticisi." xml:space="preserve">
+    <value>Hesap başka bir sitenin yöneticisi.</value>
+  </data>
+  <data name="Her sitede en az bir etkin yönetici kalmalıdır." xml:space="preserve">
+    <value>Her sitede en az bir etkin yönetici kalmalıdır.</value>
+  </data>
+  <data name="Pasif hesaba site yetkisi verilemez." xml:space="preserve">
+    <value>Pasif hesaba site yetkisi verilemez.</value>
+  </data>
+  <data name="Hesap bu sitenin zaten yöneticisi." xml:space="preserve">
+    <value>Hesap bu sitenin zaten yöneticisi.</value>
+  </data>
+  <data name="Hesap bu sitenin yöneticisi değil." xml:space="preserve">
+    <value>Hesap bu sitenin yöneticisi değil.</value>
+  </data>
+  <data name="Sitenin son etkin yöneticisi kaldırılamaz." xml:space="preserve">
+    <value>Sitenin son etkin yöneticisi kaldırılamaz.</value>
+  </data>
+  <data name="Hesabın son site yetkisi kaldırılamaz; hesabı pasife alın." xml:space="preserve">
+    <value>Hesabın son site yetkisi kaldırılamaz; hesabı pasife alın.</value>
+  </data>
 </root>

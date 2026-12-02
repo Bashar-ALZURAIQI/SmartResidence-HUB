@@ -48,7 +48,13 @@ if($Action -eq 'Accounts'){
     if(!(Test-Path -LiteralPath $credentials)){throw 'Önce START.cmd çalıştırın.'}
     $stored=Import-Clixml -LiteralPath $credentials
     if(!(Test-Path -LiteralPath $revision)){throw 'Hesap kurulumu tamamlanmadı. START.cmd çalıştırın.'}
-    foreach($account in @($stored.Admin,$stored.Resident)){Write-Output ('{0}: {1}' -f $account.UserName,$account.GetNetworkCredential().Password)}
+    foreach($name in @('Admin','Resident','NurAdmin1','NurAdmin2','SelamAdmin1','SelamAdmin2')){
+        $hasAccount=if($stored -is [hashtable]){$stored.ContainsKey($name)}else{[bool]$stored.PSObject.Properties[$name]}
+        if($hasAccount){
+            $account=$stored[$name]
+            Write-Output ('{0}: {1}' -f $account.UserName,$account.GetNetworkCredential().Password)
+        }
+    }
     exit 0
 }
 if($Action -eq 'Status'){
@@ -106,6 +112,16 @@ if(!(Test-Path -LiteralPath $credentials)){
     } | Export-Clixml -LiteralPath $credentials
 }
 $stored=Import-Clixml -LiteralPath $credentials
+$multiAccounts=@{NurAdmin1='nur-yonetici-01';NurAdmin2='nur-yonetici-02';SelamAdmin1='selam-yonetici-01';SelamAdmin2='selam-yonetici-02'}
+$storedChanged=$false
+foreach($name in $multiAccounts.Keys){
+    $hasAccount=if($stored -is [hashtable]){$stored.ContainsKey($name)}else{[bool]$stored.PSObject.Properties[$name]}
+    if(!$hasAccount){
+        $stored[$name]=New-Object Management.Automation.PSCredential($multiAccounts[$name],(New-Secret 18))
+        $storedChanged=$true
+    }
+}
+if($storedChanged){$stored|Export-Clixml -LiteralPath $credentials}
 $env:ASPNETCORE_URLS=$url
 $env:ASPNETCORE_ENVIRONMENT='Production'
 $env:ConnectionStrings__SmartResidence="Server=$server;Database=$database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=5"
@@ -123,8 +139,10 @@ if(!(Test-Path -LiteralPath (Join-Path $project 'obj/project.assets.json')) -or
 Confirm-Result 'Web uygulaması derlenemedi.'
 $entry='database/apply-phase-4.sql'
 $extension='database/apply-phase-6.sql'
-$inputs=@($entry,$extension)
-foreach($line in Get-Content -LiteralPath $entry,$extension){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
+$administratorExtension='database/apply-phase-10.sql'
+$multiAdminSeed='database/seed/02-multi-admin.sql'
+$inputs=@($entry,$extension,$administratorExtension,$multiAdminSeed)
+foreach($line in Get-Content -LiteralPath $entry,$extension,$administratorExtension){if($line -match '^:r (.+)$'){$inputs+=$Matches[1]}}
 $fingerprint=(@($server,$database)+@(($inputs+@($credentials)) | ForEach-Object {(Get-FileHash -LiteralPath $_).Hash})) -join ':'
 if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revision).Trim() -ne $fingerprint){
     $backupSql="DECLARE @File nvarchar(4000)=CONCAT(CONVERT(nvarchar(2048),SERVERPROPERTY('InstanceDefaultBackupPath')),N'\${database}_Web_',NEWID(),N'.bak'); BACKUP DATABASE [$database] TO DISK=@File WITH COPY_ONLY,CHECKSUM; RESTORE VERIFYONLY FROM DISK=@File WITH CHECKSUM;"
@@ -134,14 +152,30 @@ if(!(Test-Path -LiteralPath $revision) -or (Get-Content -Raw -LiteralPath $revis
     Confirm-Result 'SQL arayüzleri güncellenemedi.'
     $env:Demo__AdminPassword=$stored.Admin.GetNetworkCredential().Password
     $env:Demo__ResidentPassword=$stored.Resident.GetNetworkCredential().Password
+    if($database -like 'SmartResidenceDB_Isolated_*'){
+        $env:Demo__NurAdmin1Password=$stored.NurAdmin1.GetNetworkCredential().Password
+        $env:Demo__NurAdmin2Password=$stored.NurAdmin2.GetNetworkCredential().Password
+        $env:Demo__SelamAdmin1Password=$stored.SelamAdmin1.GetNetworkCredential().Password
+        $env:Demo__SelamAdmin2Password=$stored.SelamAdmin2.GetNetworkCredential().Password
+    } else {
+        Remove-Item Env:Demo__NurAdmin1Password,Env:Demo__NurAdmin2Password,Env:Demo__SelamAdmin1Password,Env:Demo__SelamAdmin2Password -ErrorAction SilentlyContinue
+    }
     try {
         & $exe --hazirla
         Confirm-Result 'Yerel hesaplar hazırlanamadı.'
+        & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $extension
+        Confirm-Result 'Phase 6 SQL arayüzleri güncellenemedi.'
+        if($database -like 'SmartResidenceDB_Isolated_*'){
+            & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $multiAdminSeed
+            Confirm-Result 'Çoklu yönetici sentetik verisi yüklenemedi.'
+            & $exe --hazirla
+            Confirm-Result 'Çoklu yönetici hesapları hazırlanamadı.'
+        }
     } finally {
-        Remove-Item Env:Demo__AdminPassword,Env:Demo__ResidentPassword -ErrorAction SilentlyContinue
+        Remove-Item Env:Demo__AdminPassword,Env:Demo__ResidentPassword,Env:Demo__NurAdmin1Password,Env:Demo__NurAdmin2Password,Env:Demo__SelamAdmin1Password,Env:Demo__SelamAdmin2Password -ErrorAction SilentlyContinue
     }
-    & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $extension
-    Confirm-Result 'Phase 6 SQL arayüzleri güncellenemedi.'
+    & sqlcmd -S $server -E -C -b -I -f 65001 -d $database -i $administratorExtension
+    Confirm-Result 'Yönetici yönetimi SQL arayüzleri güncellenemedi.'
     $fingerprint|Set-Content -LiteralPath $revision -Encoding ASCII
 }
 $env:SmartResidence__StopEvent='Local\SmartResidence_'+[guid]::NewGuid().ToString('N')

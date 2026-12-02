@@ -1,0 +1,226 @@
+@page
+@model SmartResidence.Web.Pages.Admin.AdministratorsModel
+@{
+    ViewData["Title"] = L["Yönetici hesapları"].Value;
+    ViewData["ActiveSiteId"] = Model.SiteId > 0 ? Model.SiteId : Model.DefaultSiteId;
+    ViewData["AuthorizedSites"] = Model.Sites;
+    var managedSites = Model.Sites.Rows.Where(row => row[2] is true).Select(row => (int)row[0]!).ToHashSet();
+    var activeSites = Model.Sites.Rows.Where(row => row[2] is true).ToArray();
+    var targetAssignments = Model.Selected is null ? [] : Model.Assignments.Rows
+        .Where(row => row[0] is int owner && owner == (int)Model.Selected[0]!).ToArray();
+}
+<div class="page-heading"><h1>@L["Yönetici hesapları"]</h1></div>
+@if (Model.Notice is not null) { <div class="notice" role="status">@L[Model.Notice]</div> }
+@if (!ViewData.ModelState.IsValid)
+{
+    <partial name="_Validation" />
+}
+<form method="get" class="panel filters">
+    <div><label for="administrator-site">@L["Site"]</label>
+    <select id="administrator-site" name="siteId">
+        <option value="0" selected="@(Model.SiteId == 0)">@L["Tüm siteler"]</option>
+        @foreach (var site in activeSites)
+        {
+            <option value="@site[0]" selected="@(Equals(site[0], Model.SiteId))">@site[1]</option>
+        }
+    </select></div>
+    <div><label asp-for="Status">@L["Durum"]</label>
+    <select asp-for="Status">
+        <option value="All">@L["Tümü"]</option>
+        <option value="Active">@L["Etkin"]</option>
+        <option value="Inactive">@L["Pasif"]</option>
+    </select></div>
+    <div><label asp-for="Search">@L["Kullanıcı adı"]</label><input asp-for="Search" maxlength="100" /></div>
+    <button class="quiet" type="submit">@L["Göster"]</button>
+</form>
+<section class="panel table-panel">
+    <h2>@L["Yönetici listesi"]</h2>
+    <p>@L["Yalnızca yetkili olduğunuz sitelerin yönetici hesapları listelenir. Farklı sitelerin özel verileri birbirinden ayrıdır."]</p>
+    @if (Model.Accounts.Rows.Count == 0) { <div class="empty">@L["Gösterilecek hesap yok."]</div> }
+    else
+    {
+        <div class="table-scroll" tabindex="0">
+        <table>
+            <caption class="visually-hidden">@L["Yönetici listesi"]</caption>
+            <thead><tr><th scope="col">@L["Kullanıcı adı"]</th><th scope="col">@L["Yetkili siteler"]</th>
+                <th scope="col">@L["Site sayısı"]</th><th scope="col">@L["Durum"]</th><th scope="col">@L["İşlem"]</th></tr></thead>
+            <tbody>
+                @foreach (var row in Model.Accounts.Rows)
+                {
+                    var id = (int)row[0]!;
+                    var own = id == Model.ActorId;
+                    <tr>
+                        <td>@row[1]</td>
+                        <td>@(own ? L["Kendi hesabınız"].Value : string.Join(", ", Model.SiteNames.GetValueOrDefault(id, [])))</td>
+                        <td>@row[3]</td>
+                        <td>@L[row[2] is true ? "Etkin" : "Pasif"]</td>
+                        <td>
+                            @if (own)
+                            {
+                                <span class="badge">@L["Kendi hesabınız"]</span>
+                            }
+                            else
+                            {
+                                <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-id="@id"
+                                   asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-pageNo="@Model.PageNo">@L["Düzenle"]</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    }
+</section>
+@if (Model.PageNo > 1 || Model.Accounts.Total > Model.PageNo * 20)
+{
+    <nav class="pagination" aria-label="@L["Yönetici hesapları sayfaları"]">
+        @if (Model.PageNo > 1)
+        {
+            <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-status="@Model.Status"
+               asp-route-pageNo="@(Model.PageNo - 1)">@L["Önceki"]</a>
+        }
+        <span>@L["Sayfa {0}", Model.PageNo]</span>
+        @if (Model.Accounts.Total > Model.PageNo * 20)
+        {
+            <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-status="@Model.Status"
+               asp-route-pageNo="@(Model.PageNo + 1)">@L["Sonraki"]</a>
+        }
+    </nav>
+}
+<section class="panel entry">
+    @if (Model.Selected is null)
+    {
+        <h2>@L["Yeni yönetici hesabı"]</h2>
+        <form method="post">
+            <input type="hidden" name="Operation" value="create" />
+            <input type="hidden" asp-for="SiteId" />
+            <input type="hidden" asp-for="Search" />
+            <input type="hidden" asp-for="Status" />
+            <input type="hidden" asp-for="PageNo" />
+            <div class="field-grid">
+                <div><label asp-for="Username">@L["Kullanıcı adı"]</label><input asp-for="Username" maxlength="100" autocomplete="off" required /></div>
+                <div><label asp-for="Active">@L["Durum"]</label>
+                    <select asp-for="Active"><option value="true">@L["Etkin"]</option><option value="false">@L["Pasif"]</option></select></div>
+                <div><label for="NewPassword">@L["Yeni parola"]</label><input id="NewPassword" name="NewPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" required /></div>
+                <div><label for="RepeatPassword">@L["Parola tekrarı"]</label><input id="RepeatPassword" name="RepeatPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" required /></div>
+            </div>
+            <fieldset>
+                <legend>@L["Yetkili siteler"]</legend>
+                @foreach (var site in activeSites)
+                {
+                    <label class="check"><input type="checkbox" name="SelectedSiteIds" value="@site[0]" /> @site[1]</label>
+                }
+            </fieldset>
+            <p>@L["Yönetici yalnızca seçilen siteleri yönetir. Yalnızca yetkili olduğunuz siteleri atayabilirsiniz."]</p>
+            <button class="primary" type="submit">@L["Yönetici oluştur"]</button>
+        </form>
+    }
+    else
+    {
+        <h2>@L["Yönetici hesabını düzenle"]</h2>
+        @if (Model.SelectedIsSelf)
+        {
+            <div class="validation" role="alert">@L["Kendi yönetici hesabınızı bu ekrandan değiştiremezsiniz."]</div>
+        }
+        else if (!Model.SelectedCanManage)
+        {
+            <div class="validation" role="alert">@L["Bu hesap birden fazla siteyi yönetiyor. Kimlik, durum ve parola değişikliği için tüm sitelerde yetkili olmanız gerekir."]</div>
+        }
+        <form method="post">
+            <input type="hidden" name="Operation" value="update" />
+            <input type="hidden" asp-for="SiteId" />
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="Search" />
+            <input type="hidden" asp-for="Status" />
+            <input type="hidden" asp-for="PageNo" />
+            <div class="field-grid">
+                <div><label asp-for="Username">@L["Kullanıcı adı"]</label><input asp-for="Username" maxlength="100" autocomplete="off" required disabled="@(!Model.SelectedCanManage)" /></div>
+                <div><label asp-for="Active">@L["Durum"]</label>
+                    <select asp-for="Active" disabled="@(!Model.SelectedCanManage)"><option value="true">@L["Etkin"]</option><option value="false">@L["Pasif"]</option></select></div>
+                <div><label for="NewPassword">@L["Yeni parola"]</label><input id="NewPassword" name="NewPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" disabled="@(!Model.SelectedCanManage)" /></div>
+                <div><label for="RepeatPassword">@L["Parola tekrarı"]</label><input id="RepeatPassword" name="RepeatPassword" type="password" minlength="14" maxlength="128" autocomplete="new-password" disabled="@(!Model.SelectedCanManage)" /></div>
+            </div>
+            <p>@L["Güncellemede parolayı korumak için parola alanlarını boş bırakın. Değişiklik tüm yetkili siteleri etkiler ve eski oturumları sonlandırır."]</p>
+            @if (Model.SelectedCanManage)
+            {
+                <button class="primary" type="submit">@L["Kaydet"]</button>
+            }
+            <a class="quiet" asp-route-siteId="@Model.SiteId" asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-pageNo="@Model.PageNo">@L["Yeni hesap"]</a>
+        </form>
+        <h3>@L["Site yetkileri"]</h3>
+        @if (targetAssignments.Length == 0) { <div class="empty">@L["Site yetkisi yok."]</div> }
+        else
+        {
+            <div class="table-scroll" tabindex="0">
+            <table>
+                <caption class="visually-hidden">@L["Site yetkileri"]</caption>
+                <thead><tr><th scope="col">@L["Site"]</th><th scope="col">@L["Durum"]</th><th scope="col">@L["İşlem"]</th></tr></thead>
+                <tbody>
+                    @foreach (var assignment in targetAssignments)
+                    {
+                        var siteId = (int)assignment[1]!;
+                        <tr><td>@assignment[2]</td><td>@L[assignment[3] is true ? "Etkin" : "Pasif"]</td>
+                            <td>
+                                @if (!Model.SelectedIsSelf && managedSites.Contains(siteId))
+                                {
+                                    <form method="post" class="inline">
+                                        <input type="hidden" name="Operation" value="revoke" />
+                                        <input type="hidden" asp-for="SiteId" />
+                                        <input type="hidden" asp-for="Id" />
+                                        <input type="hidden" asp-for="Search" />
+                                        <input type="hidden" asp-for="Status" />
+                                        <input type="hidden" asp-for="PageNo" />
+                                        <input type="hidden" name="RevokeSiteId" value="@siteId" />
+                                        <button class="quiet" type="submit">@L["Yetki kaldır"]</button>
+                                    </form>
+                                }
+                            </td></tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+        }
+        @if (!Model.SelectedIsSelf && Model.CanGrantMore)
+        {
+            <form method="post" class="filters">
+                <input type="hidden" name="Operation" value="grant" />
+                <input type="hidden" asp-for="SiteId" />
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Search" />
+                <input type="hidden" asp-for="Status" />
+                <input type="hidden" asp-for="PageNo" />
+                <div><label for="grant-site">@L["Site ekle"]</label>
+                    <select id="grant-site" name="GrantSiteId" required>
+                        @foreach (var site in activeSites.Where(site => !Model.TargetSiteIds.Contains((int)site[0]!)))
+                        {
+                            <option value="@site[0]">@site[1]</option>
+                        }
+                    </select></div>
+                <button class="quiet" type="submit">@L["Yetki ekle"]</button>
+            </form>
+        }
+        <p>@L["Son etkin yöneticinin ve hesabın son site yetkisinin kaldırılması engellenir. Çok siteli hesabın kimlik, durum ve parola değişikliği tüm sitelerde yetki gerektirir."]</p>
+    }
+</section>
+<section class="panel table-panel">
+    <h2>@L["Yönetici işlem geçmişi"]</h2>
+    @if (Model.History.Rows.Count == 0) { <div class="empty">@L["Gösterilecek işlem yok."]</div> }
+    else
+    {
+        <div class="table-scroll" tabindex="0">
+        <table>
+            <caption class="visually-hidden">@L["Yönetici işlem geçmişi"]</caption>
+            <thead><tr><th scope="col">@L["Tarih"]</th><th scope="col">@L["Yapan"]</th><th scope="col">@L["Hesap"]</th>
+                <th scope="col">@L["Site"]</th><th scope="col">@L["İşlem"]</th></tr></thead>
+            <tbody>
+                @foreach (var row in Model.History.Rows)
+                {
+                    <tr><td>@SmartResidence.Web.Models.TableView.Display(row[0])</td><td>@row[1]</td><td>@row[2]</td><td>@row[3]</td>
+                        <td>@L[AdministratorsModel.Actions.GetValueOrDefault((string)row[4]!, (string)row[4]!)]</td></tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    }
+</section>

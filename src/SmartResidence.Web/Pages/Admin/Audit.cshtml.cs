@@ -13,13 +13,15 @@ public sealed class AuditModel(SqlGateway database) : PageModel
     {
         ["Payment"]="Ödeme", ["DuesAccrual"]="Tahakkuk", ["Expense"]="Gider", ["Contract"]="Sözleşme",
         ["Document"]="Belge", ["MaintenancePhoto"]="Arıza fotoğrafı", ["Staff"]="Personel",
-        ["User"]="Hesap", ["SiteSettings"]="Site ayarı"
+        ["User"]="Hesap", ["SiteSettings"]="Site ayarı", ["Administrator"]="Yönetici hesabı"
     };
     public static IReadOnlyDictionary<string, string> Actions { get; } = new Dictionary<string, string>
     {
         ["Insert"]="Oluşturma", ["Create"]="Oluşturma", ["Update"]="Güncelleme", ["Upload"]="Yükleme",
         ["Archive"]="Arşivleme", ["DownloadRequested"]="İndirme isteği",
-        ["PasswordReset"]="Parola sıfırlama", ["PasswordChange"]="Parola değiştirme"
+        ["PasswordReset"]="Parola sıfırlama", ["PasswordChange"]="Parola değiştirme",
+        ["SiteGrant"]="Site yetkisi ekleme", ["SiteRevoke"]="Site yetkisi kaldırma",
+        ["Activate"]="Hesabı etkinleştirme", ["Deactivate"]="Hesabı pasife alma"
     };
 
     [BindProperty(SupportsGet = true)] public int SiteId { get; set; }

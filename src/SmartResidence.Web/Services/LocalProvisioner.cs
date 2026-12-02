@@ -27,6 +27,24 @@ internal static class LocalProvisioner
             || passwords[0] == passwords[1])
             throw new InvalidOperationException("İki farklı, 14–128 karakterlik yerel gösterim parolası gerekir.");
 
+        var multi = new (string Username, string? Password)[]
+        {
+            ("nur-yonetici-01", config["Demo:NurAdmin1Password"]),
+            ("nur-yonetici-02", config["Demo:NurAdmin2Password"]),
+            ("selam-yonetici-01", config["Demo:SelamAdmin1Password"]),
+            ("selam-yonetici-02", config["Demo:SelamAdmin2Password"])
+        };
+        var supplied = multi.Where(entry => !string.IsNullOrWhiteSpace(entry.Password)).ToArray();
+        if (supplied.Length is > 0 and < 4)
+            throw new InvalidOperationException("Dört çoklu yönetici parolası birlikte verilmelidir.");
+        if (supplied.Length == 4)
+        {
+            if (supplied.Any(entry => !AccountService.ValidNewPassword(entry.Password!)))
+                throw new InvalidOperationException("Çoklu yönetici parolaları 14–128 karakter olmalıdır.");
+            if (supplied.Select(entry => entry.Password).Distinct(StringComparer.Ordinal).Count() != 4)
+                throw new InvalidOperationException("Her çoklu yönetici parolası ayrı olmalıdır.");
+        }
+
         await using var db = new SqlConnection(setting.ConnectionString);
         await db.OpenAsync();
         await using var transaction = (SqlTransaction)await db.BeginTransactionAsync();
@@ -38,6 +56,19 @@ internal static class LocalProvisioner
             update.Parameters.Add(Param("@Name", usernames[i]));
             if (await update.ExecuteNonQueryAsync() != 1)
                 throw new InvalidOperationException("Yerel sentetik hesap bulunamadı.");
+        }
+
+        if (supplied.Length == 4)
+        {
+            foreach (var entry in multi)
+            {
+                await using var update = new SqlCommand(
+                    "UPDATE dbo.Users SET PasswordHash=@Hash WHERE Username=@Name AND IsActive=1;", db, transaction);
+                update.Parameters.Add(Param("@Hash", hasher.HashPassword(entry.Username, entry.Password!)));
+                update.Parameters.Add(Param("@Name", entry.Username));
+                if (await update.ExecuteNonQueryAsync() == 0)
+                    Console.WriteLine($"Çoklu yönetici hesabı bulunamadı, atlandı: {entry.Username}");
+            }
         }
 
         await using var role = new SqlCommand("dbo.usp_SetupWebApplicationRole", db, transaction) { CommandType = CommandType.StoredProcedure };

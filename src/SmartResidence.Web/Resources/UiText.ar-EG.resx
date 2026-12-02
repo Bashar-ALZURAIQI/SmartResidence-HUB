@@ -859,7 +859,7 @@
     <value>سجلات عمليات المجمع</value>
   </data>
   <data name="Site kimliği" xml:space="preserve">
-    <value>معرّف المجمع</value>
+    <value>معرّف الموقع</value>
   </data>
   <data name="Site kodu" xml:space="preserve">
     <value>رمز المجمع</value>
@@ -1318,7 +1318,7 @@
   <data name="İkamet bilgileri geçersiz." xml:space="preserve"><value>بيانات الإقامة غير صالحة.</value></data>
   <data name="Gider tutarı, tarihi, türü veya belge bilgisi geçersiz." xml:space="preserve"><value>مبلغ المصروف أو تاريخه أو نوعه أو بيانات مستنده غير صالحة.</value></data>
   <data name="Rapor tarih aralığı geçersiz." xml:space="preserve"><value>نطاق تواريخ التقرير غير صالح.</value></data>
-  <data name="Hesap bilgileri geçersiz." xml:space="preserve"><value>بيانات الحساب غير صالحة.</value></data>
+  <data name="Hesap bilgileri geçersiz." xml:space="preserve"><value>معلومات الحساب غير صالحة.</value></data>
   <data name="İşlem türü geçersiz." xml:space="preserve"><value>نوع العملية غير صالح.</value></data>
   <data name="Personel adı ve durumu gereklidir." xml:space="preserve"><value>اسم الموظف وحالته مطلوبان.</value></data>
   <data name="Site ayarı bulunamadı." xml:space="preserve"><value>لم يُعثر على إعداد الموقع.</value></data>
@@ -1339,4 +1339,155 @@
   <data name="Talep {0} için hedef tarih geçti." xml:space="preserve"><value>تجاوز الطلب {0} تاريخه المستهدف.</value></data>
   <data name="Talep {0} · {1}" xml:space="preserve"><value>الطلب {0} · {1}</value></data>
   <data name="Sözleşme {0} · Bitiş: {1}" xml:space="preserve"><value>العقد {0} · تاريخ الانتهاء: {1}</value></data>
+
+  <data name="Yönetici hesapları" xml:space="preserve">
+    <value>حسابات المديرين</value>
+  </data>
+  <data name="Yönetici listesi" xml:space="preserve">
+    <value>قائمة المديرين</value>
+  </data>
+  <data name="Yönetici işlem geçmişi" xml:space="preserve">
+    <value>سجل عمليات المديرين</value>
+  </data>
+  <data name="Yönetici hesabı" xml:space="preserve">
+    <value>حساب مدير</value>
+  </data>
+  <data name="Yönetici oluştur" xml:space="preserve">
+    <value>إنشاء مدير</value>
+  </data>
+  <data name="Yönetici hesabını düzenle" xml:space="preserve">
+    <value>تعديل حساب المدير</value>
+  </data>
+  <data name="Yönetici hesapları sayfaları" xml:space="preserve">
+    <value>صفحات حسابات المديرين</value>
+  </data>
+  <data name="Yeni yönetici hesabı" xml:space="preserve">
+    <value>حساب مدير جديد</value>
+  </data>
+  <data name="Yönetici oluşturma" xml:space="preserve">
+    <value>إنشاء مدير</value>
+  </data>
+  <data name="Yönetici güncelleme" xml:space="preserve">
+    <value>تحديث مدير</value>
+  </data>
+  <data name="Site yetkisi ekleme" xml:space="preserve">
+    <value>منح صلاحية موقع</value>
+  </data>
+  <data name="Site yetkisi kaldırma" xml:space="preserve">
+    <value>إزالة صلاحية موقع</value>
+  </data>
+  <data name="Hesabı etkinleştirme" xml:space="preserve">
+    <value>تفعيل الحساب</value>
+  </data>
+  <data name="Hesabı pasife alma" xml:space="preserve">
+    <value>تعطيل الحساب</value>
+  </data>
+  <data name="Tüm siteler" xml:space="preserve">
+    <value>كل المواقع</value>
+  </data>
+  <data name="Yetkili siteler" xml:space="preserve">
+    <value>المواقع المصرح بها</value>
+  </data>
+  <data name="Site sayısı" xml:space="preserve">
+    <value>عدد المواقع</value>
+  </data>
+  <data name="Site yetkileri" xml:space="preserve">
+    <value>صلاحيات المواقع</value>
+  </data>
+  <data name="Site yetkisi yok." xml:space="preserve">
+    <value>لا توجد صلاحية مواقع.</value>
+  </data>
+  <data name="Site ekle" xml:space="preserve">
+    <value>إضافة موقع</value>
+  </data>
+  <data name="Yetki ekle" xml:space="preserve">
+    <value>إضافة صلاحية</value>
+  </data>
+  <data name="Yetki kaldır" xml:space="preserve">
+    <value>إزالة الصلاحية</value>
+  </data>
+  <data name="Kendi hesabınız" xml:space="preserve">
+    <value>حسابك الخاص</value>
+  </data>
+  <data name="Etkin yönetici" xml:space="preserve">
+    <value>المديرون النشطون</value>
+  </data>
+  <data name="Yönetilebilir" xml:space="preserve">
+    <value>قابل للإدارة</value>
+  </data>
+  <data name="Yalnızca yetkili olduğunuz sitelerin yönetici hesapları listelenir. Farklı sitelerin özel verileri birbirinden ayrıdır." xml:space="preserve">
+    <value>تُعرض حسابات مديري المواقع التي تملك صلاحية عليها فقط. بيانات المواقع المختلفة معزولة عن بعضها.</value>
+  </data>
+  <data name="Yönetici yalnızca seçilen siteleri yönetir. Yalnızca yetkili olduğunuz siteleri atayabilirsiniz." xml:space="preserve">
+    <value>يدير المدير المواقع المحددة فقط. ولا يمكنك إسناد إلا المواقع التي تملك صلاحية عليها.</value>
+  </data>
+  <data name="Güncellemede parolayı korumak için parola alanlarını boş bırakın. Değişiklik tüm yetkili siteleri etkiler ve eski oturumları sonlandırır." xml:space="preserve">
+    <value>اترك حقلي كلمة المرور فارغين للحفاظ على كلمة المرور الحالية. يؤثر التغيير على جميع المواقع المصرح بها وينهي الجلسات القديمة.</value>
+  </data>
+  <data name="Son etkin yöneticinin ve hesabın son site yetkisinin kaldırılması engellenir. Çok siteli hesabın kimlik, durum ve parola değişikliği tüm sitelerde yetki gerektirir." xml:space="preserve">
+    <value>يُمنع إزالة آخر مدير نشط أو آخر صلاحية موقع للحساب. تغيير هوية أو حالة أو كلمة مرور حساب متعدد المواقع يتطلب صلاحية على جميع مواقعه.</value>
+  </data>
+  <data name="Bu hesap birden fazla siteyi yönetiyor. Kimlik, durum ve parola değişikliği için tüm sitelerde yetkili olmanız gerekir." xml:space="preserve">
+    <value>هذا الحساب يدير أكثر من موقع. لتغيير الهوية أو الحالة أو كلمة المرور يجب أن تملك الصلاحية على جميع مواقعه.</value>
+  </data>
+  <data name="Kendi yönetici hesabınızı bu ekrandan değiştiremezsiniz." xml:space="preserve">
+    <value>لا يمكنك تعديل حساب المدير الخاص بك من هذه الشاشة.</value>
+  </data>
+  <data name="Yönetici hesabı oluşturuldu." xml:space="preserve">
+    <value>تم إنشاء حساب المدير.</value>
+  </data>
+  <data name="Yönetici hesabı güncellendi." xml:space="preserve">
+    <value>تم تحديث حساب المدير.</value>
+  </data>
+  <data name="Site yetkisi eklendi." xml:space="preserve">
+    <value>تمت إضافة صلاحية الموقع.</value>
+  </data>
+  <data name="Site yetkisi kaldırıldı." xml:space="preserve">
+    <value>تمت إزالة صلاحية الموقع.</value>
+  </data>
+  <data name="Kullanıcı adı geçersiz." xml:space="preserve">
+    <value>اسم المستخدم غير صالح.</value>
+  </data>
+  <data name="En az bir site seçin." xml:space="preserve">
+    <value>اختر موقعًا واحدًا على الأقل.</value>
+  </data>
+  <data name="Bu işlem için yetkiniz yok." xml:space="preserve">
+    <value>لا تملك صلاحية لهذه العملية.</value>
+  </data>
+  <data name="Girilen bilgiler geçersiz." xml:space="preserve">
+    <value>المعلومات المدخلة غير صالحة.</value>
+  </data>
+  <data name="Sayfalama geçersiz." xml:space="preserve">
+    <value>ترقيم الصفحات غير صالح.</value>
+  </data>
+  <data name="Yönetici işlemi kilit bekleme süresini aştı." xml:space="preserve">
+    <value>انتهت مهلة عملية المدير أثناء انتظار القفل.</value>
+  </data>
+  <data name="Pasif siteye yönetici atanamaz." xml:space="preserve">
+    <value>لا يمكن إسناد مدير إلى موقع غير نشط.</value>
+  </data>
+  <data name="Hesap yönetici hesabı değil." xml:space="preserve">
+    <value>الحساب ليس حساب مدير.</value>
+  </data>
+  <data name="Hesap başka bir sitenin yöneticisi." xml:space="preserve">
+    <value>الحساب يدير موقعًا آخر.</value>
+  </data>
+  <data name="Her sitede en az bir etkin yönetici kalmalıdır." xml:space="preserve">
+    <value>يجب أن يبقى مدير نشط واحد على الأقل في كل موقع.</value>
+  </data>
+  <data name="Pasif hesaba site yetkisi verilemez." xml:space="preserve">
+    <value>لا يمكن منح صلاحية موقع لحساب غير نشط.</value>
+  </data>
+  <data name="Hesap bu sitenin zaten yöneticisi." xml:space="preserve">
+    <value>الحساب مدير لهذا الموقع بالفعل.</value>
+  </data>
+  <data name="Hesap bu sitenin yöneticisi değil." xml:space="preserve">
+    <value>الحساب ليس مديرًا لهذا الموقع.</value>
+  </data>
+  <data name="Sitenin son etkin yöneticisi kaldırılamaz." xml:space="preserve">
+    <value>لا يمكن إزالة آخر مدير نشط للموقع.</value>
+  </data>
+  <data name="Hesabın son site yetkisi kaldırılamaz; hesabı pasife alın." xml:space="preserve">
+    <value>لا يمكن إزالة آخر صلاحية موقع للحساب؛ عطّل الحساب بدلًا من ذلك.</value>
+  </data>
 </root>
