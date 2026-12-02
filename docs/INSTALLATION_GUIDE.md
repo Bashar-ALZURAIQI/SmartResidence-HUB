@@ -26,3 +26,13 @@ Her SQL komutunun başarılı bitmesini doğrulayın. İlk betik boş bir izole 
 Başlangıç önce .NET 10 SDK, sqlcmd, bağlantı noktası ve SQL erişimini denetler. Yanlış SQL örneği, erişilemeyen veritabanı veya eksik Windows yetkisinde Türkçe hata gösterilir. Kullanılan port başka bir sürece aitse START durur. STOP yalnızca kaydedilmiş SmartResidence sürecini kapatır.
 
 Başlangıç imzası şifreli yerel kimlik dosyasının karmasını da içerir. Yeni kimlik dosyası oluşturulursa mevcut SQL sürümünde de yeni sentetik parolalar ve rol sırrı hazırlanır. Başarılı SQL hazırlığı tamamlanmadan imza güncellenmez.
+
+## Çoklu yönetici yönetimi
+
+Çoklu yönetici ekranı `/Admin/Administrators` yolundadır ve "Site yönetimi" menüsünden açılır. Ekran yalnızca `SiteAdministrator` rolüne açıktır; her işlem aktörün yetkili olduğu sitelerle sınırlandırılır. Ayrıntılı yetki kuralları [kimlik ve yetki modelinde](AUTHORIZATION_MODEL.md), test sonuçları [ilerleme kaydında](MULTI_ADMIN_PROGRESS.md) bulunur.
+
+Yalıtılmış kurulumda Nur ve Selam siteleri için dört sentetik yönetici hesabı oluşturulur: `nur-yonetici-01`, `nur-yonetici-02`, `selam-yonetici-01`, `selam-yonetici-02`. Parolalar diğer yerel hesaplar gibi rastgele üretilir, yalnızca `submission-local/<veritabanı>/phase5-credentials.clixml` dosyasında DPAPI ile korunur ve `ACCOUNTS.cmd` ile görüntülenebilir.
+
+`START.cmd` sırası şöyledir: `apply-phase-4` → temel hesaplar ve uygulama rolü → `apply-phase-6` → yalnızca `SmartResidenceDB_Isolated_*` hedefinde `seed/02-multi-admin.sql` → dört yönetici parolasının hazırlanması → `apply-phase-10`. Yalıtılmış olmayan veritabanında çoklu yönetici tohumu çalışmaz ve dört parola ortam değişkeni kullanılmaz. Yeni yönetici oluşturmak mevcut yöneticilerin parolalarını değiştirmez.
+
+Çoklu yönetici SQL testleri ve HTTP testleri sentetik kopyada çalıştırılır; üretim veya paylaşılan `SmartResidenceDB` üzerinde çalıştırılmaz. Test komutları ilerleme kaydında listelenmiştir.

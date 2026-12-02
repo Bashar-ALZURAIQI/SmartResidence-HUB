@@ -14,6 +14,9 @@ Phase 7, temiz akademik betik kurulumunda 8 çekirdek prosedür ve ticari şemad
 | usp_AssignResidentToUnit | Aktör, bölüm, sakin, ilişki ve tarihler → UnitResidentId | Residents, UnitResidents. Sakin ve Bağımsız Bölüm | Seed ilişkileri; geçersiz sakin reddi |
 | usp_RecordExpense | Aktör, hesap, tür, tarih, açıklama, tutar ve belge → ExpenseId | Accounts, ExpenseTypes, Expenses. Aidat ve Gider | Seed giderleri; geçersiz gider reddi |
 | usp_GetSiteReport | Aktör, site, rapor kodu, tarih, blok ve birim → rapor satırları | Dört view. Raporlar | Dört rapor ve başka site denemesi |
+| usp_WebAdministrators | Aktör, site, arama, durum ve sayfa → yönetici listesi, site özeti ve işlem geçmişi | Users, UserRoles, Sites, AuditLogs. Yönetici hesapları | Site yalıtımı, arama, sayfalama ve yetkisiz site reddi |
+| usp_WebSaveAdministrator | Aktör, hesap, kullanıcı adı, durum, karma ve site listesi → hesap kimliği | Users, UserRoles, AuditLogs. Yönetici hesapları | Çok siteli yetki, kendi hesabını değiştirme, son etkin yönetici ve yinelenen kullanıcı adı reddi |
+| usp_WebSetAdministratorSite | Aktör, hesap, site ve ekleme/kaldırma → yetki değişimi | UserRoles, Users, AuditLogs. Yönetici hesapları | Son site yetkisi, son etkin yönetici ve yetkisiz site reddi |
 
 ## Trigger'lar
 
@@ -22,6 +25,7 @@ Phase 7, temiz akademik betik kurulumunda 8 çekirdek prosedür ve ticari şemad
 - `trg_ProtectPayments` yazılmış ödemenin güncelleme ve silmesini reddeder.
 - `trg_ValidateAllocations` ödeme ve tahakkuk anapara sınırlarını, kapalı tahakkuku ve değişmezliği denetler. Birim eşleşmesi bileşik FK ile sağlanır.
 - `trg_MaintenanceStatusHistory` yetkili durum değişikliğinde inserted/deleted üzerinden tek satır oluşturur. Prosedür, işlem süresince aktörü bağlantı bağlamına koyar ve önceki değeri geri yükler.
+- `trg_UserRoles_RevokeWebSession` yönetici rol ataması eklendiğinde, güncellendiğinde veya silindiğinde ilgili kullanıcının `SecurityStamp` değerini yeniler; eski oturum sonraki istekte reddedilir.
 
 ## Fonksiyonlar ve view'lar
 
@@ -38,6 +42,7 @@ Phase 7, temiz akademik betik kurulumunda 8 çekirdek prosedür ve ticari şemad
 | K4 | usp_RecordPaymentAndAllocate, fn_GetAccrualBalances | test-k4.sql |
 | K5 | usp_RecordPaymentAndAllocate, trg_ValidateAllocations, bileşik FK | test-k5.sql ve test-concurrency.ps1 |
 | K6 | fn_CalculateLateFee, fn_GetAccrualBalances | test-k6.sql |
+| Çoklu yönetici | usp_WebAdministrators, usp_WebSaveAdministrator, usp_WebSetAdministratorSite, trg_UserRoles_RevokeWebSession | test-multi-admin.sql, Invoke-MultiAdminIntegration.ps1, test-multi-admin-concurrency.ps1 |
 | K7 | fn_GetOverdueDuesCount, usp_RefreshOverdueAlerts, filtreli indeks | test-k7.sql |
 | K8 | usp_CreateMaintenanceRequest, fn_HasSiteRole, uygulama rolü | test-k8.sql ve test-objects.sql |
 
